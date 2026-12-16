@@ -3443,8 +3443,15 @@ with tab6:
             txt_dxt = st.text_input("Bedside DXT (mmol/L)", value="", key="txt_dxt", placeholder="e.g. 7.8 mmol/L")
             txt_ketone = st.text_input("Blood Ketone (mmol/L)", value="", key="txt_ketone", placeholder="e.g. 0.2 mmol/L")
             txt_uo = st.text_input("Urine Output - U/O (mL/hr or mL/24h)", value="", key="txt_uo", placeholder="e.g. 50 mL/hr, 1200 mL/24h")
-            txt_sec2_others = st.text_input("Section 2 Remarks / Additional Vitals Notes", value="", key="txt_sec2_others", placeholder="e.g. Temperature trend, CRT remarks, peripheral perfusion details...")
+            txt_sec2_others = st.text_input("Section 2 Remarks / Additional Vitals Notes", value="", key="txt_sec2_others", placeholder="e.g. Temperature trend, CRT remarks, peripheral perfusion 
+            
+            st.subheader("🫀 ECG")
+            
+            txt_ecg = st.text_area("ECG Findings", key="txt_ecg", height=150)
+            txt_ecg_remark = st.text_area(
+                "ECG Impression", key="txt_ecg_remark", height=80)
 
+                                            
         st.markdown("---")
 
         # --- Section 3: Live Auto-Calculated Haemodynamic Parameters & Dual Renal Formulas ---
