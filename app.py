@@ -579,14 +579,43 @@ def _on_click_copy_live(text_key):
     mult_fup_plan = st.session_state.get('mult_fup_plan', [])
     fup_str = ", ".join(mult_fup_plan) if isinstance(mult_fup_plan, list) and mult_fup_plan else "AIM Rapid Review Clinic follow-up in 2 weeks"
     plan_dis_fup = st.session_state.get('txt_plan_dis_fup', '').strip() or fup_str
+    ss = st.session_state
+    insulin = ss.get("sel_dxt_insulin", "")
+    chart = ss.get("sel_dxt_chart", "")
+    dxt_summary = ""
+    if chart == "Chart 1":
+    dxt_summary = f"""
+    DXT Top-Up Chart 1 - {insulin}
+    8-12 mmol/L: {ss.get('dxt_c1_a', 0)} units
+    12.1-16 mmol/L: {ss.get('dxt_c1_b', 6)} units
+    16.1-20 mmol/L: {ss.get('dxt_c1_c', 8)} units
+    20.1-24 mmol/L: {ss.get('dxt_c1_d', 10)} units
+    >24 mmol/L: Inform MO
+    """
+    elif chart == "Chart 2":
+    dxt_summary = f"""
+    DXT Top-Up Chart 2 - {insulin}
+    8-14 mmol/L: {ss.get('dxt_c2_a', 4)} units
+    14.1-20 mmol/L: {ss.get('dxt_c2_b', 6)} units
+    20.1-24 mmol/L: {ss.get('dxt_c2_c', 8)} units
+    >24 mmol/L: Inform MO
+    """
+    elif chart == "Custom":
+    dxt_summary = f"""
+    DXT Top-Up Custom Chart - {insulin}
+    {ss.get('txt_dxt_custom', '')}
+    """
+
+    
 
     plan_acute_block = f"""A. Acute Management Plan
 1) Respiratory & Oxygenation: {plan_resp}
 2) Circulatory & Inotropes: {plan_cvs}
 3) Fluid Strategy & Balance: {plan_fluid} | IV & Oral Meds: {meds_summary_str}
-4) Glycemic Management: {plan_dm}"""
+4) Glycemic Management: {plan_dm}
+DXT Top-Up: {dxt_summary}
     if plan_family:
-        plan_acute_block += f"\n5) Family Communication & Direction of Care: {plan_family}"
+    plan_acute_block += f"\n5) Family Communication & Direction of Care: {plan_family}"
     plan_acute_block += f"""\n5) Antibiotics: {plan_abx}
 6) Standard Supportive Care: {plan_standard}"""
 
@@ -2191,7 +2220,7 @@ with tab1:
         )
         referral_other = st.text_input("Specify Source", value="", key="referral_other")
         ward_bed = st.text_input("Ward / Bed No.", value="", key="ward_bed")
-        vmo_name = st.text_input("Medical Officer (MO) / Attending Specialist", value="", key="txt_vmo_name", placeholder="e.g. Dr Carmen Koay Gaik Bee / Attending MO")
+        vmo_name = st.text_input("Medical Officer (MO) / Specialist", value="", key="txt_vmo_name", placeholder="e.g. Dr Carmen Koay Gaik Bee / Attending MO")
         attending_dr = st.text_input("Attending Doctor / Team", value="", key="attending_dr")
         subspec_team = st.text_input("Subspecialty Team(s) Involved", value="", key="subspec_team")
         address = st.text_area("Patient Address", value="", key="address")
@@ -2835,7 +2864,7 @@ with tab5:
         hm_statuses = [
             "Continue in ward and discharge",
             "Withheld and restart on discharge",
-            "Withheld and KIV discharge later",
+            "Withheld and KIV restart later",
             "Off",
             "Reduce",
             "Increase"
@@ -3508,11 +3537,11 @@ with tab6:
         if sel_dvt_status == "Done":
             col_dvt1, col_dvt2 = st.columns(2)
             with col_dvt1:
-                sel_pop_l = st.selectbox("Popliteal Vein Left", ["Compressible [No DVT]", "Non-compressible [DVT Present]", "Not Examined"], key="sel_pop_l")
-                sel_pop_r = st.selectbox("Popliteal Vein Right", ["Compressible [No DVT]", "Non-compressible [DVT Present]", "Not Examined"], key="sel_pop_r")
+                sel_pop_l = st.selectbox("Popliteal Vein Left", ["Compressible", "Non-compressible", "Not Examined"], key="sel_pop_l")
+                sel_pop_r = st.selectbox("Popliteal Vein Right", ["Compressible", "Non-compressible", "Not Examined"], key="sel_pop_r")
             with col_dvt2:
-                sel_fem_l = st.selectbox("Femoral Vein Left", ["Compressible [No DVT]", "Non-compressible [DVT Present]", "Not Examined"], key="sel_fem_l")
-                sel_fem_r = st.selectbox("Femoral Vein Right", ["Compressible [No DVT]", "Non-compressible [DVT Present]", "Not Examined"], key="sel_fem_r")
+                sel_fem_l = st.selectbox("Femoral Vein Left", ["Compressible", "Non-compressible", "Not Examined"], key="sel_fem_l")
+                sel_fem_r = st.selectbox("Femoral Vein Right", ["Compressible", "Non-compressible", "Not Examined"], key="sel_fem_r")
             txt_dvt_remarks = st.text_input("DVT POCUS Remarks / Findings", value="", key="txt_dvt_remarks", placeholder="e.g. Suspicious thrombus in Right Popliteal Vein, non-compressible")
 
         st.markdown("#### 4. Cardiac POCUS & Dynamic Haemodynamics (PLR Protocol)")
@@ -3855,6 +3884,9 @@ with tab6:
         else:
             txt_dxt_custom = st.text_area(
                     "Custom insulin Top-Up Chart", key="txt_dxt_custom", height=120)
+
+        dxt_summary = f"{sel_rapid_insulin} | {sel_dxt_chart}"
+   
             st.markdown("**Premeal Top-Up Scale (Short-Acting Insulin per DXT):**") 
                     c_s1, c_s2 = st.columns(2)
         
@@ -5870,7 +5902,7 @@ with tab8:
             plan_fluid_val = ss.get('txt_plan_fluid', '').strip() or f"Aim balance: {ss.get('txt_so_fluid_balance_aim', 'Aim Neutral')}"
             plan_dm_val = ss.get('txt_plan_dm', '').strip() or "None / Not Required"
             plan_abx_val = ss.get('txt_plan_abx', '').strip() or "Cont current ABX regimen"
-            plan_std_val = ss.get('txt_plan_standard', '').strip() or 'LMWH 5000u BD, Chest physio, Deep breathing exercise, Limb physio, Rest in bed'
+            plan_std_val = ss.get('txt_plan_standard', '').strip() or 'LMWH /sc heparin 5000u BD, Chest physio, Deep breathing exercise, Limb physio, Rest in bed'
 
             p6_text = (
                 f"<b>A. Acute Management Plan:</b><br/>"
