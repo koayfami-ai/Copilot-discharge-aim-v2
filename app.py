@@ -3832,8 +3832,32 @@ with tab6:
             txt_dis_glycemic_dose_val = st.text_input("Discharge Glycemic Dosage Details", value="", key="txt_dis_glycemic_dose_val", placeholder="e.g. Glargine 12u ON + Metformin 500mg BD")
 
         with c_dm2:
-            st.markdown("**Premeal Top-Up Scale (Short-Acting Insulin per DXT):**")
-            c_s1, c_s2 = st.columns(2)
+
+            st.markdown("### 💉 Simplified Premeal Insulin Top-Up Chart")
+            sel_rapid_insulin = st.selectbox("Insulin Type",[
+                "SC Actrapid", "SC Novorapid"], key="sel_dxt_insulin")
+            sel_dxt_chart = st.selectbox("Chart Type", ["Chart 1", "Chart 2", "Custom"], key="sel_dxt_chart")
+            if sel_dxt_chart == "Chart 1":
+                st.markdown("#### Chart 1")
+                c1, c2 = st.columns(2)
+                with c1: 
+                    dxt_c1_a = st.number_input("8 - 12 mmol/L", min_value=0, max_value=50, value=0, key="dxt_c1_a")
+                    dxt_c1_b = st.number_input("12.1 - 16 mmol/L", min_value=0, max_value=50, value=6, key="dxt_c1_b")
+                with c2: 
+                    dxt_c1_c = st.number_input("16.1 - 20 mmol/L", min_value=0, max_value=50, value=8, key="dxt_c1_c")
+                    dxt_c1_d = st.number_input("20.1 - 24 mmol/L", min_value=0, max_value=50, value=10, key="dxt_c1_d")
+                st.warning(">24 mmol/L : Inform MO"
+        elif sel_dxt_chart == "Chart 2":
+            st.markdown("#### Chart 2")dxt_c2_a = st.number_input("8 - 14 mmol/L", min_value=0, max_value=50, value=4, key="dxt_c2_a")
+                    dxt_c2_b = st.number_input("14.1 - 20 mmol/L", min_value=0, max_value=50, value=6, key="dxt_c2_b")
+                    dxt_c2_c = st.number_input("20.1 - 24 mmol/L", min_value=0, max_value=50, value=8, key="dxt_c2_c")
+            st.warning(">24 mmol/L : Inform MO")
+        else:
+            txt_dxt_custom = st.text_area(
+                    "Custom insulin Top-Up Chart", key="txt_dxt_custom", height=120)
+            st.markdown("**Premeal Top-Up Scale (Short-Acting Insulin per DXT):**") 
+                    c_s1, c_s2 = st.columns(2)
+        
             with c_s1:
                 txt_dxt_range_1 = st.text_input("DXT Range #1", value="10.1 - 14.0", key="txt_dxt_range_1")
                 txt_dxt_range_2 = st.text_input("DXT Range #2", value="14.1 - 18.0", key="txt_dxt_range_2")
@@ -3842,11 +3866,12 @@ with tab6:
             with c_s2:
                 txt_ins_dose_1 = st.text_input("Actrapid Dose #1", value="4 units STAT", key="txt_ins_dose_1")
                 txt_ins_dose_2 = st.text_input("Actrapid Dose #2", value="6 units STAT", key="txt_ins_dose_2")
-                txt_ins_dose_3 = st.text_input("Actrapid Dose #3", value="8 units STAT", key="txt_ins_dose_3")
+                txt_ins_dose_3 = st.text
+                _input("Actrapid Dose #3", value="8 units STAT", key="txt_ins_dose_3")
                 txt_ins_dose_4 = st.text_input("Actrapid Dose #4", value="10 units + Call Dr", key="txt_ins_dose_4")
 
         if sel_inpatient_glycemic_regime == "VRII Infusion":
-            col_vr1, col_vr2 = st.columns(2)
+            col_vr1, col_vr2 = st.columns(2
             with col_vr1:
                 sel_vrii_scale = st.selectbox("VRII Scale (1–8 / Custom)", ["Scale 1", "Scale 2", "Scale 3", "Scale 4", "Scale 5", "Scale 6", "Scale 7", "Scale 8", "Custom Scale"], key="sel_vrii_scale")
                 st.caption("⚡ **Fixed VRII Scale Unit**: `units/kg/hr` + Basal Insulin")
