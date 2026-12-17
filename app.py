@@ -3983,15 +3983,19 @@ with tab6:
                            
              
             elif sel_dxt_chart == "Chart 2":
-                st.markdown("#### Chart 2")dxt_c2_a = st.number_input("8 - 14 mmol/L", min_value=0, max_value=50, value=4, key="dxt_c2_a")
+                dxt_summary = f"""
+                st.markdown("#### Chart 2")
+                    dxt_c2_a = st.number_input("8 - 14 mmol/L", min_value=0, max_value=50, value=4, key="dxt_c2_a")
                     dxt_c2_b = st.number_input("14.1 - 20 mmol/L", min_value=0, max_value=50, value=6, key="dxt_c2_b")
                     dxt_c2_c = st.number_input("20.1 - 24 mmol/L", min_value=0, max_value=50, value=8, key="dxt_c2_c")
                 st.warning(">24 mmol/L : Inform MO")
-        else:
-            txt_dxt_custom = st.text_area(
+                """
+            
+            else:
+                txt_dxt_custom = st.text_area(
                     "Custom insulin Top-Up Chart", key="txt_dxt_custom", height=120)
-
-        dxt_summary = f"{sel_rapid_insulin} | {sel_dxt_chart}"
+                
+            dxt_summary = f"{sel_rapid_insulin} | {sel_dxt_chart}"
    
             st.markdown("**Premeal Top-Up Scale (Short-Acting Insulin per DXT):**") 
                     c_s1, c_s2 = st.columns(2)
