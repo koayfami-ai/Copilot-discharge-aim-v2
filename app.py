@@ -1877,7 +1877,7 @@ def _get_active_problem_list_summary(ss):
 
 # Using main _get_active_inpatient_meds_summary helper defined above
 
-def _get_antibiotic_renal_dosing(drug_name, crcl)
+def _get_antibiotic_renal_dosing(drug_name, crcl):
     import math
     try:
         crcl = float(crcl)
