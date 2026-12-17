@@ -3678,35 +3678,34 @@ with tab6:
         st.markdown("#### 💧 Drainage / Aspirate Chart")
         chk_drainage = st.checkbox("Drainage / Aspirate Present",
             key="chk_drainage")
-            if chk_drainage:
-                col_d1, col_d2, col_d3 = st.columns(3)
-            with col_d1:
-                sel_drain_type = st.selectbox("Drainage Type",
+        if chk_drainage:
+            col_d1, col_d2, col_d3 = st.columns(3)
+        with col_d1:
+            sel_drain_type = st.selectbox("Drainage Type",
                                               ["Chest Drain",
                                                "Peritoneal Drain",
                                                "NG Aspirate",
                                                "Nephrostomy",
                                                "Other"], key="sel_drain_type")
-            with col_d2: 
-                num_drain_output = st.number_input(
-                    "Drainage Output (mL/24h)",
-                    min_value=0,
-                    max_value=20000,
-                    value=0,
-                    key="num_drain_output")
+        with col_d2: 
+            num_drain_output = st.number_input(
+                "Drainage Output (mL/24h)",
+                min_value=0,
+                max_value=20000,
+                value=0,
+                key="num_drain_output")
                 
-            with col_d3:
-                sel_drain_appearance = st.selectbox("Drainage Appearance",[
-                    "Not Specified",
-                    "Serous",
-                    "Haemoserous",
-                    "Bloodstained",
-                    "Purulent",
-                    "Bilious",
-                    "Frank blood",
-                    "Milky",
-                    "Other"], key="sel_drain_appearance")
-        
+        with col_d3:
+            sel_drain_appearance = st.selectbox("Drainage Appearance",[
+                "Not Specified",
+                "Serous",
+                "Haemoserous",
+                "Bloodstained",
+                "Purulent",
+                "Bilious",
+                "Frank blood",
+                "Milky",
+                "Other"], key="sel_drain_appearance")
         txt_drain_remarks = st.text_area("Drainage / Aspirate Remarks",key="txt_drain_remarks",height=80)
 
     st.markdown("#### 🧪 Electrolytes Reference Guide Table")
