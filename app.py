@@ -4055,7 +4055,7 @@ with tab6:
                     min_value=0,
                     max_value=50,
                     value=8,
-                    key="dxt_c2_c)
+                    key="dxt_c2_c")
                     
                 st.warning(">24 mmol/L : Inform MO")
                     
