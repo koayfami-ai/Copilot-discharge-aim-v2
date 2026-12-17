@@ -3600,33 +3600,33 @@ with tab6:
 
         st.markdown("---")
 
-    with tab_w2:
-        st.subheader("🩺 Section 5: POCUS Assessments & Haemodynamic Monitoring")
+        with tab_w2:
+            st.subheader("🩺 Section 5: POCUS Assessments & Haemodynamic Monitoring")
 
-        st.markdown("#### 1. Lung POCUS (12-Zone Score /36 vs Anterior 8-Zone /24)")
-        sel_pocus_lung_status = st.selectbox("Lung POCUS Assessment Status", ["Not Done", "Done"], key="sel_pocus_lung_status")
-        if sel_pocus_lung_status == "Done":
-            col_lp1, col_lp2 = st.columns(2)
+            st.markdown("#### 1. Lung POCUS (12-Zone Score /36 vs Anterior 8-Zone /24)")
+            sel_pocus_lung_status = st.selectbox("Lung POCUS Assessment Status", ["Not Done", "Done"], key="sel_pocus_lung_status")
+            if sel_pocus_lung_status == "Done":
+                col_lp1, col_lp2 = st.columns(2)
             with col_lp1:
                 rad_lung_mode = st.radio("Lung POCUS Assessment Mode", ["12-Zone Assessment (Score /36)", "Anterior 8-Zone Assessment (/24)"], key="rad_lung_mode")
                 num_lus_score = st.number_input("Lung Ultrasound Score (LUS)", min_value=0, max_value=36 if "12" in rad_lung_mode else 24, value=0, step=1, key="num_lus_score")
             with col_lp2:
                 txt_pocus_lung = st.text_area("Lung POCUS Zone Findings & Details", value="", key="txt_pocus_lung", placeholder="e.g. R1-R4: A-lines; R5-R6 & L5-L6: Coalescent B-lines with small subpleural consolidation")
 
-        st.markdown("#### 2. Vascular POCUS & VExUS Venous Congestion Grade")
-        sel_pocus_vessels_status = st.selectbox("Vascular / IVC POCUS Status", ["Not Done", "Done"], key="sel_pocus_vessels_status")
-        if sel_pocus_vessels_status == "Done":
-            c_vp1, c_vp2 = st.columns(2)
+            st.markdown("#### 2. Vascular POCUS & VExUS Venous Congestion Grade")
+            sel_pocus_vessels_status = st.selectbox("Vascular / IVC POCUS Status", ["Not Done", "Done"], key="sel_pocus_vessels_status")
+            if sel_pocus_vessels_status == "Done":
+                c_vp1, c_vp2 = st.columns(2)
             with c_vp1:
                 num_ivc_diam = st.number_input("IVC Diameter (cm)", min_value=0.0, max_value=5.0, value=0.0, step=0.1, key="num_ivc_diam")
                 sel_ivc_coll = st.selectbox("IVC Collapsibility", ["Not Examined", "Collapsible >50%", "Collapsible <50%", "Distended"], key="sel_ivc_coll")
             with c_vp2:
                 sel_vexus_grade = st.selectbox("VExUS Overall Venous Congestion Grade", ["Not Done", "None / Grade 0", "Mild Venous Congestion (Grade 1)", "Moderate Venous Congestion (Grade 2)", "Severe Venous Congestion (Grade 3)"], key="sel_vexus_grade")
 
-        st.markdown("#### 3. Deep Vein Assessment (DVT POCUS)")
-        sel_dvt_status = st.selectbox("DVT POCUS Assessment Status", ["Not Done", "Done"], key="sel_dvt_status")
-        if sel_dvt_status == "Done":
-            col_dvt1, col_dvt2 = st.columns(2)
+            st.markdown("#### 3. Deep Vein Assessment (DVT POCUS)")
+            sel_dvt_status = st.selectbox("DVT POCUS Assessment Status", ["Not Done", "Done"], key="sel_dvt_status")
+            if sel_dvt_status == "Done":
+                col_dvt1, col_dvt2 = st.columns(2)
             with col_dvt1:
                 sel_pop_l = st.selectbox("Popliteal Vein Left", ["Compressible", "Non-compressible", "Not Examined"], key="sel_pop_l")
                 sel_pop_r = st.selectbox("Popliteal Vein Right", ["Compressible", "Non-compressible", "Not Examined"], key="sel_pop_r")
@@ -3635,14 +3635,14 @@ with tab6:
                 sel_fem_r = st.selectbox("Femoral Vein Right", ["Compressible", "Non-compressible", "Not Examined"], key="sel_fem_r")
             txt_dvt_remarks = st.text_input("DVT POCUS Remarks / Findings", value="", key="txt_dvt_remarks", placeholder="e.g. Suspicious thrombus in Right Popliteal Vein, non-compressible")
 
-        st.markdown("#### 4. Cardiac POCUS & Dynamic Haemodynamics (PLR Protocol)")
-        sel_pocus_heart_status = st.selectbox("Cardiac POCUS Status", ["Not Done", "Done"], key="sel_pocus_heart_status")
-        if sel_pocus_heart_status == "Done":
-            txt_pocus_heart = st.text_area("Cardiac POCUS Findings (LV EF%, RV size/strain, Pericardial fluid, Valves)", value="", key="txt_pocus_heart", placeholder="e.g. Visually moderately impaired LV EF ~35%, normal RV size, no pericardial effusion")
+            st.markdown("#### 4. Cardiac POCUS & Dynamic Haemodynamics (PLR Protocol)")
+            sel_pocus_heart_status = st.selectbox("Cardiac POCUS Status", ["Not Done", "Done"], key="sel_pocus_heart_status")
+            if sel_pocus_heart_status == "Done":
+                txt_pocus_heart = st.text_area("Cardiac POCUS Findings (LV EF%, RV size/strain, Pericardial fluid, Valves)", value="", key="txt_pocus_heart", placeholder="e.g. Visually moderately impaired LV EF ~35%, normal RV size, no pericardial effusion")
 
-        sel_vti_status = st.selectbox("VTI / PLR Challenge Assessment Status", ["Not Done", "Done"], key="sel_vti_status")
-        if sel_vti_status == "Done":
-            col_plr1, col_plr2, col_plr3 = st.columns(3)
+            sel_vti_status = st.selectbox("VTI / PLR Challenge Assessment Status", ["Not Done", "Done"], key="sel_vti_status")
+            if sel_vti_status == "Done":
+                col_plr1, col_plr2, col_plr3 = st.columns(3)
             with col_plr1:
                 num_vti_pre = st.number_input("VTI Pre-PLR / Challenge (cm)", min_value=0.0, max_value=50.0, value=0.0, step=0.5, key="num_vti_pre")
                 num_sv_pre = st.number_input("Stroke Volume Pre (mL)", min_value=0.0, max_value=200.0, value=0.0, step=1.0, key="num_sv_pre")
@@ -3652,21 +3652,21 @@ with tab6:
                 num_sv_post = st.number_input("Stroke Volume Post (mL)", min_value=0.0, max_value=200.0, value=0.0, step=1.0, key="num_sv_post")
                 num_co_post = st.number_input("Cardiac Output Post (L/min)", min_value=0.0, max_value=20.0, value=0.0, step=0.1, key="num_co_post")
 
-            vti_chg_pct = round(((num_vti_post - num_vti_pre) / num_vti_pre) * 100.0, 1) if num_vti_pre > 0 else 0.0
-            sv_chg_pct = round(((num_sv_post - num_sv_pre) / num_sv_pre) * 100.0, 1) if num_sv_pre > 0 else 0.0
-            co_chg_pct = round(((num_co_post - num_co_pre) / num_co_pre) * 100.0, 1) if num_co_pre > 0 else 0.0
+                vti_chg_pct = round(((num_vti_post - num_vti_pre) / num_vti_pre) * 100.0, 1) if num_vti_pre > 0 else 0.0
+                sv_chg_pct = round(((num_sv_post - num_sv_pre) / num_sv_pre) * 100.0, 1) if num_sv_pre > 0 else 0.0
+                co_chg_pct = round(((num_co_post - num_co_pre) / num_co_pre) * 100.0, 1) if num_co_pre > 0 else 0.0
 
             with col_plr3:
                 st.metric("Δ VTI % Post-PLR", f"{vti_chg_pct}%", delta="Fluid Responsive (>10-15%)" if vti_chg_pct >= 10.0 else "Non-Responsive (<10%)")
                 st.caption(f"Δ SV: {sv_chg_pct}% | Δ CO: {co_chg_pct}% post-PLR")
                 txt_plr_comment = st.text_input("Fluid Responsiveness / Tolerance Comment", value="", key="txt_plr_comment", placeholder="e.g. Fluid Responsive (ΔVTI 16.7%), Fluid Tolerant")
 
-        st.markdown("### 🧠 Clinical & Ultrasound Interpretations")
-        txt_interp_fluid_hemo_status = st.text_area("Fluid & Hemodynamic Status", value="", key="txt_interp_fluid_hemo_status", placeholder="e.g. Hypervolemic with venous congestion (VExUS Grade 2), fluid responsive on PLR challenge")
-        txt_overall_interpretation = st.text_area("Overall Clinical Interpretation & Master Impression", value="", key="txt_overall_interpretation", placeholder="e.g. Acute Decompensated Heart Failure secondary to NSTEMI with AKI Stage 2")
-        txt_sec5_others = st.text_input("Section 5 POCUS Remarks / Additional Scan Notes", value="", key="txt_sec5_others", placeholder="e.g. Other organ POCUS, pleural effusion tap notes, serial VExUS comparison...")
+            st.markdown("### 🧠 Clinical & Ultrasound Interpretations")
+            txt_interp_fluid_hemo_status = st.text_area("Fluid & Hemodynamic Status", value="", key="txt_interp_fluid_hemo_status", placeholder="e.g. Hypervolemic with venous congestion (VExUS Grade 2), fluid responsive on PLR challenge")
+            txt_overall_interpretation = st.text_area("Overall Clinical Interpretation & Master Impression", value="", key="txt_overall_interpretation", placeholder="e.g. Acute Decompensated Heart Failure secondary to NSTEMI with AKI Stage 2")
+            txt_sec5_others = st.text_input("Section 5 POCUS Remarks / Additional Scan Notes", value="", key="txt_sec5_others", placeholder="e.g. Other organ POCUS, pleural effusion tap notes, serial VExUS comparison...")
 
-        st.markdown("---")
+            st.markdown("---")
 
     with tab_w3:
         st.subheader("🖼️ Section 6: Radiological Investigations")
