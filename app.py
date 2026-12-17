@@ -4119,10 +4119,10 @@ st.markdown("---")
 st.subheader("🩸 Section 10: Renal Replacement Therapy (RRT) & Dialysis")
 sel_dialysis_needed = st.selectbox("Inpatient Dialysis / RRT Required?", ["No", "Yes"], key="sel_dialysis_needed")
 
-    if sel_dialysis_needed == "Yes":
-        col_d1, col_d2 = st.columns(2)
-        with col_d1:
-            sel_dialysis_mode = st.selectbox("Dialysis Mode", [
+if sel_dialysis_needed == "Yes":
+    col_d1, col_d2 = st.columns(2)
+    with col_d1:
+        sel_dialysis_mode = st.selectbox("Dialysis Mode", [
                 "IHD (Intermittent Hemodialysis)",
                 "SLEDD-F / SLED (Sustained Low-Efficiency Diafiltration)",
                 "SCUF (Slow Continuous Ultrafiltration)",
