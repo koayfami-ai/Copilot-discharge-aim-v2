@@ -4010,7 +4010,7 @@ with tab6:
         st.markdown("---")
 
     with tab_w4:
-        st.subheader("🥗 Section 9: Diet, Nutrition & Enteral Calculator")
+            st.subheader("🥗 Section 9: Diet, Nutrition & Enteral Calculator")
         
     # Height & Weight Auto-Calculator
     c_nw1, c_nw2, c_nw3 = st.columns(3)
