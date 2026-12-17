@@ -2734,21 +2734,21 @@ with tab4:
         )
         
         for idx, row in edited_labs_df.iterrows():
-        p_name = str(row.get("Parameter", "")).strip()
-        p_unit = str(row.get("Unit", "")).strip()
-        p_key = p_name.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
+            p_name = str(row.get("Parameter", "")).strip()
+            p_unit = str(row.get("Unit", "")).strip()
+            p_key = p_name.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
 
-        v1 = str(row.get("Col1", "")) if row.get("Col1") is not None else ""
-        v2 = str(row.get("Col2", "")) if row.get("Col2") is not None else ""
-        v3 = str(row.get("Col3", "")) if row.get("Col3") is not None else ""
-        v4 = str(row.get("Col4", "")) if row.get("Col4") is not None else ""
-        v5 = str(row.get("Col5", "")) if row.get("Col5") is not None else ""
-
-        st.session_state[f"sel_{p_key}_d1"] = v1
-        st.session_state[f"sel_{p_key}_d2"] = v2
-        st.session_state[f"sel_{p_key}_d3"] = v3
-        st.session_state[f"sel_{p_key}_d4"] = v4
-        st.session_state[f"sel_{p_key}_d5"] = v5
+            v1 = str(row.get("Col1", "")) if row.get("Col1") is not None else ""
+            v2 = str(row.get("Col2", "")) if row.get("Col2") is not None else ""
+            v3 = str(row.get("Col3", "")) if row.get("Col3") is not None else ""
+            v4 = str(row.get("Col4", "")) if row.get("Col4") is not None else ""
+            v5 = str(row.get("Col5", "")) if row.get("Col5") is not None else ""
+            
+            st.session_state[f"sel_{p_key}_d1"] = v1
+            st.session_state[f"sel_{p_key}_d2"] = v2
+            st.session_state[f"sel_{p_key}_d3"] = v3
+            st.session_state[f"sel_{p_key}_d4"] = v4
+            st.session_state[f"sel_{p_key}_d5"] = v5
         
         if p_name:
             lab_inputs[p_name] = (p_name, p_unit, v1, v2, v3, v4, v5)
