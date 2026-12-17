@@ -2699,19 +2699,18 @@ with tab4:
     lab_inputs = {}
     
     if entry_mode == "📱 Mobile Touch Grid (Scrollable Spreadsheet - Best for Phones)":
-            st.caption(
-                "Enter serial values across columns for each lab parameter.")
+        st.caption(
+            "Enter serial values across columns for each lab parameter.")
         
         if pd is not None:
             cfg_labs = {
                 "Parameter": st.column_config.TextColumn(
                     "Parameter", disabled=True),
                 "Unit": st.column_config.TextColumn(
-                    "Unit", disabled=True),
-                "Col1": st.column_config.TextColumn(date_adm_str),
-                "Col2": st.column_config.TextColumn(date_mid1_str),
-                "Col3": st.column_config.TextColumn(date_mid2_str),
-                "Col4": st.column_config.TextColumn(date_mid3_str),
+                    "Unit", disabled=True),"Col1": st.column_config.TextColumn(date_adm_str),
+            "Col2": st.column_config.TextColumn(date_mid1_str),
+            "Col3": st.column_config.TextColumn(date_mid2_str),
+            "Col4": st.column_config.TextColumn(date_mid3_str),
                 "Col5": st.column_config.TextColumn(date_dis_str)
             }
 
