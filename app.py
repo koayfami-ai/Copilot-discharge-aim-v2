@@ -2711,48 +2711,47 @@ with tab4:
             }
 
     lab_rows = []
-        for item in lab_params:
-            p, u = _get_p_u(item)
-            p_key = p.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
-            lab_rows.append({
-                "Parameter": p,
-                "Unit": u,
-                "Col1": st.session_state.get(f"sel_{p_key}_d1", ""),
-                "Col2": st.session_state.get(f"sel_{p_key}_d2", ""),
-                "Col3": st.session_state.get(f"sel_{p_key}_d3", ""),
-                "Col4": st.session_state.get(f"sel_{p_key}_d4", ""),
-                "Col5": st.session_state.get(f"sel_{p_key}_d5", "")
-                })
+    for item in lab_params:
+        p, u = _get_p_u(item)
+        p_key = p.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
+    lab_rows.append({
+            "Parameter": p,
+            "Unit": u,
+            "Col1": st.session_state.get(f"sel_{p_key}_d1", ""),
+            "Col2": st.session_state.get(f"sel_{p_key}_d2", ""),
+            "Col3": st.session_state.get(f"sel_{p_key}_d3", ""),
+            "Col4": st.session_state.get(f"sel_{p_key}_d4", ""),
+            "Col5": st.session_state.get(f"sel_{p_key}_d5", "")
+            })
 
-        df_labs_init = pd.DataFrame(lab_rows)
+    df_labs_init = pd.DataFrame(lab_rows)
 
-        edited_labs_df = st.data_editor(
-            df_labs_init,
-            column_config=cfg_labs,
-            num_rows="fixed",
-            **_w_kw(True),
-            key=f"mob_editor_labs_{st.session_state.get('draft_restore_version', 0)}"
-            )
+    edited_labs_df = st.data_editor(
+        df_labs_init,
+        column_config=cfg_labs,
+        num_rows="fixed",
+        **_w_kw(True),
+        key=f"mob_editor_labs_{st.session_state.get('draft_restore_version', 0)}"
+        )
+    for idx, row in edited_labs_df.iterrows():
+        p_name = str(row.get("Parameter", "")).strip()
+        p_unit = str(row.get("Unit", "")).strip()
+        p_key = p_name.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
 
-        for idx, row in edited_labs_df.iterrows():
-            p_name = str(row.get("Parameter", "")).strip()
-            p_unit = str(row.get("Unit", "")).strip()
-            p_key = p_name.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
+        v1 = str(row.get("Col1", "")) if row.get("Col1") is not None else ""
+        v2 = str(row.get("Col2", "")) if row.get("Col2") is not None else ""
+        v3 = str(row.get("Col3", "")) if row.get("Col3") is not None else ""
+        v4 = str(row.get("Col4", "")) if row.get("Col4") is not None else ""
+        v5 = str(row.get("Col5", "")) if row.get("Col5") is not None else ""
 
-            v1 = str(row.get("Col1", "")) if row.get("Col1") is not None else ""
-            v2 = str(row.get("Col2", "")) if row.get("Col2") is not None else ""
-            v3 = str(row.get("Col3", "")) if row.get("Col3") is not None else ""
-            v4 = str(row.get("Col4", "")) if row.get("Col4") is not None else ""
-            v5 = str(row.get("Col5", "")) if row.get("Col5") is not None else ""
-
-            st.session_state[f"sel_{p_key}_d1"] = v1
-            st.session_state[f"sel_{p_key}_d2"] = v2
-            st.session_state[f"sel_{p_key}_d3"] = v3
-            st.session_state[f"sel_{p_key}_d4"] = v4
-            st.session_state[f"sel_{p_key}_d5"] = v5
+        st.session_state[f"sel_{p_key}_d1"] = v1
+        st.session_state[f"sel_{p_key}_d2"] = v2
+        st.session_state[f"sel_{p_key}_d3"] = v3
+        st.session_state[f"sel_{p_key}_d4"] = v4
+        st.session_state[f"sel_{p_key}_d5"] = v5
             
     if p_name:
-            lab_inputs[p_name] = (p_name, p_unit, v1, v2, v3, v4, v5)
+        lab_inputs[p_name] = (p_name, p_unit, v1, v2, v3, v4, v5)
     else:
         st.warning("Pandas is required for spreadsheet view. Reverting to form field view below.")
 
