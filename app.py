@@ -3999,10 +3999,10 @@ with tab6:
                 dxt_summary = f"""
             DXT Top Up Chart ({sel_rapid_insulin})
             
-            8 - 12 mmol/L     = {dxt_c1_a} units
-            12.1 - 16 mmol/L  = {dxt_c1_b} units
-            16.1 - 20 mmol/L  = {dxt_c1_c} units
-            20.1 - 24 mmol/L  = {dxt_c1_d} units
+            8 - 12 mmol/L = {st.session_state.get("dxt_c1_a", "Not set")} units
+            12.1 - 16 mmol/L  = {st.session_state.get("dxt_c1_b", "Not set")} units
+            16.1 - 20 mmol/L  = {st.session_state.get("dxt_c1_c", "Not set")} units
+            20.1 - 24 mmol/L  = {st.session_state.get("dxt_c1_d", "Not set")} units
             >24 mmol/L        = Inform MO
             """
             elif sel_dxt_chart == "Chart 2":
