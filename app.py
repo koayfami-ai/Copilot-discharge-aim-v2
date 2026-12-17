@@ -4014,12 +4014,12 @@ with tab6:
         
     # Height & Weight Auto-Calculator
     c_nw1, c_nw2, c_nw3 = st.columns(3)
-    with c_nw1:
-        num_pt_height_cm = st.number_input("Patient Height (cm)", min_value=100.0, max_value=250.0, value=float(st.session_state.get("num_pt_height_cm", 165.0)), step=0.5, key="num_pt_height_cm")
-    with c_nw2:
-        num_pt_weight_kg = st.number_input("Patient Actual Weight (kg)", min_value=10.0, max_value=250.0, value=float(st.session_state.get("num_pt_weight_kg", 60.0)), step=0.5, key="num_pt_actual_wt_diet")
-    with c_nw3:
-        is_female = 'f' in str(st.session_state.get('age_sex', '')).lower() or 'female' in str(st.session_state.get('age_sex', '')).lower()
+        with c_nw1:
+            num_pt_height_cm = st.number_input("Patient Height (cm)", min_value=100.0, max_value=250.0, value=float(st.session_state.get("num_pt_height_cm", 165.0)), step=0.5, key="num_pt_height_cm")
+        with c_nw2:
+            num_pt_weight_kg = st.number_input("Patient Actual Weight (kg)", min_value=10.0, max_value=250.0, value=float(st.session_state.get("num_pt_weight_kg", 60.0)), step=0.5, key="num_pt_actual_wt_diet")
+        with c_nw3:
+            is_female = 'f' in str(st.session_state.get('age_sex', '')).lower() or 'female' in str(st.session_state.get('age_sex', '')).lower()
         calc_ibw = round(45.5 + 0.91 * (num_pt_height_cm - 152.4), 1) if is_female else round(50.0 + 0.91 * (num_pt_height_cm - 152.4), 1)
         calc_abw = round(calc_ibw + 0.4 * (num_pt_weight_kg - calc_ibw), 1) if num_pt_weight_kg > calc_ibw else num_pt_weight_kg
         st.metric("Ideal Weight (IBW)", f"{calc_ibw} kg", delta=f"Adjusted (ABW): {calc_abw} kg")
@@ -4028,8 +4028,8 @@ with tab6:
         sel_wt = num_pt_weight_kg if rad_wt_basis == "Actual Weight" else (calc_abw if "Adjusted" in rad_wt_basis else calc_ibw)
 
     col_nut1, col_nut2 = st.columns(2)
-    with col_nut1:
-        txt_nut_fluid = st.text_input("Fluid Target / Balance", value="", key="txt_nut_fluid", placeholder="e.g. 1.5L / 24h or Restricted 1.2L")
+        with col_nut1:
+            txt_nut_fluid = st.text_input("Fluid Target / Balance", value="", key="txt_nut_fluid", placeholder="e.g. 1.5L / 24h or Restricted 1.2L")
         num_nut_protein = st.number_input("Protein Target (g/kg/day)", min_value=0.4, max_value=2.5, value=1.2, step=0.1, key="num_nut_protein")
         tot_protein = round(sel_wt * num_nut_protein, 1)
         st.caption(f"⚡ Calculated Total Daily Protein: **{tot_protein} g/day** ({sel_wt} kg × {num_nut_protein} g/kg)")
@@ -4038,8 +4038,8 @@ with tab6:
         tot_carbs = round(sel_wt * num_nut_carbs, 1)
         st.caption(f"⚡ Calculated Total Daily Carbs: **{tot_carbs} g/day**")
 
-    with col_nut2:
-        num_nut_fat = st.number_input("Fat Target (g/kg/day)", min_value=0.5, max_value=2.5, value=1.0, step=0.1, key="num_nut_fat")
+        with col_nut2:
+            num_nut_fat = st.number_input("Fat Target (g/kg/day)", min_value=0.5, max_value=2.5, value=1.0, step=0.1, key="num_nut_fat")
         tot_fat = round(sel_wt * num_nut_fat, 1)
         st.caption(f"⚡ Calculated Total Daily Fat: **{tot_fat} g/day**")
 
@@ -4054,35 +4054,35 @@ with tab6:
 
     st.markdown("---")
 
-    st.subheader("🩸 Glucose monitoring and glycemic mx")
+        st.subheader("🩸 Glucose monitoring and glycemic mx")
     c_dm1, c_dm2 = st.columns(2)
-    with c_dm1:
-        txt_so_dxt_target = st.text_input("Target DXT Range (mmol/L)", value="4.0 - 10.0 mmol/L", key="txt_so_dxt_target")
+        with c_dm1:
+            txt_so_dxt_target = st.text_input("Target DXT Range (mmol/L)", value="4.0 - 10.0 mmol/L", key="txt_so_dxt_target")
         sel_dxt_freq = st.selectbox("DXT Monitoring Frequency", ["OFF", "QID", "TDS", "BD", "OD", "4 hrly", "2 hrly", "1 hrly", "hrly"], key="sel_dxt_freq")
         sel_inpatient_glycemic_regime = st.selectbox("Inpatient Glycemic Regime", ["None / Not Required", "OHA Only", "Basal Regime", "Basal Plus", "Basal-Bolus Regime", "VRII Infusion", "Fixed Rate Insulin Infusion", "Pre-mixed Mixtard BD"], key="sel_inpatient_glycemic_regime")
-    if sel_inpatient_glycemic_regime == "Fixed Rate Insulin Infusion":
-        txt_fixed_rate_dose = st.text_input("Fixed Rate Infusion Rate / Dose", value="", key="txt_fixed_rate_dose", placeholder="e.g. Actrapid 2 units/hr fixed infusion")
+        if sel_inpatient_glycemic_regime == "Fixed Rate Insulin Infusion":
+            txt_fixed_rate_dose = st.text_input("Fixed Rate Infusion Rate / Dose", value="", key="txt_fixed_rate_dose", placeholder="e.g. Actrapid 2 units/hr fixed infusion")
             
-    st.markdown("**1. Basal / Intermediate Insulin Selection:**")
+        st.markdown("**1. Basal / Intermediate Insulin Selection:**")
     c_b1, c_b2 = st.columns([1.5, 1])
-    with c_b1:
-        sel_basal_type = st.selectbox("Basal Agent & Timing", ["None / Off", "SC Insulatard BD", "SC Insulatard ON", "SC Insulatard OM", "SC Glargine OM", "SC Glargine ON", "SC Glargine BD", "SC Mixtard BD", "SC Mixtard OM/ON"], key="sel_basal_type")
-    with c_b2:
-        txt_basal_dose_val = st.text_input("Basal Dosage Details", value="", key="txt_basal_dose_val", placeholder="e.g. 14 units")
+        with c_b1:
+            sel_basal_type = st.selectbox("Basal Agent & Timing", ["None / Off", "SC Insulatard BD", "SC Insulatard ON", "SC Insulatard OM", "SC Glargine OM", "SC Glargine ON", "SC Glargine BD", "SC Mixtard BD", "SC Mixtard OM/ON"], key="sel_basal_type")
+        with c_b2:
+            txt_basal_dose_val = st.text_input("Basal Dosage Details", value="", key="txt_basal_dose_val", placeholder="e.g. 14 units")
 
-    st.markdown("**2. Prandial / Short-Acting Insulin Selection:**")
+        st.markdown("**2. Prandial / Short-Acting Insulin Selection:**")
     c_pr1, c_pr2 = st.columns([1.5, 1])
-    with c_pr1:
-        sel_type2_act = st.selectbox("Short-Acting Agent & Timing", ["None / Off", "SC Actrapid TDS", "SC Novorapid TDS", "SC Actrapid pre-breakfast", "SC Actrapid pre-lunch", "SC Actrapid pre-dinner", "SC Novorapid pre-breakfast", "SC Novorapid pre-lunch", "SC Novorapid pre-dinner", "As per top-up chart"], key="sel_type2_act")
-    with c_pr2:
-        txt_prandial_dose_val = st.text_input("Prandial Dosage Details", value="", key="txt_prandial_dose_val", placeholder="e.g. 6 units")
+        with c_pr1:
+            sel_type2_act = st.selectbox("Short-Acting Agent & Timing", ["None / Off", "SC Actrapid TDS", "SC Novorapid TDS", "SC Actrapid pre-breakfast", "SC Actrapid pre-lunch", "SC Actrapid pre-dinner", "SC Novorapid pre-breakfast", "SC Novorapid pre-lunch", "SC Novorapid pre-dinner", "As per top-up chart"], key="sel_type2_act")
+        with c_pr2:
+            txt_prandial_dose_val = st.text_input("Prandial Dosage Details", value="", key="txt_prandial_dose_val", placeholder="e.g. 6 units")
 
-    st.markdown("**3. VRII Infusion Selection:**")
-    c_vr_a, c_vr_b = st.columns([1.5, 1])
-    with c_vr_a:
-        sel_vrii_action = st.selectbox("VRII Action", ["None / Off", "Cont VRII", "Increase VRII to Scale", "Reduce VRII to Scale", "Off VRII"], key="sel_vrii_action")
-    with c_vr_b:
-        txt_vrii_scale_val = st.text_input("Scale / Dosage Details", value="", key="txt_vrii_scale_val", placeholder="e.g. Scale 2 [0.05 u/kg/hr]")
+        st.markdown("**3. VRII Infusion Selection:**")
+        c_vr_a, c_vr_b = st.columns([1.5, 1])
+        with c_vr_a:
+            sel_vrii_action = st.selectbox("VRII Action", ["None / Off", "Cont VRII", "Increase VRII to Scale", "Reduce VRII to Scale", "Off VRII"], key="sel_vrii_action")
+        with c_vr_b:
+            txt_vrii_scale_val = st.text_input("Scale / Dosage Details", value="", key="txt_vrii_scale_val", placeholder="e.g. Scale 2 [0.05 u/kg/hr]")
 
     sel_discharge_glycemic_plan = st.multiselect("Long Term Glycemic Plan on Discharge", ["BIDs", "OHA Only", "Mixtard Regime", "Basal-Bolus Regime", "Diet Control Only"], key="sel_discharge_glycemic_plan")
     txt_dis_glycemic_dose_val = st.text_input("Discharge Glycemic Dosage Details", value="", key="txt_dis_glycemic_dose_val", placeholder="e.g. Glargine 12u ON + Metformin 500mg BD")
@@ -4097,9 +4097,9 @@ with tab6:
     "Chart 1","Chart 2","Custom"],key="sel_dxt_chart")
 
 # ===== CHART 1 =====
-    if sel_dxt_chart == "Chart 1":
+        if sel_dxt_chart == "Chart 1":
 
-        st.markdown("#### Chart 1")
+            st.markdown("#### Chart 1")
 
         c1, c2 = st.columns(2)
 
@@ -4149,7 +4149,7 @@ with tab6:
         )
 
 # ===== CHART 2 =====
-    elif sel_dxt_chart == "Chart 2":
+        elif sel_dxt_chart == "Chart 2":
         st.markdown("#### Chart 2")
 
         dxt_c2_a = st.number_input(
@@ -4187,9 +4187,9 @@ with tab6:
         )
 
     # ===== CUSTOM CHART =====
-    elif sel_dxt_chart == "Custom":
+        elif sel_dxt_chart == "Custom":
 
-        st.markdown("#### Custom DXT Top-Up Chart")
+            st.markdown("#### Custom DXT Top-Up Chart")
 
         txt_dxt_custom = st.text_area(
             "Custom DXT Top-Up Chart",
@@ -4202,13 +4202,13 @@ with tab6:
             f"{txt_dxt_custom.strip() or 'Not specified'}"
         )
 
-if sel_inpatient_glycemic_regime == "VRII Infusion":
-    col_vr1, col_vr2 = st.columns(2)
-    with col_vr1:
-        sel_vrii_scale = st.selectbox("VRII Scale (1–8 / Custom)", ["Scale 1", "Scale 2", "Scale 3", "Scale 4", "Scale 5", "Scale 6", "Scale 7", "Scale 8", "Custom Scale"], key="sel_vrii_scale")
+        if sel_inpatient_glycemic_regime == "VRII Infusion":
+            col_vr1, col_vr2 = st.columns(2)
+        with col_vr1:
+            sel_vrii_scale = st.selectbox("VRII Scale (1–8 / Custom)", ["Scale 1", "Scale 2", "Scale 3", "Scale 4", "Scale 5", "Scale 6", "Scale 7", "Scale 8", "Custom Scale"], key="sel_vrii_scale")
         st.caption("⚡ **Fixed VRII Scale Unit**: `units/kg/hr` + Basal Insulin")
-    with col_vr2:
-        txt_vrii_custom_regime = st.text_input("Custom VRII Regime / Adjustment Details", value="", key="txt_vrii_custom_regime", placeholder="e.g. Start VRII Scale 2 at 0.05 u/kg/hr, top-up Glargine 12u ON")
+        with col_vr2:
+            txt_vrii_custom_regime = st.text_input("Custom VRII Regime / Adjustment Details", value="", key="txt_vrii_custom_regime", placeholder="e.g. Start VRII Scale 2 at 0.05 u/kg/hr, top-up Glargine 12u ON")
 
 txt_vrii_remarks = st.text_input("VRII / Glycemic Adjustment Remarks", value="", key="txt_vrii_remarks", placeholder="e.g. Adjust VRII scale if DXT > 14 mmol/L persistently")
 
@@ -4218,10 +4218,10 @@ st.markdown("---")
 st.subheader("🩸 Section 10: Renal Replacement Therapy (RRT) & Dialysis")
 sel_dialysis_needed = st.selectbox("Inpatient Dialysis / RRT Required?", ["No", "Yes"], key="sel_dialysis_needed")
 
-if sel_dialysis_needed == "Yes":
-    col_d1, col_d2 = st.columns(2)
-    with col_d1:
-        sel_dialysis_mode = st.selectbox("Dialysis Mode", [
+        if sel_dialysis_needed == "Yes":
+            col_d1, col_d2 = st.columns(2)
+        with col_d1:
+            sel_dialysis_mode = st.selectbox("Dialysis Mode", [
                 "IHD (Intermittent Hemodialysis)",
                 "SLEDD-F / SLED (Sustained Low-Efficiency Diafiltration)",
                 "SCUF (Slow Continuous Ultrafiltration)",
@@ -4255,8 +4255,8 @@ if sel_dialysis_needed == "Yes":
         # --- Section 11: Inpatient Invasive & Bedside Procedures ---
     st.subheader("💉 Section 11: Inpatient Invasive & Bedside Procedures")
     col_pr1, col_pr2 = st.columns(2)
-    with col_pr1:
-        chk_proc_pleural = st.checkbox("Pleural Tap / Intercostal Drain (ICD)", key="chk_proc_pleural")
+        with col_pr1:
+            chk_proc_pleural = st.checkbox("Pleural Tap / Intercostal Drain (ICD)", key="chk_proc_pleural")
         if chk_proc_pleural:
             sel_pleural_drain_type = st.selectbox("Pleural Drainage Type", ["Pigtail", "Modified pigtail (CVL)", "Chest tube (ICD)", "Diagnostic Pleural Tap Only"], key="sel_pleural_drain_type")
             c_p_in, c_p_out = st.columns(2)
@@ -4300,8 +4300,8 @@ if sel_dialysis_needed == "Yes":
         # --- Section 12: Resuscitation Status Recommended by Medical Team ---
     st.subheader("📜 Section 12: Resuscitation Status Recommended by Medical Team")
     col_res1, col_res2 = st.columns(2)
-    with col_res1:
-        sel_resus_main = st.selectbox("Resuscitation Code Directive Recommended", [
+        with col_res1:
+            sel_resus_main = st.selectbox("Resuscitation Code Directive Recommended", [
             "Full Code",
             "DNAR and Comfort Care",
             "Intubate but no CPR",
