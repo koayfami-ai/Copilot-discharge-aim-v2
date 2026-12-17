@@ -2763,12 +2763,12 @@ with tab4:
     st.session_state[f"sel_{p_key}_d{i}"] = val
     values.append(val)
     
-            if p_name:
-                lab_inputs[p_name] = (
-                    p_name,
-                    p_unit,
-                    *values
-                    )
+        if p_name:
+            lab_inputs[p_name] = (
+                p_name,
+                p_unit,
+                *values
+                )
 
         else:
             st.warning(
