@@ -2761,7 +2761,7 @@ with tab4:
                     val = "" if pd.isna(val) else str(val)
                     
     st.session_state[f"sel_{p_key}_d{i}"] = val
-                    values.append(val)
+    values.append(val)
 
                 if p_name:
                     lab_inputs[p_name] = (
