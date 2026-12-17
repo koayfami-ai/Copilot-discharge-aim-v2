@@ -2763,23 +2763,23 @@ with tab4:
     st.session_state[f"sel_{p_key}_d{i}"] = val
     values.append(val)
     
-        if p_name:
-            lab_inputs[p_name] = (
-                p_name,
-                p_unit,
-                *values
-                )
-
-        else:
-            st.warning(
-                "Pandas is required for spreadsheet view. "
-                "Reverting to form field view below."
+    if p_name:
+        lab_inputs[p_name] = (
+            p_name,
+            p_unit,
+            *values
             )
+
+    else:
+        st.warning(
+            "Pandas is required for spreadsheet view. "
+            "Reverting to form field view below."
+        )
             
-        if not lab_inputs:
-            for item in lab_params:
-                p, u = _get_p_u(item)
-                p_key = p.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
+    if not lab_inputs:
+        for item in lab_params:
+            p, u = _get_p_u(item)
+            p_key = p.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
                 
     st.markdown(f"**{p}** ({u})")
     c1, c2, c3, c4, c5 = st.columns(5)
