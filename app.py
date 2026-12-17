@@ -3988,112 +3988,117 @@ with tab_w4:
     sel_discharge_glycemic_plan = st.multiselect("Long Term Glycemic Plan on Discharge", ["BIDs", "OHA Only", "Mixtard Regime", "Basal-Bolus Regime", "Diet Control Only"], key="sel_discharge_glycemic_plan")
     txt_dis_glycemic_dose_val = st.text_input("Discharge Glycemic Dosage Details", value="", key="txt_dis_glycemic_dose_val", placeholder="e.g. Glargine 12u ON + Metformin 500mg BD")
 
-    with c_dm2:
-        st.markdown("### 💉 Simplified Premeal Insulin Top-Up Chart")
-        sel_rapid_insulin = st.selectbox("Insulin Type",["SC Actrapid", "SC Novorapid"], key="sel_dxt_insulin")
-        sel_dxt_chart = st.selectbox("Chart Type", ["Chart 1", "Chart 2", "Custom"], key="sel_dxt_chart")
-        dxt_summary = ""
-        if sel_dxt_chart == "Chart 1":
-            dxt_summary = f"""
-        DXT Top Up Chart ({sel_rapid_insulin})
-            
-            8 - 12 mmol/L = {st.session_state.get("dxt_c1_a", "Not set")} units
-            12.1 - 16 mmol/L  = {st.session_state.get("dxt_c1_b", "Not set")} units
-            16.1 - 20 mmol/L  = {st.session_state.get("dxt_c1_c", "Not set")} units
-            20.1 - 24 mmol/L  = {st.session_state.get("dxt_c1_d", "Not set")} units
-            >24 mmol/L        = Inform MO
-            """
-        elif sel_dxt_chart == "Chart 2":
-                
-            dxt_summary = f"""
-        DXT Top Up Chart ({sel_rapid_insulin})
-            
-            8 - 14 mmol/L      = {dxt_c2_a} units
-            14.1 - 20 mmol/L  = {dxt_c2_b} units
-            20.1 - 24 mmol/L  = {dxt_c2_c} units
-            >24 mmol/L        = Inform MO
-            """
-                
-        elif sel_dxt_chart == "Custom":
-            dxt_summary = f"""
-                
-        DXT Top Up Chart ({sel_rapid_insulin})
-            {txt_dxt_custom}
-            """
-                
+    # ===== DXT TOP-UP CHART =====
+    st.markdown("### 💉 DXT Top-Up Chart")
+
+    sel_rapid_insulin = st.selectbox(
+        "Insulin Type",["SC Actrapid",
+                        "SC Novorapid"],
+        key="sel_dxt_insulin")
+
+    sel_dxt_chart = st.selectbox("Chart Type",[
+        "Chart 1","Chart 2","Custom"],key="sel_dxt_chart")
+
+# ===== CHART 1 =====
         if sel_dxt_chart == "Chart 1":
             st.markdown("#### Chart 1")
             c1, c2 = st.columns(2)
-        with c1:
-            dxt_c1_a = st.number_input(
-                "8 - 12 mmol/L",
-                min_value=0,
-                max_value=50,
-                value=0,
-                key="dxt_c1_a")
-                                               
-            dxt_c1_b = st.number_input(
-                "12.1 - 16 mmol/L",
-                min_value=0,
-                max_value=50,
-                value=6,
-                key="dxt_c1_b")
-        
-        with c2: 
-            dxt_c1_c = st.number_input(
-                "16.1 - 20 mmol/L",
-                min_value=0,
-                max_value=50,
-                value=8,
-                key="dxt_c1_c")
-                    
-            dxt_c1_d = st.number_input(
-                "20.1 - 24 mmol/L",
-                min_value=0,
-                max_value=50,
-                value=10,
-                key="dxt_c1_d")
-                    
-        st.warning(">24 mmol/L : Inform MO")
             
-        if sel_dxt_chart == "Chart 2":
-            st.markdown("#### Chart 2")
+            with c1:
+                dxt_c1_a = st.number_input("8 - 12 mmol/L",
+                                           min_value=0,
+                                           max_value=50,
+                                           value=0,
+                                           key="dxt_c1_a")
+                dxt_c1_b = st.number_input("12.1 - 16 mmol/L",
+                                           min_value=0,
+                                           max_value=50,
+                                           value=6,
+                                           key="dxt_c1_b")
+                with c2:
+
+                dxt_c1_c = st.number_input(
+                    "16.1 - 20 mmol/L",
+                    min_value=0,
+                    max_value=50,
+                    value=8,
+                    key="dxt_c1_c"
+                )
+
+                dxt_c1_d = st.number_input(
+                    "20.1 - 24 mmol/L",
+                    min_value=0,
+                    max_value=50,
+                    value=10,
+                    key="dxt_c1_d"
+                )
+                st.warning(">24 mmol/L : Inform MO")
+                dxt_summary = f"""
                 
+                {sel_rapid_insulin} - Chart 1
+                8 - 12 mmol/L: {dxt_c1_a} units
+                12.1 - 16 mmol/L: {dxt_c1_b} units
+                16.1 - 20 mmol/L: {dxt_c1_c} units
+                20.1 - 24 mmol/L: {dxt_c1_d} units
+                >24 mmol/L: Inform MO
+                """
+
+# ===== CHART 2 =====
+        elif sel_dxt_chart == "Chart 2":
+
+            st.markdown("#### Chart 2")
+
             dxt_c2_a = st.number_input(
                 "8 - 14 mmol/L",
                 min_value=0,
                 max_value=50,
                 value=4,
-                key="dxt_c2_a")
-                
+                key="dxt_c2_a"
+            )
+
             dxt_c2_b = st.number_input(
                 "14.1 - 20 mmol/L",
                 min_value=0,
                 max_value=50,
                 value=6,
-                key="dxt_c2_b")
-                
+                key="dxt_c2_b"
+            )
+
             dxt_c2_c = st.number_input(
                 "20.1 - 24 mmol/L",
                 min_value=0,
                 max_value=50,
                 value=8,
-                key="dxt_c2_c")
-                    
-        st.warning(">24 mmol/L : Inform MO")
+                key="dxt_c2_c"
+            )
 
+            st.warning(">24 mmol/L : Inform MO")
+
+            dxt_summary = f"""
+{sel_rapid_insulin} - Chart 2
+8 - 14 mmol/L: {dxt_c2_a} units
+14.1 - 20 mmol/L: {dxt_c2_b} units
+20.1 - 24 mmol/L: {dxt_c2_c} units
+>24 mmol/L: Inform MO
+"""
+
+        # ===== CUSTOM CHART =====
+            
         elif sel_dxt_chart == "Custom":
-txt_dxt_custom = st.text_area(
-    "Custom DXT Top-Up Chart",
-    key="txt_dxt_custom",
-    height=120
-    )
 
+            st.markdown("#### Custom DXT Top-Up Chart")
 
-                    
-dxt_summary = f"{sel_rapid_insulin} | {sel_dxt_chart}"
-   
+            txt_dxt_custom = st.text_area(
+                "Custom DXT Top-Up Chart",
+                key="txt_dxt_custom",
+                height=120
+            )
 
+            dxt_summary = f"""
+{sel_rapid_insulin} - Custom Chart
+{txt_dxt_custom.strip() or "Not specified"}
+"""
+            
 if sel_inpatient_glycemic_regime == "VRII Infusion":
     col_vr1, col_vr2 = st.columns(2)
     with col_vr1:
