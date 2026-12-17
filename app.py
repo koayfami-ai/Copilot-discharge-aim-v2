@@ -2762,19 +2762,19 @@ with tab4:
                 p_key = p.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
                 
     st.markdown(f"**{p}** ({u})")
-        c1, c2, c3, c4, c5 = st.columns(5)
-        k1 = f"sel_{p_key}_d1"
-        k2 = f"sel_{p_key}_d2"
-        k3 = f"sel_{p_key}_d3"
-        k4 = f"sel_{p_key}_d4"
-        k5 = f"sel_{p_key}_d5"
-        v1 = c1.text_input(f"{p} Col 1", value=st.session_state.get(k1, ""), key=k1, label_visibility="collapsed", placeholder=date_adm_str)
-        v2 = c2.text_input(f"{p} Col 2", value=st.session_state.get(k2, ""), key=k2, label_visibility="collapsed", placeholder=date_mid1_str)
-        v3 = c3.text_input(f"{p} Col 3", value=st.session_state.get(k3, ""), key=k3, label_visibility="collapsed", placeholder=date_mid2_str)
-        v4 = c4.text_input(f"{p} Col 4", value=st.session_state.get(k4, ""), key=k4, label_visibility="collapsed", placeholder=date_mid3_str)
-        v5 = c5.text_input(f"{p} Col 5", value=st.session_state.get(k5, ""), key=k5, label_visibility="collapsed", placeholder=date_dis_str)
+    c1, c2, c3, c4, c5 = st.columns(5)
+    k1 = f"sel_{p_key}_d1"
+    k2 = f"sel_{p_key}_d2"
+    k3 = f"sel_{p_key}_d3"
+    k4 = f"sel_{p_key}_d4"
+    k5 = f"sel_{p_key}_d5"
+    v1 = c1.text_input(f"{p} Col 1", value=st.session_state.get(k1, ""), key=k1, label_visibility="collapsed", placeholder=date_adm_str)
+    v2 = c2.text_input(f"{p} Col 2", value=st.session_state.get(k2, ""), key=k2, label_visibility="collapsed", placeholder=date_mid1_str)
+    v3 = c3.text_input(f"{p} Col 3", value=st.session_state.get(k3, ""), key=k3, label_visibility="collapsed", placeholder=date_mid2_str)
+    v4 = c4.text_input(f"{p} Col 4", value=st.session_state.get(k4, ""), key=k4, label_visibility="collapsed", placeholder=date_mid3_str)
+    v5 = c5.text_input(f"{p} Col 5", value=st.session_state.get(k5, ""), key=k5, label_visibility="collapsed", placeholder=date_dis_str)
         
-        lab_inputs[p] = (p, u, v1, v2, v3, v4, v5)
+    lab_inputs[p] = (p, u, v1, v2, v3, v4, v5)
 
     st.markdown("---")
     st.markdown("#### 🔬 Other Investigations & Custom Lab Parameters (Other Ix)")
