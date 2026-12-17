@@ -4440,7 +4440,7 @@ with tab_w5:
     if txt_val and txt_val.strip():
         st.caption(f"📋 **1-Tap Copyable Note Box for {day_label}** (Use the copy button at top-right of box below):")
         st.code(txt_val, language="text")
-        return date_str, txt_val
+            return date_str, txt_val
 
     # Ward First Review
     col_wr1, col_wr2 = st.columns(2)
