@@ -4082,26 +4082,26 @@ with tab_w4:
                     
         st.warning(">24 mmol/L : Inform MO")
             
-        else:
-            txt_dxt_custom = st.text_area(
+    else:
+        txt_dxt_custom = st.text_area(
             "Custom DXT Top-Up Chart",
             key="txt_dxt_custom",
             height=120)
                     
-        dxt_summary = f"{sel_rapid_insulin} | {sel_dxt_chart}"
+    dxt_summary = f"{sel_rapid_insulin} | {sel_dxt_chart}"
    
 
-        if sel_inpatient_glycemic_regime == "VRII Infusion":
-            col_vr1, col_vr2 = st.columns(2)
-            with col_vr1:
-                sel_vrii_scale = st.selectbox("VRII Scale (1–8 / Custom)", ["Scale 1", "Scale 2", "Scale 3", "Scale 4", "Scale 5", "Scale 6", "Scale 7", "Scale 8", "Custom Scale"], key="sel_vrii_scale")
-                st.caption("⚡ **Fixed VRII Scale Unit**: `units/kg/hr` + Basal Insulin")
-            with col_vr2:
-                txt_vrii_custom_regime = st.text_input("Custom VRII Regime / Adjustment Details", value="", key="txt_vrii_custom_regime", placeholder="e.g. Start VRII Scale 2 at 0.05 u/kg/hr, top-up Glargine 12u ON")
+    if sel_inpatient_glycemic_regime == "VRII Infusion":
+        col_vr1, col_vr2 = st.columns(2)
+        with col_vr1:
+            sel_vrii_scale = st.selectbox("VRII Scale (1–8 / Custom)", ["Scale 1", "Scale 2", "Scale 3", "Scale 4", "Scale 5", "Scale 6", "Scale 7", "Scale 8", "Custom Scale"], key="sel_vrii_scale")
+            st.caption("⚡ **Fixed VRII Scale Unit**: `units/kg/hr` + Basal Insulin")
+        with col_vr2:
+            txt_vrii_custom_regime = st.text_input("Custom VRII Regime / Adjustment Details", value="", key="txt_vrii_custom_regime", placeholder="e.g. Start VRII Scale 2 at 0.05 u/kg/hr, top-up Glargine 12u ON")
 
-        txt_vrii_remarks = st.text_input("VRII / Glycemic Adjustment Remarks", value="", key="txt_vrii_remarks", placeholder="e.g. Adjust VRII scale if DXT > 14 mmol/L persistently")
+    txt_vrii_remarks = st.text_input("VRII / Glycemic Adjustment Remarks", value="", key="txt_vrii_remarks", placeholder="e.g. Adjust VRII scale if DXT > 14 mmol/L persistently")
 
-        st.markdown("---")
+    st.markdown("---")
 
         # --- Section 10: Renal Replacement Therapy (RRT) & Dialysis ---
         st.subheader("🩸 Section 10: Renal Replacement Therapy (RRT) & Dialysis")
