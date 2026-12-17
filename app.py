@@ -4058,14 +4058,14 @@ with tab6:
                     key="dxt_c2_c")
                     
                 st.warning(">24 mmol/L : Inform MO")
+            
+            else:
+                txt_dxt_custom = st.text_area(
+                    "Custom DXT Top-Up Chart",
+                    key="txt_dxt_custom",
+                    height=120)
                     
-                else:
-                    txt_dxt_custom = st.text_area(
-                        "Custom DXT Top-Up Chart",
-                        key="txt_dxt_custom",
-                        height=120)
-                    
-                    dxt_summary = f"{sel_rapid_insulin} | {sel_dxt_chart}"
+            dxt_summary = f"{sel_rapid_insulin} | {sel_dxt_chart}"
    
 
         if sel_inpatient_glycemic_regime == "VRII Infusion":
