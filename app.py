@@ -2699,80 +2699,81 @@ with tab4:
 
     if entry_mode == "📱 Mobile Touch Grid (Scrollable Spreadsheet - Best for Phones)":
         st.caption("💡 Tip: Enter serial values across columns for each lab parameter in this interactive spreadsheet table.")
-        if pd is not None:
-            cfg_labs = {
-                "Parameter": st.column_config.TextColumn("Parameter", disabled=True),
-                "Unit": st.column_config.TextColumn("Unit", disabled=True),
-                "Col1": st.column_config.TextColumn(date_adm_str),
-                "Col2": st.column_config.TextColumn(date_mid1_str),
-                "Col3": st.column_config.TextColumn(date_mid2_str),
-                "Col4": st.column_config.TextColumn(date_mid3_str),
-                "Col5": st.column_config.TextColumn(date_dis_str)
+    if pd is not None:
+        cfg_labs = {
+            "Parameter": st.column_config.TextColumn("Parameter", disabled=True),
+            "Unit": st.column_config.TextColumn("Unit", disabled=True),
+            "Col1": st.column_config.TextColumn(date_adm_str),
+            "Col2": st.column_config.TextColumn(date_mid1_str),
+            "Col3": st.column_config.TextColumn(date_mid2_str),
+            "Col4": st.column_config.TextColumn(date_mid3_str),
+            "Col5": st.column_config.TextColumn(date_dis_str)
             }
 
-            lab_rows = []
-            for item in lab_params:
-                p, u = _get_p_u(item)
-                p_key = p.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
-                lab_rows.append({
-                    "Parameter": p,
-                    "Unit": u,
-                    "Col1": st.session_state.get(f"sel_{p_key}_d1", ""),
-                    "Col2": st.session_state.get(f"sel_{p_key}_d2", ""),
-                    "Col3": st.session_state.get(f"sel_{p_key}_d3", ""),
-                    "Col4": st.session_state.get(f"sel_{p_key}_d4", ""),
-                    "Col5": st.session_state.get(f"sel_{p_key}_d5", "")
+    lab_rows = []
+        for item in lab_params:
+            p, u = _get_p_u(item)
+            p_key = p.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
+            lab_rows.append({
+                "Parameter": p,
+                "Unit": u,
+                "Col1": st.session_state.get(f"sel_{p_key}_d1", ""),
+                "Col2": st.session_state.get(f"sel_{p_key}_d2", ""),
+                "Col3": st.session_state.get(f"sel_{p_key}_d3", ""),
+                "Col4": st.session_state.get(f"sel_{p_key}_d4", ""),
+                "Col5": st.session_state.get(f"sel_{p_key}_d5", "")
                 })
 
-            df_labs_init = pd.DataFrame(lab_rows)
+        df_labs_init = pd.DataFrame(lab_rows)
 
-            edited_labs_df = st.data_editor(
-                df_labs_init,
-                column_config=cfg_labs,
-                num_rows="fixed",
-                **_w_kw(True),
-                key=f"mob_editor_labs_{st.session_state.get('draft_restore_version', 0)}"
+        edited_labs_df = st.data_editor(
+            df_labs_init,
+            column_config=cfg_labs,
+            num_rows="fixed",
+            **_w_kw(True),
+            key=f"mob_editor_labs_{st.session_state.get('draft_restore_version', 0)}"
             )
 
-            for idx, row in edited_labs_df.iterrows():
-                p_name = str(row.get("Parameter", "")).strip()
-                p_unit = str(row.get("Unit", "")).strip()
-                p_key = p_name.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
+        for idx, row in edited_labs_df.iterrows():
+            p_name = str(row.get("Parameter", "")).strip()
+            p_unit = str(row.get("Unit", "")).strip()
+            p_key = p_name.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
 
-                v1 = str(row.get("Col1", "")) if row.get("Col1") is not None else ""
-                v2 = str(row.get("Col2", "")) if row.get("Col2") is not None else ""
-                v3 = str(row.get("Col3", "")) if row.get("Col3") is not None else ""
-                v4 = str(row.get("Col4", "")) if row.get("Col4") is not None else ""
-                v5 = str(row.get("Col5", "")) if row.get("Col5") is not None else ""
+            v1 = str(row.get("Col1", "")) if row.get("Col1") is not None else ""
+            v2 = str(row.get("Col2", "")) if row.get("Col2") is not None else ""
+            v3 = str(row.get("Col3", "")) if row.get("Col3") is not None else ""
+            v4 = str(row.get("Col4", "")) if row.get("Col4") is not None else ""
+            v5 = str(row.get("Col5", "")) if row.get("Col5") is not None else ""
 
-                st.session_state[f"sel_{p_key}_d1"] = v1
-                st.session_state[f"sel_{p_key}_d2"] = v2
-                st.session_state[f"sel_{p_key}_d3"] = v3
-                st.session_state[f"sel_{p_key}_d4"] = v4
-                st.session_state[f"sel_{p_key}_d5"] = v5
-
-                if p_name:
-                    lab_inputs[p_name] = (p_name, p_unit, v1, v2, v3, v4, v5)
-        else:
-            st.warning("Pandas is required for spreadsheet view. Reverting to form field view below.")
+            st.session_state[f"sel_{p_key}_d1"] = v1
+            st.session_state[f"sel_{p_key}_d2"] = v2
+            st.session_state[f"sel_{p_key}_d3"] = v3
+            st.session_state[f"sel_{p_key}_d4"] = v4
+            st.session_state[f"sel_{p_key}_d5"] = v5
+            
+    if p_name:
+            lab_inputs[p_name] = (p_name, p_unit, v1, v2, v3, v4, v5)
+    else:
+        st.warning("Pandas is required for spreadsheet view. Reverting to form field view below.")
 
     if not lab_inputs:
         for item in lab_params:
             p, u = _get_p_u(item)
             p_key = p.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
-            st.markdown(f"**{p}** ({u})")
-            c1, c2, c3, c4, c5 = st.columns(5)
-            k1 = f"sel_{p_key}_d1"
-            k2 = f"sel_{p_key}_d2"
-            k3 = f"sel_{p_key}_d3"
-            k4 = f"sel_{p_key}_d4"
-            k5 = f"sel_{p_key}_d5"
-            v1 = c1.text_input(f"{p} Col 1", value=st.session_state.get(k1, ""), key=k1, label_visibility="collapsed", placeholder=date_adm_str)
-            v2 = c2.text_input(f"{p} Col 2", value=st.session_state.get(k2, ""), key=k2, label_visibility="collapsed", placeholder=date_mid1_str)
-            v3 = c3.text_input(f"{p} Col 3", value=st.session_state.get(k3, ""), key=k3, label_visibility="collapsed", placeholder=date_mid2_str)
-            v4 = c4.text_input(f"{p} Col 4", value=st.session_state.get(k4, ""), key=k4, label_visibility="collapsed", placeholder=date_mid3_str)
-            v5 = c5.text_input(f"{p} Col 5", value=st.session_state.get(k5, ""), key=k5, label_visibility="collapsed", placeholder=date_dis_str)
-            lab_inputs[p] = (p, u, v1, v2, v3, v4, v5)
+        st.markdown(f"**{p}** ({u})")
+        c1, c2, c3, c4, c5 = st.columns(5)
+        k1 = f"sel_{p_key}_d1"
+        k2 = f"sel_{p_key}_d2"
+        k3 = f"sel_{p_key}_d3"
+        k4 = f"sel_{p_key}_d4"
+        k5 = f"sel_{p_key}_d5"
+        v1 = c1.text_input(f"{p} Col 1", value=st.session_state.get(k1, ""), key=k1, label_visibility="collapsed", placeholder=date_adm_str)
+        v2 = c2.text_input(f"{p} Col 2", value=st.session_state.get(k2, ""), key=k2, label_visibility="collapsed", placeholder=date_mid1_str)
+        v3 = c3.text_input(f"{p} Col 3", value=st.session_state.get(k3, ""), key=k3, label_visibility="collapsed", placeholder=date_mid2_str)
+        v4 = c4.text_input(f"{p} Col 4", value=st.session_state.get(k4, ""), key=k4, label_visibility="collapsed", placeholder=date_mid3_str)
+        v5 = c5.text_input(f"{p} Col 5", value=st.session_state.get(k5, ""), key=k5, label_visibility="collapsed", placeholder=date_dis_str)
+        
+        lab_inputs[p] = (p, u, v1, v2, v3, v4, v5)
 
     st.markdown("---")
     st.markdown("#### 🔬 Other Investigations & Custom Lab Parameters (Other Ix)")
@@ -2780,20 +2781,20 @@ with tab4:
 
     for c_i in range(1, 6):
         c_label_col, c_vals_col = st.columns([1.5, 3.5])
-        with c_label_col:
-            k_lbl = f"txt_custom_ix_lbl_{c_i}"
-            c_ix_lbl = st.text_input(f"Other Ix #{c_i} Name & Unit", value=st.session_state.get(k_lbl, ""), key=k_lbl, placeholder=f"e.g. Serum Amylase (U/L)")
-        with c_vals_col:
-            c1, c2, c3, c4, c5 = st.columns(5)
-            cv1 = c1.text_input(f"Custom Ix #{c_i} Col 1", value=st.session_state.get(f"txt_custom_ix_v1_{c_i}", ""), key=f"txt_custom_ix_v1_{c_i}", label_visibility="collapsed", placeholder=date_adm_str)
-            cv2 = c2.text_input(f"Custom Ix #{c_i} Col 2", value=st.session_state.get(f"txt_custom_ix_v2_{c_i}", ""), key=f"txt_custom_ix_v2_{c_i}", label_visibility="collapsed", placeholder=date_mid1_str)
-            cv3 = c3.text_input(f"Custom Ix #{c_i} Col 3", value=st.session_state.get(f"txt_custom_ix_v3_{c_i}", ""), key=f"txt_custom_ix_v3_{c_i}", label_visibility="collapsed", placeholder=date_mid2_str)
-            cv4 = c4.text_input(f"Custom Ix #{c_i} Col 4", value=st.session_state.get(f"txt_custom_ix_v4_{c_i}", ""), key=f"txt_custom_ix_v4_{c_i}", label_visibility="collapsed", placeholder=date_mid3_str)
-            cv5 = c5.text_input(f"Custom Ix #{c_i} Col 5", value=st.session_state.get(f"txt_custom_ix_v5_{c_i}", ""), key=f"txt_custom_ix_v5_{c_i}", label_visibility="collapsed", placeholder=date_dis_str)
+    with c_label_col:
+        k_lbl = f"txt_custom_ix_lbl_{c_i}"
+        c_ix_lbl = st.text_input(f"Other Ix #{c_i} Name & Unit", value=st.session_state.get(k_lbl, ""), key=k_lbl, placeholder=f"e.g. Serum Amylase (U/L)")
+    with c_vals_col:
+        c1, c2, c3, c4, c5 = st.columns(5)
+        cv1 = c1.text_input(f"Custom Ix #{c_i} Col 1", value=st.session_state.get(f"txt_custom_ix_v1_{c_i}", ""), key=f"txt_custom_ix_v1_{c_i}", label_visibility="collapsed", placeholder=date_adm_str)
+        cv2 = c2.text_input(f"Custom Ix #{c_i} Col 2", value=st.session_state.get(f"txt_custom_ix_v2_{c_i}", ""), key=f"txt_custom_ix_v2_{c_i}", label_visibility="collapsed", placeholder=date_mid1_str)
+        cv3 = c3.text_input(f"Custom Ix #{c_i} Col 3", value=st.session_state.get(f"txt_custom_ix_v3_{c_i}", ""), key=f"txt_custom_ix_v3_{c_i}", label_visibility="collapsed", placeholder=date_mid2_str)
+        cv4 = c4.text_input(f"Custom Ix #{c_i} Col 4", value=st.session_state.get(f"txt_custom_ix_v4_{c_i}", ""), key=f"txt_custom_ix_v4_{c_i}", label_visibility="collapsed", placeholder=date_mid3_str)
+        cv5 = c5.text_input(f"Custom Ix #{c_i} Col 5", value=st.session_state.get(f"txt_custom_ix_v5_{c_i}", ""), key=f"txt_custom_ix_v5_{c_i}", label_visibility="collapsed", placeholder=date_dis_str)
 
-            p_title = c_ix_lbl.strip() if c_ix_lbl.strip() else f"Other Ix #{c_i}"
-            if cv1 or cv2 or cv3 or cv4 or cv5:
-                lab_inputs[p_title] = (p_title, "Custom", cv1, cv2, cv3, cv4, cv5)
+        p_title = c_ix_lbl.strip() if c_ix_lbl.strip() else f"Other Ix #{c_i}"
+        if cv1 or cv2 or cv3 or cv4 or cv5:
+            lab_inputs[p_title] = (p_title, "Custom", cv1, cv2, cv3, cv4, cv5)
 
     st.markdown("---")
     st.subheader("🧫 Culture & Sensitivity (C&S) & Antibiotics Trend Table")
@@ -3678,34 +3679,38 @@ with tab6:
         st.markdown("#### 💧 Drainage / Aspirate Chart")
         chk_drainage = st.checkbox("Drainage / Aspirate Present",
             key="chk_drainage")
-        if chk_drainage:
-            col_d1, col_d2, col_d3 = st.columns(3)
-        with col_d1:
-            sel_drain_type = st.selectbox("Drainage Type",["Chest Drain","Peritoneal Drain",
-                "NG Aspirate",
-                "Nephrostomy",
-                "Other"], key="sel_drain_type")
-        with col_d2: 
-            num_drain_output = st.number_input(
-            "Drainage Output (mL/24h)",
-            min_value=0,
-            max_value=20000,
-            value=0,
-            key="num_drain_output")
-        with col_d3:
-            sel_drain_appearance = st.selectbox("Drainage Appearance",[
-                "Not Specified",
-                "Serous",
-                "Haemoserous",
-                "Bloodstained",
-                "Purulent",
-                "Bilious",
-                "Frank blood",
-                "Milky",
-                "Other"], key="sel_drain_appearance")
+            if chk_drainage:
+                col_d1, col_d2, col_d3 = st.columns(3)
+            with col_d1:
+                sel_drain_type = st.selectbox("Drainage Type",
+                                              ["Chest Drain",
+                                               "Peritoneal Drain",
+                                               "NG Aspirate",
+                                               "Nephrostomy",
+                                               "Other"], key="sel_drain_type")
+            with col_d2: 
+                num_drain_output = st.number_input(
+                    "Drainage Output (mL/24h)",
+                    min_value=0,
+                    max_value=20000,
+                    value=0,
+                    key="num_drain_output")
+                
+            with col_d3:
+                sel_drain_appearance = st.selectbox("Drainage Appearance",[
+                    "Not Specified",
+                    "Serous",
+                    "Haemoserous",
+                    "Bloodstained",
+                    "Purulent",
+                    "Bilious",
+                    "Frank blood",
+                    "Milky",
+                    "Other"], key="sel_drain_appearance")
+        
         txt_drain_remarks = st.text_area("Drainage / Aspirate Remarks",key="txt_drain_remarks",height=80)
 
-        st.markdown("#### 🧪 Electrolytes Reference Guide Table")
+    st.markdown("#### 🧪 Electrolytes Reference Guide Table")
         st.table({
             "Electrolyte": ["Potassium (K+)", "Magnesium (Mg2+)", "Phosphate (PO4)", "Calcium (Ca2+)"],
             "High Risk Patient Target": ["4.0 – 4.5 mmol/L", "1.0 – 1.5 mmol/L", "0.8 – 1.5 mmol/L", "2.20 – 2.45 mmol/L"],
