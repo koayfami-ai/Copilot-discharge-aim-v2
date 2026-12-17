@@ -584,7 +584,8 @@ def _on_click_copy_live(text_key):
     chart = ss.get("sel_dxt_chart", "")
     dxt_summary = ""
     if chart == "Chart 1":
-    dxt_summary = f"""
+        dxt_summary = f"""
+        
     DXT Top-Up Chart 1 - {insulin}
     8-12 mmol/L: {ss.get('dxt_c1_a', 0)} units
     12.1-16 mmol/L: {ss.get('dxt_c1_b', 6)} units
