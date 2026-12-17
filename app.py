@@ -4201,26 +4201,25 @@ if sel_dialysis_needed == "Yes":
         # --- Section 12: Resuscitation Status Recommended by Medical Team ---
     st.subheader("📜 Section 12: Resuscitation Status Recommended by Medical Team")
     col_res1, col_res2 = st.columns(2)
-        with col_res1:
-            sel_resus_main = st.selectbox("Resuscitation Code Directive Recommended", [
-                "Full Code",
-                "DNAR and Comfort Care",
-                "Intubate but no CPR",
-                "Undecided"
-            ], key="sel_resus_main")
+    with col_res1:
+        sel_resus_main = st.selectbox("Resuscitation Code Directive Recommended", [
+            "Full Code",
+            "DNAR and Comfort Care",
+            "Intubate but no CPR",
+            "Undecided"], key="sel_resus_main")
 
-            mult_continue_tx = []
-            if sel_resus_main in ["DNAR and Comfort Care", "Intubate but no CPR"]:
-                st.markdown("**Medical Treatments to Continue (Select all that apply):**")
-                mult_continue_tx = st.multiselect("Continue Active Therapy", [
-                    "Antibiotics Therapy",
-                    "IV Fluids & Hydration",
-                    "Enteral / Oral Feeding",
-                    "Inotropes / Vasopressors Support",
-                    "Renal Replacement / Dialysis",
-                    "NIV / HFNC Oxygenation",
-                    "Opioids / Palliative Pain Management",
-                    "Palliative Care Referral"
+        mult_continue_tx = []
+        if sel_resus_main in ["DNAR and Comfort Care", "Intubate but no CPR"]:
+            st.markdown("**Medical Treatments to Continue (Select all that apply):**")
+            mult_continue_tx = st.multiselect("Continue Active Therapy", [
+                "Antibiotics Therapy",
+                "IV Fluids & Hydration",
+                "Enteral / Oral Feeding",
+                "Inotropes / Vasopressors Support",
+                "Renal Replacement / Dialysis",
+                "NIV / HFNC Oxygenation",
+                "Opioids / Palliative Pain Management",
+                "Palliative Care Referral"
                 ], default=["Antibiotics Therapy", "IV Fluids & Hydration", "Enteral / Oral Feeding"], key="mult_continue_tx")
 
         with col_res2:
@@ -4229,292 +4228,271 @@ if sel_dialysis_needed == "Yes":
 
         st.markdown("---")
 
-    with tab_w5:
-        st.subheader("🧪 Planned Repeat Investigations & Structured Management Plan")
-        st.caption("⚡ Specify planned repeat laboratory tests, imagings, and management goals before ward rounds:")
+with tab_w5:
+    st.subheader("🧪 Planned Repeat Investigations & Structured Management Plan")
+    st.caption("⚡ Specify planned repeat laboratory tests, imagings, and management goals before ward rounds:")
         
-        col_plan_a, col_plan_b = st.columns(2)
-        with col_plan_a:
-            st.markdown("**🧪 Planned Repeat Laboratory Investigations**")
-            dt_plan_ix_date_1 = st.date_input("Target Date for Repeat Labs #1", value=None, format="DD/MM/YYYY", key="dt_plan_ix_date_1")
-            mult_plan_ix_1 = st.multiselect("Select Labs to Repeat #1", ["FBC", "RP (Urea / Creat / Electrolytes)", "Calcium", "Magnesium", "Phosphate", "Coagulation Profile (PT/aPTT/INR)", "LFT", "ABG", "VBG", "Lactate", "CRP", "Blood C&S", "Urine C&S", "Sputum C&S"], key="mult_plan_ix_1")
+    col_plan_a, col_plan_b = st.columns(2)
+    with col_plan_a:
+        st.markdown("**🧪 Planned Repeat Laboratory Investigations**")
+        dt_plan_ix_date_1 = st.date_input("Target Date for Repeat Labs #1", value=None, format="DD/MM/YYYY", key="dt_plan_ix_date_1")
+        mult_plan_ix_1 = st.multiselect("Select Labs to Repeat #1", ["FBC", "RP (Urea / Creat / Electrolytes)", "Calcium", "Magnesium", "Phosphate", "Coagulation Profile (PT/aPTT/INR)", "LFT", "ABG", "VBG", "Lactate", "CRP", "Blood C&S", "Urine C&S", "Sputum C&S"], key="mult_plan_ix_1")
 
 
-            dt_plan_ix_date_2 = st.date_input("Target Date for Repeat Labs #2", value=None, format="DD/MM/YYYY", key="dt_plan_ix_date_2")
-            mult_plan_ix_2 = st.multiselect("Select Labs to Repeat #2", ["FBC", "RP (Urea / Creat / Electrolytes)", "Calcium", "Magnesium", "Phosphate", "Coagulation Profile (PT/aPTT/INR)", "LFT", "ABG", "VBG", "Lactate", "CRP", "Blood C&S", "Urine C&S", "Sputum C&S"], key="mult_plan_ix_2")
-            txt_plan_ix_special = st.text_input("Special Tests / Remarks", value="", key="txt_plan_ix_special", placeholder="e.g. Trop I, ProBNP, TFT, Serum Cortisol, ANA, C3/C4, RF")
-            st.text_input("Repeat Labs",
-                          key="txt_rpt_labs"
-                         )
-            st.date_input(
-                "Repeat Labs Date",
-                key="dt_rpt_labs"
+        dt_plan_ix_date_2 = st.date_input("Target Date for Repeat Labs #2", value=None, format="DD/MM/YYYY", key="dt_plan_ix_date_2")
+        mult_plan_ix_2 = st.multiselect("Select Labs to Repeat #2", ["FBC", "RP (Urea / Creat / Electrolytes)", "Calcium", "Magnesium", "Phosphate", "Coagulation Profile (PT/aPTT/INR)", "LFT", "ABG", "VBG", "Lactate", "CRP", "Blood C&S", "Urine C&S", "Sputum C&S"], key="mult_plan_ix_2")
+        txt_plan_ix_special = st.text_input("Special Tests / Remarks", value="", key="txt_plan_ix_special", placeholder="e.g. Trop I, ProBNP, TFT, Serum Cortisol, ANA, C3/C4, RF")
+        st.text_input("Repeat Labs", key="txt_rpt_labs")
+        st.date_input("Repeat Labs Date", key="dt_rpt_labs")
+
+        st.markdown("**🖼️ Planned Repeat Imaging**")
+        dt_plan_img_date_1 = st.date_input("Target Date for Imaging #1", value=None, format="DD/MM/YYYY", key="dt_plan_img_date_1")
+        mult_plan_img_1 = st.multiselect("Select Imaging to Obtain #1", ["CXR", "CT Brain", "CECT Thorax", "CECT TAP", "CTPA", "CECT Brain", "USG KUB", "USG Abdomen"], key="mult_plan_img_1")
+
+        dt_plan_img_date_2 = st.date_input("Target Date for Imaging #2", value=None, format="DD/MM/YYYY", key="dt_plan_img_date_2")
+        mult_plan_img_2 = st.multiselect("Select Imaging to Obtain #2", ["CXR", "CT Brain", "CECT Thorax", "CECT TAP", "CTPA", "CECT Brain", "USG KUB", "USG Abdomen"], key="mult_plan_img_2")
+        txt_plan_img_remarks = st.text_input("Imaging Remarks / Urgency", value="", key="txt_plan_img_remarks", placeholder="e.g. Rule out pulmonary embolism, compare with prior CT")
+        st.text_input(
+            "Other Repeat Imaging",
+            key="txt_rpt_imaging"
             )
+        st.date_input(
+            "Repeat Imaging Date",
+            key="dt_rpt_imaging"
+        )
 
-            st.markdown("**🖼️ Planned Repeat Imaging**")
-            dt_plan_img_date_1 = st.date_input("Target Date for Imaging #1", value=None, format="DD/MM/YYYY", key="dt_plan_img_date_1")
-            mult_plan_img_1 = st.multiselect("Select Imaging to Obtain #1", ["CXR", "CT Brain", "CECT Thorax", "CECT TAP", "CTPA", "CECT Brain", "USG KUB", "USG Abdomen"], key="mult_plan_img_1")
-
-            dt_plan_img_date_2 = st.date_input("Target Date for Imaging #2", value=None, format="DD/MM/YYYY", key="dt_plan_img_date_2")
-            mult_plan_img_2 = st.multiselect("Select Imaging to Obtain #2", ["CXR", "CT Brain", "CECT Thorax", "CECT TAP", "CTPA", "CECT Brain", "USG KUB", "USG Abdomen"], key="mult_plan_img_2")
-            txt_plan_img_remarks = st.text_input("Imaging Remarks / Urgency", value="", key="txt_plan_img_remarks", placeholder="e.g. Rule out pulmonary embolism, compare with prior CT")
-            st.text_input(
-                "Other Repeat Imaging",
-                key="txt_rpt_imaging"
-            )
-            st.date_input(
-                "Repeat Imaging Date",
-                key="dt_rpt_imaging"
-            )
-
-        
-        with col_plan_b:
-            st.markdown("### 📋 Ward Round Management Plan")
+    with col_plan_b:
+        st.markdown("### 📋 Ward Round Management Plan")
             
-            st.markdown("#### A. Acute Management Plan")
-            st.caption("1) Respiratory & Oxygenation:")
-            chk_prop_up = st.checkbox("Prop up patient (45 degrees)", value=True, key="chk_prop_up")
-            txt_plan_resp_oxy = st.text_input("Escalate / De-escalate Oxygen Notes", value="", key="txt_plan_resp_oxy", placeholder="e.g. Keep SpO2 94-98% over weekend, wean HFNC to NC 3L/min")
-            sel_resp_support_plan = st.selectbox("Special Respiratory Support Referral / Orders", ["None", "Refer for HFNC / NIV", "Intubate", "Highest HFM / HFNC / NIV", "Keep current oxygen"], key="sel_resp_support_plan")
-            if sel_resp_support_plan == "Keep current oxygen":
-                txt_keep_oxy_spec = st.text_input("Specify Keep Oxygen Modality / Target", value="", key="txt_keep_oxy_spec", placeholder="e.g. Keep NC 3L/min to maintain SpO2 > 95%")
+        st.markdown("#### A. Acute Management Plan")
+        st.caption("1) Respiratory & Oxygenation:")
+        chk_prop_up = st.checkbox("Prop up patient (45 degrees)", value=True, key="chk_prop_up")
+        txt_plan_resp_oxy = st.text_input("Escalate / De-escalate Oxygen Notes", value="", key="txt_plan_resp_oxy", placeholder="e.g. Keep SpO2 94-98% over weekend, wean HFNC to NC 3L/min")
+        sel_resp_support_plan = st.selectbox("Special Respiratory Support Referral / Orders", ["None", "Refer for HFNC / NIV", "Intubate", "Highest HFM / HFNC / NIV", "Keep current oxygen"], key="sel_resp_support_plan")
+        if sel_resp_support_plan == "Keep current oxygen":
+            txt_keep_oxy_spec = st.text_input("Specify Keep Oxygen Modality / Target", value="", key="txt_keep_oxy_spec", placeholder="e.g. Keep NC 3L/min to maintain SpO2 > 95%")
             
-            st.markdown("**Inpatient Nebulisation Therapy Orders (Check to Configure):**")
-            c_neb1, c_neb2 = st.columns(2)
-            with c_neb1:
-                chk_plan_comb_neb = st.checkbox("Neb Combivent", key="chk_plan_comb_neb")
-                if chk_plan_comb_neb:
-                    sel_plan_comb_neb = st.selectbox("Combivent Action", ["Continue", "Increase", "Reduce", "Off"], index=0, key="sel_plan_comb_neb")
-                    sel_plan_comb_freq = st.selectbox("Combivent Freq", ["4 hrly", "QID", "TDS", "BD", "STAT"], key="sel_plan_comb_freq")
+        st.markdown("**Inpatient Nebulisation Therapy Orders (Check to Configure):**")
+        c_neb1, c_neb2 = st.columns(2)
+        with c_neb1:
+            chk_plan_comb_neb = st.checkbox("Neb Combivent", key="chk_plan_comb_neb")
+            if chk_plan_comb_neb:
+                sel_plan_comb_neb = st.selectbox("Combivent Action", ["Continue", "Increase", "Reduce", "Off"], index=0, key="sel_plan_comb_neb")
+                sel_plan_comb_freq = st.selectbox("Combivent Freq", ["4 hrly", "QID", "TDS", "BD", "STAT"], key="sel_plan_comb_freq")
 
-                chk_plan_salb_neb = st.checkbox("Neb Salbutamol", key="chk_plan_salb_neb")
-                if chk_plan_salb_neb:
-                    sel_plan_salb_neb = st.selectbox("Salbutamol Action", ["Continue", "Increase", "Reduce", "Off"], index=0, key="sel_plan_salb_neb")
-                    sel_plan_salb_freq = st.selectbox("Salbutamol Freq", ["QID", "4 hrly", "2 hrly", "STAT"], key="sel_plan_salb_freq")
+            chk_plan_salb_neb = st.checkbox("Neb Salbutamol", key="chk_plan_salb_neb")
+            if chk_plan_salb_neb:
+                sel_plan_salb_neb = st.selectbox("Salbutamol Action", ["Continue", "Increase", "Reduce", "Off"], index=0, key="sel_plan_salb_neb")
+                sel_plan_salb_freq = st.selectbox("Salbutamol Freq", ["QID", "4 hrly", "2 hrly", "STAT"], key="sel_plan_salb_freq")
 
-                chk_plan_pulm_neb = st.checkbox("Neb Pulmicort", key="chk_plan_pulm_neb")
-                if chk_plan_pulm_neb:
-                    sel_plan_pulm_neb = st.selectbox("Pulmicort Action", ["Continue", "Increase", "Reduce", "Off"], index=0, key="sel_plan_pulm_neb")
-                    sel_plan_pulm_dose = st.selectbox("Pulmicort Dose", ["0.5mg BD", "1mg BD", "2mg BD", "3mg BD"], key="sel_plan_pulm_dose")
+            chk_plan_pulm_neb = st.checkbox("Neb Pulmicort", key="chk_plan_pulm_neb")
+            if chk_plan_pulm_neb:
+                sel_plan_pulm_neb = st.selectbox("Pulmicort Action", ["Continue", "Increase", "Reduce", "Off"], index=0, key="sel_plan_pulm_neb")
+                sel_plan_pulm_dose = st.selectbox("Pulmicort Dose", ["0.5mg BD", "1mg BD", "2mg BD", "3mg BD"], key="sel_plan_pulm_dose")
 
-            with c_neb2:
-                chk_plan_gtn_neb = st.checkbox("Neb GTN", key="chk_plan_gtn_neb")
-                if chk_plan_gtn_neb:
-                    sel_plan_gtn_neb = st.selectbox("GTN Action", ["Continue 5mg PRN", "Off"], index=0, key="sel_plan_gtn_neb")
+        with c_neb2:
+            chk_plan_gtn_neb = st.checkbox("Neb GTN", key="chk_plan_gtn_neb")
+        if chk_plan_gtn_neb:
+            sel_plan_gtn_neb = st.selectbox("GTN Action", ["Continue 5mg PRN", "Off"], index=0, key="sel_plan_gtn_neb")
 
-                chk_plan_adren_neb = st.checkbox("Neb Adrenaline", key="chk_plan_adren_neb")
-                if chk_plan_adren_neb:
-                    sel_plan_adren_neb = st.selectbox("Adrenaline Action", ["Continue", "Off"], index=0, key="sel_plan_adren_neb")
+        chk_plan_adren_neb = st.checkbox("Neb Adrenaline", key="chk_plan_adren_neb")
+        if chk_plan_adren_neb:
+            sel_plan_adren_neb = st.selectbox("Adrenaline Action", ["Continue", "Off"], index=0, key="sel_plan_adren_neb")
 
-                chk_plan_saline_neb = st.checkbox("Neb Hypertonic Saline", key="chk_plan_saline_neb")
-                if chk_plan_saline_neb:
-                    sel_plan_saline_neb = st.selectbox("Hypertonic Saline Action", ["Continue 3%", "Off"], index=0, key="sel_plan_saline_neb")
+        chk_plan_saline_neb = st.checkbox("Neb Hypertonic Saline", key="chk_plan_saline_neb")
+        if chk_plan_saline_neb:
+            sel_plan_saline_neb = st.selectbox("Hypertonic Saline Action", ["Continue 3%", "Off"], index=0, key="sel_plan_saline_neb")
 
-            st.caption("2) Circulatory & CVS (Inotropes & MAP):")
-            sel_plan_ino_action = st.selectbox("Inotropic Support Action", ["Keep Same", "Up", "Reduce", "Off"], key="sel_plan_ino_action")
-            txt_plan_ino_type = st.text_input("Inotrope Type / Agent(s)", value="", key="txt_plan_ino_type", placeholder="e.g. IV Noradrenaline / Dobutamine")
-            c_ino_init, c_ino_final = st.columns(2)
-            with c_ino_init:
-                txt_plan_ino_init_dose = st.text_input("Initial Dose & Infusion Rate", value="", key="txt_plan_ino_init_dose", placeholder="e.g. Noradrenaline 0.1 mcg/kg/min (8 mL/hr)")
-                txt_plan_ino_pre_vitals = st.text_input("Pre-Adjustment Vitals (MAP, BP, HR, CRT)", value="", key="txt_plan_ino_pre_vitals", placeholder="e.g. MAP 58, BP 88/42, HR 110, CRT 3s")
-            with c_ino_final:
-                txt_plan_ino_final_dose = st.text_input("Final Dose After Adjustment", value="", key="txt_plan_ino_final_dose", placeholder="e.g. Noradrenaline 0.05 mcg/kg/min (4 mL/hr)")
-                txt_plan_ino_post_vitals = st.text_input("Post-Adjustment Vitals (MAP, BP, HR, CRT)", value="", key="txt_plan_ino_post_vitals", placeholder="e.g. MAP 68, BP 115/72, HR 86, CRT 1.5s")
+        st.caption("2) Circulatory & CVS (Inotropes & MAP):")
+        sel_plan_ino_action = st.selectbox("Inotropic Support Action", ["Keep Same", "Up", "Reduce", "Off"], key="sel_plan_ino_action")
+        txt_plan_ino_type = st.text_input("Inotrope Type / Agent(s)", value="", key="txt_plan_ino_type", placeholder="e.g. IV Noradrenaline / Dobutamine")
+        c_ino_init, c_ino_final = st.columns(2)
+        with c_ino_init:
+            txt_plan_ino_init_dose = st.text_input("Initial Dose & Infusion Rate", value="", key="txt_plan_ino_init_dose", placeholder="e.g. Noradrenaline 0.1 mcg/kg/min (8 mL/hr)")
+            txt_plan_ino_pre_vitals = st.text_input("Pre-Adjustment Vitals (MAP, BP, HR, CRT)", value="", key="txt_plan_ino_pre_vitals", placeholder="e.g. MAP 58, BP 88/42, HR 110, CRT 3s")
+        with c_ino_final:
+            txt_plan_ino_final_dose = st.text_input("Final Dose After Adjustment", value="", key="txt_plan_ino_final_dose", placeholder="e.g. Noradrenaline 0.05 mcg/kg/min (4 mL/hr)")
+            txt_plan_ino_post_vitals = st.text_input("Post-Adjustment Vitals (MAP, BP, HR, CRT)", value="", key="txt_plan_ino_post_vitals", placeholder="e.g. MAP 68, BP 115/72, HR 86, CRT 1.5s")
             txt_plan_ino_notes = st.text_input("Inotropic Plan / Titration Remarks", value="", key="txt_plan_ino_notes", placeholder="e.g. Wean off if MAP > 65 mmHg persistently")
             num_plan_target_map = st.number_input("Target MAP (mmHg)", min_value=0.0, max_value=120.0, value=65.0, step=5.0, key="num_plan_target_map")
             num_plan_target_dbp = st.number_input("Target DBP (mmHg)", min_value=0.0, max_value=120.0, value=50.0, step=5.0, key="num_plan_target_dbp")
 
-            chk_arrhythmia_plan = st.checkbox("3) Cardiac Arrhythmia Management Required", key="chk_arrhythmia_plan")
-            if chk_arrhythmia_plan:
-                c_ar1, c_ar2 = st.columns(2)
-                with c_ar1:
-                    sel_plan_digoxin = st.selectbox("IV Digoxin Dose", ["None", "0.0625 mg STAT bolus", "0.125 mg STAT bolus", "0.25 mg STAT bolus", "0.5 mg STAT bolus"], key="sel_plan_digoxin")
-                    sel_plan_amiodarone = st.selectbox("IV Amiodarone (Max 1.2g/day)", ["None", "150 mg STAT bolus", "300 mg STAT bolus over 10 min", "150 mg over 1 hr infusion", "300 mg over 1 hr infusion", "600 mg over 23 hr infusion", "900 mg over 23 hr infusion"], key="sel_plan_amiodarone")
-                with c_ar2:
-                    sel_plan_verapamil = st.selectbox("IV Verapamil", ["None", "2.5-5 mg PRN STAT", "Regular dose 40-80mg TDS"], key="sel_plan_verapamil")
-                    txt_cardioversion = st.text_input("Cardioversion / Rate Control Notes", value="", key="txt_cardioversion")
+        chk_arrhythmia_plan = st.checkbox("3) Cardiac Arrhythmia Management Required", key="chk_arrhythmia_plan")
+        if chk_arrhythmia_plan:
+            c_ar1, c_ar2 = st.columns(2)
+        with c_ar1:
+            sel_plan_digoxin = st.selectbox("IV Digoxin Dose", ["None", "0.0625 mg STAT bolus", "0.125 mg STAT bolus", "0.25 mg STAT bolus", "0.5 mg STAT bolus"], key="sel_plan_digoxin")
+            sel_plan_amiodarone = st.selectbox("IV Amiodarone (Max 1.2g/day)", ["None", "150 mg STAT bolus", "300 mg STAT bolus over 10 min", "150 mg over 1 hr infusion", "300 mg over 1 hr infusion", "600 mg over 23 hr infusion", "900 mg over 23 hr infusion"], key="sel_plan_amiodarone")
+        with c_ar2:
+            sel_plan_verapamil = st.selectbox("IV Verapamil", ["None", "2.5-5 mg PRN STAT", "Regular dose 40-80mg TDS"], key="sel_plan_verapamil")
+            txt_cardioversion = st.text_input("Cardioversion / Rate Control Notes", value="", key="txt_cardioversion")
             txt_plan_arrhythmia_custom = st.text_input("Arrhythmia Custom Remarks / Notes", value="", key="txt_plan_arrhythmia_custom")
 
-            st.caption("4) Fluid Management Strategy:")
-            rad_fluid_goal = st.radio("Fluid Goal", ["Decongestion", "Fluid Maintenance"], horizontal=True, key="rad_fluid_goal")
-            sel_plan_decongest_method = st.selectbox("Decongestion Method", ["Slow decongest", "Fast decongest", "Decongest when perfusion better later", "Not for decongestion"], key="sel_plan_decongest_method")
-            txt_plan_fluid_bolus_maint = st.text_input("Fluid Bolus or Maintenance Details", value="", key="txt_plan_fluid_bolus_maint", placeholder="e.g. Plasmalyte 500 mL STAT OR Normal Saline 1L / 24h maintenance")
-            mult_plan_diuretics = st.multiselect("Diuretics Selection", ["IV Frusemide", "Oral Frusemide", "Oral Spironolactone", "Oral HCTZ", "Oral Acetazolamide", "IV Acetazolamide", "Oral Bumetanide"], key="mult_plan_diuretics")
-            txt_plan_diuretics_dose = st.text_input("Diuretics Dose & Titration Schedule", value="", key="txt_plan_diuretics_dose", placeholder="e.g. IV Frusemide 40mg BD + Oral Spironolactone 25mg OD")
-            txt_plan_fluid_custom = st.text_input("Fluid Management Remarks", value="", key="txt_plan_fluid_custom")
+        st.caption("4) Fluid Management Strategy:")
+        rad_fluid_goal = st.radio("Fluid Goal", ["Decongestion", "Fluid Maintenance"], horizontal=True, key="rad_fluid_goal")
+        sel_plan_decongest_method = st.selectbox("Decongestion Method", ["Slow decongest", "Fast decongest", "Decongest when perfusion better later", "Not for decongestion"], key="sel_plan_decongest_method")
+        txt_plan_fluid_bolus_maint = st.text_input("Fluid Bolus or Maintenance Details", value="", key="txt_plan_fluid_bolus_maint", placeholder="e.g. Plasmalyte 500 mL STAT OR Normal Saline 1L / 24h maintenance")
+        mult_plan_diuretics = st.multiselect("Diuretics Selection", ["IV Frusemide", "Oral Frusemide", "Oral Spironolactone", "Oral HCTZ", "Oral Acetazolamide", "IV Acetazolamide", "Oral Bumetanide"], key="mult_plan_diuretics")
+        txt_plan_diuretics_dose = st.text_input("Diuretics Dose & Titration Schedule", value="", key="txt_plan_diuretics_dose", placeholder="e.g. IV Frusemide 40mg BD + Oral Spironolactone 25mg OD")
+        txt_plan_fluid_custom = st.text_input("Fluid Management Remarks", value="", key="txt_plan_fluid_custom")
 
-            st.caption("5) Glycemic Management:")
-            cur_glyc_reg = st.session_state.get('sel_inpatient_glycemic_regime', 'OHA Only')
-            st.info(f"**Current Inpatient Glycemic Regime:** `{cur_glyc_reg}`")
-            sel_plan_glycemic_action = st.selectbox("Glycemic / Insulin Action", ["None / Not Required", "Keep same scale / Cont same regime", "Increase VRII to Scale...", "Reduce VRII to Scale...", "Off VRII", "Increase SC Insulin", "Reduce SC Insulin", "Off Insulin / Diet Only"], key="sel_plan_glycemic_action")
-            txt_plan_glycemic_dose = st.text_input("Glycemic / Insulin Target Dose Details", value="", key="txt_plan_glycemic_dose", placeholder="e.g. Increase Glargine to 16u ON, Actrapid 6u TDS")
-            txt_plan_dm_custom = st.text_input("Glycemic Management Remarks", value="", key="txt_plan_dm_custom")
+        st.caption("5) Glycemic Management:")
+        cur_glyc_reg = st.session_state.get('sel_inpatient_glycemic_regime', 'OHA Only')
+        st.info(f"**Current Inpatient Glycemic Regime:** `{cur_glyc_reg}`")
+        sel_plan_glycemic_action = st.selectbox("Glycemic / Insulin Action", ["None / Not Required", "Keep same scale / Cont same regime", "Increase VRII to Scale...", "Reduce VRII to Scale...", "Off VRII", "Increase SC Insulin", "Reduce SC Insulin", "Off Insulin / Diet Only"], key="sel_plan_glycemic_action")
+        txt_plan_glycemic_dose = st.text_input("Glycemic / Insulin Target Dose Details", value="", key="txt_plan_glycemic_dose", placeholder="e.g. Increase Glargine to 16u ON, Actrapid 6u TDS")
+        txt_plan_dm_custom = st.text_input("Glycemic Management Remarks", value="", key="txt_plan_dm_custom")
 
-            st.caption("6) Family / Caretaker Communication & Direction of Care:")
-            mult_family_comm = st.multiselect("Family Communication Goals", ["Get family expectations", "Update family on clinical progress", "Explain & inform family medical team recommendations"], key="mult_family_comm")
-            txt_family_notes = st.text_input("Family Communication Notes", value="", key="txt_family_notes")
+        st.caption("6) Family / Caretaker Communication & Direction of Care:")
+        mult_family_comm = st.multiselect("Family Communication Goals", ["Get family expectations", "Update family on clinical progress", "Explain & inform family medical team recommendations"], key="mult_family_comm")
+        txt_family_notes = st.text_input("Family Communication Notes", value="", key="txt_family_notes")
 
-            st.caption("7) Antibiotics (Configure up to 5 Antibiotics):")
-            for i_abx in range(1, 6):
-                with st.expander(f"💊 Antibiotic #{i_abx}", expanded=(i_abx == 1)):
-                    c_a1, c_a2 = st.columns(2)
-                    with c_a1:
-                        txt_abx_type_i = st.text_input(f"Antibiotic #{i_abx} Name", value="", key=f"txt_abx_type_{i_abx}", placeholder="e.g. IV Tazosin 4.5g QID")
-                        txt_abx_ind_i = st.text_input(f"Indication #{i_abx}", value="", key=f"txt_abx_ind_{i_abx}", placeholder="e.g. Severe HAP with sepsis")
-                    with c_a2:
-                        sel_abx_dur_i = st.selectbox(f"Duration Target #{i_abx}", ["Till review", "5 days", "7 days", "10 days", "14 days", "30 days", "42 days"], key=f"sel_abx_dur_{i_abx}")
-                        dt_abx_till_i = st.date_input(f"Complete Till Date #{i_abx}", value=None, format="DD/MM/YYYY", key=f"dt_abx_till_{i_abx}")
-                    txt_abx_esc_i = st.text_input(f"Standing Escalation Order #{i_abx}", value="", key=f"txt_abx_esc_{i_abx}", placeholder="e.g. If persistent fever or shock > 48h, escalate to IV Meropenem")
+        st.caption("7) Antibiotics (Configure up to 5 Antibiotics):")
+        for i_abx in range(1, 6):
+            with st.expander(f"💊 Antibiotic #{i_abx}", expanded=(i_abx == 1)):
+                c_a1, c_a2 = st.columns(2)
+            with c_a1:
+                txt_abx_type_i = st.text_input(f"Antibiotic #{i_abx} Name", value="", key=f"txt_abx_type_{i_abx}", placeholder="e.g. IV Tazosin 4.5g QID")
+                txt_abx_ind_i = st.text_input(f"Indication #{i_abx}", value="", key=f"txt_abx_ind_{i_abx}", placeholder="e.g. Severe HAP with sepsis")
+            with c_a2:
+                sel_abx_dur_i = st.selectbox(f"Duration Target #{i_abx}", ["Till review", "5 days", "7 days", "10 days", "14 days", "30 days", "42 days"], key=f"sel_abx_dur_{i_abx}")
+                dt_abx_till_i = st.date_input(f"Complete Till Date #{i_abx}", value=None, format="DD/MM/YYYY", key=f"dt_abx_till_{i_abx}")
+                txt_abx_esc_i = st.text_input(f"Standing Escalation Order #{i_abx}", value="", key=f"txt_abx_esc_{i_abx}", placeholder="e.g. If persistent fever or shock > 48h, escalate to IV Meropenem")
 
-            st.caption("8) Medications Adjustments:")
-            live_ino_act_list = st.session_state.get("mult_inotropes_ward", [])
-            ino_act_str = ", ".join(live_ino_act_list) if live_ino_act_list else "None"
-            inmed_act_str = _get_active_inpatient_meds_summary(st.session_state) or "As prescribed on chart"
-            rec_act_data = _get_reconciled_meds_data(st.session_state)
-            home_cont_list = [f"{n} [{s}]" for n, s, r in rec_act_data['continued_home_meds']]
-            home_cont_str = ", ".join(home_cont_list) if home_cont_list else "None"
+        st.caption("8) Medications Adjustments:")
+        live_ino_act_list = st.session_state.get("mult_inotropes_ward", [])
+        ino_act_str = ", ".join(live_ino_act_list) if live_ino_act_list else "None"
+        inmed_act_str = _get_active_inpatient_meds_summary(st.session_state) or "As prescribed on chart"
+        rec_act_data = _get_reconciled_meds_data(st.session_state)
+        home_cont_list = [f"{n} [{s}]" for n, s, r in rec_act_data['continued_home_meds']]
+        home_cont_str = ", ".join(home_cont_list) if home_cont_list else "None"
 
-            st.info(f"**⚡ Auto-Copied Live Current Medications:**\n• **Active Inotropes:** {ino_act_str}\n• **Inpatient IV / Nebs / Oral Meds:** {inmed_act_str}\n• **Continued Pre-Admission (Home) Meds:** {home_cont_str}")
+        st.info(f"**⚡ Auto-Copied Live Current Medications:**\n• **Active Inotropes:** {ino_act_str}\n• **Inpatient IV / Nebs / Oral Meds:** {inmed_act_str}\n• **Continued Pre-Admission (Home) Meds:** {home_cont_str}")
 
-            txt_meds_add = st.text_input("Add Medications", value="", key="txt_meds_add", placeholder="e.g. Add Oral Spironolactone 25mg OD, Oral Isordil 10mg TDS")
-            txt_meds_off = st.text_input("Off Medications", value="", key="txt_meds_off", placeholder="e.g. Off IV Pantoprazole, Off IV Ceftriaxone")
-            txt_meds_wh = st.text_input("Withhold (WH) Medications", value="", key="txt_meds_wh", placeholder="e.g. Withhold Perindopril due to AKI")
+        txt_meds_add = st.text_input("Add Medications", value="", key="txt_meds_add", placeholder="e.g. Add Oral Spironolactone 25mg OD, Oral Isordil 10mg TDS")
+        txt_meds_off = st.text_input("Off Medications", value="", key="txt_meds_off", placeholder="e.g. Off IV Pantoprazole, Off IV Ceftriaxone")
+        txt_meds_wh = st.text_input("Withhold (WH) Medications", value="", key="txt_meds_wh", placeholder="e.g. Withhold Perindopril due to AKI")
 
-            st.caption("9) Update Specialist / Consultant:")
-            mult_update_spec = st.multiselect("Update Consultant On", ["Blood Investigations", "Imaging Results", "Hemodynamics & Vitals Trends"], key="mult_update_spec")
+        st.caption("9) Update Specialist / Consultant:")
+        mult_update_spec = st.multiselect("Update Consultant On", ["Blood Investigations", "Imaging Results", "Hemodynamics & Vitals Trends"], key="mult_update_spec")
 
-            st.caption("10) Passover On-Call Tasks:")
-            txt_passover_tasks = st.text_area("Passover On-Call Review Tasks", value="", key="txt_passover_tasks", placeholder="e.g. Trace blood culture result at 8pm, repeat ABG at 10pm if RR > 25")
+        st.caption("10) Passover On-Call Tasks:")
+        txt_passover_tasks = st.text_area("Passover On-Call Review Tasks", value="", key="txt_passover_tasks", placeholder="e.g. Trace blood culture result at 8pm, repeat ABG at 10pm if RR > 25")
 
-            st.caption("11) Standard Supportive Care:")
-            chk_supp_lmwh = st.checkbox("LMWH / S/C Unfractionated Heparin", value=True, key="chk_supp_lmwh")
-            chk_supp_cphysio = st.checkbox("Chest physiotherapy", value=True, key="chk_supp_cphysio")
-            chk_supp_deepbreath = st.checkbox("Deep breathing exercise", value=True, key="chk_supp_deepbreath")
-            chk_supp_lphysio = st.checkbox("Limb physiotherapy", value=True, key="chk_supp_lphysio")
-            chk_supp_restbed = st.checkbox("Rest in bed", value=True, key="chk_supp_restbed")
-            txt_supp_others = st.text_input("Others (Supportive Care Notes)", value="", key="txt_supp_others", placeholder="e.g. Pleural drainage monitoring, strict intake-output chart")
+        st.caption("11) Standard Supportive Care:")
+        chk_supp_lmwh = st.checkbox("LMWH / S/C Unfractionated Heparin", value=True, key="chk_supp_lmwh")
+        chk_supp_cphysio = st.checkbox("Chest physiotherapy", value=True, key="chk_supp_cphysio")
+        chk_supp_deepbreath = st.checkbox("Deep breathing exercise", value=True, key="chk_supp_deepbreath")
+        chk_supp_lphysio = st.checkbox("Limb physiotherapy", value=True, key="chk_supp_lphysio")
+        chk_supp_restbed = st.checkbox("Rest in bed", value=True, key="chk_supp_restbed")
+        txt_supp_others = st.text_input("Others (Supportive Care Notes)", value="", key="txt_supp_others", placeholder="e.g. Pleural drainage monitoring, strict intake-output chart")
 
-            st.caption("12) STAT Medications / Procedures:")
-            txt_stat_orders = st.text_input("STAT Orders", value="", key="txt_stat_orders")
+        st.caption("12) STAT Medications / Procedures:")
+        txt_stat_orders = st.text_input("STAT Orders", value="", key="txt_stat_orders")
 
-            st.caption("13) Bedside Scans / Procedures:")
-            txt_pm_scans = st.text_input("Afternoon POCUS / Procedures", value="", key="txt_pm_scans")
+        st.caption("13) Bedside Scans / Procedures:")
+        txt_pm_scans = st.text_input("Afternoon POCUS / Procedures", value="", key="txt_pm_scans")
 
-            st.markdown("#### B. Long Term / Discharge Plan")
-            dt_target_discharge = st.date_input("Target Discharge Date", value=None, format="DD/MM/YYYY", key="dt_target_discharge")
-            txt_predis_ix = st.text_input("Pre-discharge Blood Ix / Imaging Target", value="", key="txt_predis_ix")
-            mult_fup_plan = st.multiselect("Continued Follow-Up Plan", ["RV AIM then discharge KK", "Refer BC KK", "Refer Tertiary Specialist Clinic", "MOPD follow-up"], key="mult_fup_plan")
-            if "Refer Tertiary Specialist Clinic" in mult_fup_plan:
-                txt_plan_tertiary_clinic = st.text_input("Specify Tertiary Clinic Name (e.g. Cardio / Nephro / Resp Clinic)", value="", key="txt_plan_tertiary_clinic")
-            chk_prep_summary = st.checkbox("Prepare Discharge Summary", value=True, key="chk_prep_summary")
-            chk_pharma_counsel = st.checkbox("Pharmacist Counselling Required", value=True, key="chk_pharma_counsel")
-            txt_pharma_counsel_notes = st.text_input("Pharmacist Counselling On", value="", key="txt_pharma_counsel_notes", placeholder="e.g. Inhaler technique, insulin injection site rotation, Warfarin compliance")
-
-        st.markdown("---")
-
-        st.subheader("📅 Section 13: Daily Ward Round Progression & Management Plan")
-        st.caption("⚡ Record daily ward round notes with individual dates. Download individual daily notes below OR compile them collectively into the final summary!")
-
-        def _render_day_block(day_label, date_key, text_key, prefix_key):
-            dt_val = st.date_input(f"{day_label} Date", value=None, format="DD/MM/YYYY", key=date_key)
-            date_str = dt_val.strftime("%d/%m/%Y") if dt_val else ""
-
-            col_b1, col_b2, col_b3 = st.columns([1.2, 1, 1.2])
-            with col_b1:
-                st.button(
-                    f"⚡ Copy Live Status into {day_label} Note",
-                    key=f"btn_copy_live_{prefix_key}",
-                    on_click=_on_click_copy_live,
-                    args=(text_key,),
-                    **_w_kw(True)
-                )
-
-            with col_b2:
-                st.button(
-                    f"📋 Blank Template",
-                    key=f"btn_tpl_{prefix_key}",
-                    on_click=_on_click_blank_template,
-                    args=(text_key,),
-                    **_w_kw(True)
-                )
-
-            with col_b3:
-                note_content = st.session_state.get(text_key, "")
-                patient_rn_val = st.session_state.get("rn_mrn", "Patient") or "Patient"
-                safe_label = day_label.replace(" ", "_").replace("(", "").replace(")", "").replace("#", "")
-                st.download_button(
-                    f"💾 Download {day_label} Note (.txt)",
-                    data=note_content.encode("utf-8") if note_content else b"",
-                    file_name=f"AIM_Ward_Note_{safe_label}_{patient_rn_val}.txt",
-                    mime="text/plain",
-                    key=f"btn_dl_{prefix_key}",
-                    **_w_kw(True)
-                )
-
-            txt_val = st.text_area(
-                f"{day_label} Progress & Management Plan Notes",
-                value=st.session_state.get(text_key, ""),
-                key=text_key,
-                height=260,
-                placeholder=f"Enter {day_label} clinical progress, hemodynamics, vitals, POCUS, treatments, and management plan..."
-            )
-            if txt_val and txt_val.strip():
-                st.caption(f"📋 **1-Tap Copyable Note Box for {day_label}** (Use the copy button at top-right of box below):")
-                st.code(txt_val, language="text")
-            return date_str, txt_val
-
-        # Ward First Review
-        col_wr1, col_wr2 = st.columns(2)
-        with col_wr1:
-            str_wr_first, txt_wr_first = _render_day_block("Ward First Review (Admission Round)", "dt_wr_first_block", "txt_wr_first", "wr_first")
-
-        with col_wr2:
-            str_wr_predis, txt_wr_predis = _render_day_block("Predischarge Day Review", "dt_wr_predis", "txt_wr_predis", "wr_predis")
-
-        combined_all_notes = []
-        if st.session_state.get("txt_wr_first", "").strip():
-            combined_all_notes.append("=== WARD FIRST REVIEW (ADMISSION ROUND) ===\n" + st.session_state.get("txt_wr_first", "").strip())
-        
-        fu_cnt_dl = st.session_state.get("followup_review_count", 1)
-        for i_fu in range(fu_cnt_dl):
-            note_t = st.session_state.get(f"txt_wr_followup_{i_fu}", "").strip()
-            if note_t:
-                combined_all_notes.append(f"=== PROGRESS REVIEW #{i_fu+1} ===\n" + note_t)
-        
-        if st.session_state.get("txt_wr_predis", "").strip():
-            combined_all_notes.append("=== PREDISCHARGE DAY REVIEW ===\n" + st.session_state.get("txt_wr_predis", "").strip())
-            
-        full_combined_text = ("\n\n" + "="*80 + "\n\n").join(combined_all_notes) if combined_all_notes else "Nil ward round notes entered."
+        st.markdown("#### B. Long Term / Discharge Plan")
+        dt_target_discharge = st.date_input("Target Discharge Date", value=None, format="DD/MM/YYYY", key="dt_target_discharge")
+        txt_predis_ix = st.text_input("Pre-discharge Blood Ix / Imaging Target", value="", key="txt_predis_ix")
+        mult_fup_plan = st.multiselect("Continued Follow-Up Plan", ["RV AIM then discharge KK", "Refer BC KK", "Refer Tertiary Specialist Clinic", "MOPD follow-up"], key="mult_fup_plan")
+        if "Refer Tertiary Specialist Clinic" in mult_fup_plan:
+            txt_plan_tertiary_clinic = st.text_input("Specify Tertiary Clinic Name (e.g. Cardio / Nephro / Resp Clinic)", value="", key="txt_plan_tertiary_clinic")
+        chk_prep_summary = st.checkbox("Prepare Discharge Summary", value=True, key="chk_prep_summary")
+        chk_pharma_counsel = st.checkbox("Pharmacist Counselling Required", value=True, key="chk_pharma_counsel")
+        txt_pharma_counsel_notes = st.text_input("Pharmacist Counselling On", value="", key="txt_pharma_counsel_notes", placeholder="e.g. Inhaler technique, insulin injection site rotation, Warfarin compliance")
 
         st.markdown("---")
-        st.markdown("### 📦 Download Combined All Daily Ward Round Notes")
-        st.caption("⚡ One-click button to download Ward First Review + All Progress Reviews + Predischarge Review in a single text file:")
-        st.download_button(
-            label="💾 Download Combined All Daily Notes (.txt)",
-            data=full_combined_text.encode('utf-8'),
-            file_name=f"AIM_All_Ward_Round_Notes_{st.session_state.get('rn_mrn', 'Patient')}.txt",
-            mime="text/plain",
-            key="btn_dl_all_combined_notes",
-            **_w_kw(True)
+
+    st.subheader("📅 Section 13: Daily Ward Round Progression & Management Plan")
+    st.caption("⚡ Record daily ward round notes with individual dates. Download individual daily notes below OR compile them collectively into the final summary!")
+
+    def _render_day_block(day_label, date_key, text_key, prefix_key):
+        dt_val = st.date_input(f"{day_label} Date", value=None, format="DD/MM/YYYY", key=date_key)
+        date_str = dt_val.strftime("%d/%m/%Y") if dt_val else ""
+
+    col_b1, col_b2, col_b3 = st.columns([1.2, 1, 1.2])
+    with col_b1:
+        st.button(f"⚡ Copy Live Status into {day_label} Note", key=f"btn_copy_live_{prefix_key}",
+                  on_click=_on_click_copy_live, args=(text_key,), **_w_kw(True))
+
+    with col_b2:
+        st.button(f"📋 Blank Template",
+        key=f"btn_tpl_{prefix_key}",
+        on_click=_on_click_blank_template,
+        args=(text_key,),
+        **_w_kw(True)
         )
+    with col_b3:
+        note_content = st.session_state.get(text_key, "")
+        patient_rn_val = st.session_state.get("rn_mrn", "Patient") or "Patient"
+        safe_label = day_label.replace(" ", "_").replace("(", "").replace(")", "").replace("#", "")
+    st.download_button(f"💾 Download {day_label} Note (.txt)", 
+                       data=note_content.encode("utf-8") if note_content else b"",
+                       file_name=f"AIM_Ward_Note_{safe_label}_{patient_rn_val}.txt",
+                       mime="text/plain",key=f"btn_dl_{prefix_key}", **_w_kw(True))
+    
+    txt_val = st.text_area(f"{day_label} Progress & Management Plan Notes", value=st.session_state.get(text_key, ""),
+                           key=text_key,
+                           height=260,
+                           placeholder=f"Enter {day_label} clinical progress, hemodynamics, vitals, POCUS, treatments, and management plan...")
+    if txt_val and txt_val.strip():
+        st.caption(f"📋 **1-Tap Copyable Note Box for {day_label}** (Use the copy button at top-right of box below):")
+        st.code(txt_val, language="text")
+        return date_str, txt_val
 
-        st.markdown("---")
-        st.subheader("🔄 Dynamic Follow-up Ward Reviews")
-        fu_count = st.session_state.get("followup_review_count", 1)
-        for i_fu in range(fu_count):
-            st.markdown(f"#### 📅 Progress Review #{i_fu+1}")
-            _render_day_block(f"Progress Review #{i_fu+1}", f"dt_wr_followup_{i_fu}", f"txt_wr_followup_{i_fu}", f"wr_fu_{i_fu}")
+    # Ward First Review
+    col_wr1, col_wr2 = st.columns(2)
+    with col_wr1:
+        str_wr_first, txt_wr_first = _render_day_block("Ward First Review (Admission Round)", "dt_wr_first_block", "txt_wr_first", "wr_first")
 
-        col_add_fu, _ = st.columns([1, 1])
-        with col_add_fu:
-            if st.button("➕ Add Another Progress Review Note", key="btn_add_fu_review", **_w_kw(True)):
-                st.session_state["followup_review_count"] = fu_count + 1
-                st.rerun()
+    with col_wr2:
+        str_wr_predis, txt_wr_predis = _render_day_block("Predischarge Day Review", "dt_wr_predis", "txt_wr_predis", "wr_predis")
+
+    combined_all_notes = []
+    if st.session_state.get("txt_wr_first", "").strip():
+        combined_all_notes.append("=== WARD FIRST REVIEW (ADMISSION ROUND) ===\n" + st.session_state.get("txt_wr_first", "").strip())
+        
+    fu_cnt_dl = st.session_state.get("followup_review_count", 1)
+    for i_fu in range(fu_cnt_dl):
+        note_t = st.session_state.get(f"txt_wr_followup_{i_fu}", "").strip()
+    if note_t:
+        combined_all_notes.append(f"=== PROGRESS REVIEW #{i_fu+1} ===\n" + note_t)
+    if st.session_state.get("txt_wr_predis", "").strip():
+        combined_all_notes.append("=== PREDISCHARGE DAY REVIEW ===\n" + st.session_state.get("txt_wr_predis", "").strip())
+            
+    full_combined_text = ("\n\n" + "="*80 + "\n\n").join(combined_all_notes) if combined_all_notes else "Nil ward round notes entered."
+
+    st.markdown("---")
+    st.markdown("### 📦 Download Combined All Daily Ward Round Notes")
+    st.caption("⚡ One-click button to download Ward First Review + All Progress Reviews + Predischarge Review in a single text file:")
+    st.download_button(
+        label="💾 Download Combined All Daily Notes (.txt)",
+        data=full_combined_text.encode('utf-8'),
+        file_name=f"AIM_All_Ward_Round_Notes_{st.session_state.get('rn_mrn', 'Patient')}.txt",
+        mime="text/plain",
+        key="btn_dl_all_combined_notes",
+        **_w_kw(True))
+
+    st.markdown("---")
+    st.subheader("🔄 Dynamic Follow-up Ward Reviews")
+    fu_count = st.session_state.get("followup_review_count", 1)
+    for i_fu in range(fu_count):
+        st.markdown(f"#### 📅 Progress Review #{i_fu+1}")
+    _render_day_block(f"Progress Review #{i_fu+1}", f"dt_wr_followup_{i_fu}", f"txt_wr_followup_{i_fu}", f"wr_fu_{i_fu}")
+
+    col_add_fu, _ = st.columns([1, 1])
+    with col_add_fu:
+        if st.button("➕ Add Another Progress Review Note", key="btn_add_fu_review", **_w_kw(True)):
+            st.session_state["followup_review_count"] = fu_count + 1
+            st.rerun()
 
 with tab7:
     st.header("7. Discharge Medication Regimen & Prescriptions")
 
     st.subheader("Select Prescribed Discharge Medications")
+    
     st.caption("Check ONLY newly initiated or actively prescribed discharge medications below.")
 
     col_m1, col_m2 = st.columns(2)
@@ -4522,7 +4500,6 @@ with tab7:
         # Antiplatelets
         m_plavix = st.checkbox("Plavix (Clopidogrel)", value=False, key="chk_m_plavix")
         val_plavix = "75 mg OD (Fixed)" if m_plavix else ""
-
         m_brilinta = st.checkbox("Brilinta (Ticagrelor)", value=False, key="chk_m_brilinta")
         val_brilinta = ""
         if m_brilinta:
@@ -4624,7 +4601,7 @@ with tab7:
             with c2:
                 biso_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_biso_freq")
             val_biso = f"{biso_dose} {biso_freq}"
-
+            
     with col_m2:
         # 11. Perindopril
         m_perin = st.checkbox("Perindopril", value=False, key="chk_m_perin")
