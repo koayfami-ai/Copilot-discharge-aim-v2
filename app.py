@@ -4008,8 +4008,7 @@ with tab6:
             with c_s2:
                 txt_ins_dose_1 = st.text_input("Actrapid Dose #1", value="4 units STAT", key="txt_ins_dose_1")
                 txt_ins_dose_2 = st.text_input("Actrapid Dose #2", value="6 units STAT", key="txt_ins_dose_2")
-                txt_ins_dose_3 = st.text
-                _input("Actrapid Dose #3", value="8 units STAT", key="txt_ins_dose_3")
+                txt_ins_dose_3 = st.text_input("Actrapid Dose #3", value="8 units STAT", key="txt_ins_dose_3")
                 txt_ins_dose_4 = st.text_input("Actrapid Dose #4", value="10 units + Call Dr", key="txt_ins_dose_4")
 
         if sel_inpatient_glycemic_regime == "VRII Infusion":
