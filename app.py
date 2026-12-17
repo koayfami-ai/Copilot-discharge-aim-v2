@@ -4070,40 +4070,39 @@ with tab_w4:
             )
 
         dxt_c2_c = st.number_input(
-                "20.1 - 24 mmol/L",
-                min_value=0,
-                max_value=50,
-                value=8,
-                key="dxt_c2_c"
-            )
+            "20.1 - 24 mmol/L",
+            min_value=0,
+            max_value=50,
+            value=8,
+            key="dxt_c2_c"
+        )
 
-    st.warning(">24 mmol/L : Inform MO")
+        st.warning(">24 mmol/L : Inform MO")
 
-    dxt_summary = f"""
-{sel_rapid_insulin} - Chart 2
-8 - 14 mmol/L: {dxt_c2_a} units
-14.1 - 20 mmol/L: {dxt_c2_b} units
-20.1 - 24 mmol/L: {dxt_c2_c} units
->24 mmol/L: Inform MO
-"""
+        dxt_summary = (
+            f"{sel_rapid_insulin} - Chart 2\n"
+            f"8 - 14 mmol/L: {dxt_c2_a} units\n"
+            f"14.1 - 20 mmol/L: {dxt_c2_b} units\n"
+            f"20.1 - 24 mmol/L: {dxt_c2_c} units\n"
+            ">24 mmol/L: Inform MO"
+        )
 
     # ===== CUSTOM CHART =====
-            
     elif sel_dxt_chart == "Custom":
 
         st.markdown("#### Custom DXT Top-Up Chart")
 
         txt_dxt_custom = st.text_area(
-                "Custom DXT Top-Up Chart",
-                key="txt_dxt_custom",
-                height=120
-            )
+            "Custom DXT Top-Up Chart",
+            key="txt_dxt_custom",
+            height=120
+        )
 
-        dxt_summary = f"""
-{sel_rapid_insulin} - Custom Chart
-{txt_dxt_custom.strip() or "Not specified"}
-"""
-            
+        dxt_summary = (
+            f"{sel_rapid_insulin} - Custom Chart\n"
+            f"{txt_dxt_custom.strip() or 'Not specified'}"
+        )
+
 if sel_inpatient_glycemic_regime == "VRII Infusion":
     col_vr1, col_vr2 = st.columns(2)
     with col_vr1:
