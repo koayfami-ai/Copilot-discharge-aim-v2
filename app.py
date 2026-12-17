@@ -606,12 +606,33 @@ def _on_click_copy_live(text_key):
     {ss.get('txt_dxt_custom', '')}
     """
 
+    ss = st.session_state
     
+    drainage_summary = ""
+    
+    if ss.get("chk_drainage", False):
+
+    drain_type = ss.get("sel_drain_type", "")
+    
+    drain_output = ss.get("num_drain_output", 0)
+    drain_appearance = ss.get("sel_drain_appearance", "")
+    drain_remarks = ss.get("txt_drain_remarks", "").strip()
+
+    drainage_summary = (
+        f"\nDrainage / Aspirate: {drain_type}"
+        f" | Output: {drain_output} mL/24h"
+        f" | Appearance: {drain_appearance}"
+    )
+    
+    if drain_remarks:
+        drainage_summary += f"\nRemarks: {drain_remarks}"
+
 
     plan_acute_block = f"""A. Acute Management Plan
 1) Respiratory & Oxygenation: {plan_resp}
 2) Circulatory & Inotropes: {plan_cvs}
-3) Fluid Strategy & Balance: {plan_fluid} | IV & Oral Meds: {meds_summary_str}
+3) Fluid Strategy & Balance: {plan_fluid} {drainage_summary}
+ | IV & Oral Meds: {meds_summary_str}
 4) Glycemic Management: {plan_dm}
 DXT Top-Up: {dxt_summary}
     if plan_family:
