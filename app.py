@@ -3985,13 +3985,13 @@ with tab6:
             else:
                 st.info("No active inotropes currently selected.")
 
-        st.markdown("---")
+            st.markdown("---")
         # --- Section 8B: Highest Oxygen Therapy During Ward Stay / Admission ---
-        st.subheader("🫁 Highest Oxygen Therapy During Ward Stay / Admission")
-        st.caption("⚡ Record highest oxygen modality, FiO2/flow rate, and duration required during ward stay or admission:")
+            st.subheader("🫁 Highest Oxygen Therapy During Ward Stay / Admission")
+            st.caption("⚡ Record highest oxygen modality, FiO2/flow rate, and duration required during ward stay or admission:")
         col_ho1, col_ho2 = st.columns(2)
-        with col_ho1:
-            sel_max_o2 = st.selectbox(
+            with col_ho1:
+                sel_max_o2 = st.selectbox(
                 "Highest Oxygen Modality Required in Ward",
                 ["Room Air", "Nasal Cannula (NC)", "Venturi Mask", "High Flow Mask (HFM)", "High Flow Nasal Cannula (HFNC)", "Non-Invasive Ventilation (NIV / BiPAP / CPAP)", "Mechanical Ventilation (EETT / Intubated)"],
                 key="sel_max_o2"
@@ -4003,8 +4003,8 @@ with tab6:
             dt_o2_weaned = st.date_input("Date Weaned to Low-Flow O2 / Room Air", value=None, format="DD/MM/YYYY", key="dt_o2_weaned")
             txt_o2_weaned_detail = st.text_input("Oxygen Weaning Details", value="", key="txt_o2_weaned_detail", placeholder="e.g. Weaned to NC 2L/min on 07/12/2026, maintaining SpO2 > 95%")
 
-        with col_ho2:
-            sel_o2_conc = st.selectbox("Oxygen Concentrator / Domiciliary O2 Needed on Discharge?", ["No", "Yes"], key="sel_o2_conc")
+            with col_ho2:
+                sel_o2_conc = st.selectbox("Oxygen Concentrator / Domiciliary O2 Needed on Discharge?", ["No", "Yes"], key="sel_o2_conc")
             txt_o2_conc_dur = st.text_input("Concentrator Flow & Duration Details", value="", key="txt_o2_conc_dur", placeholder="e.g. NC 2L/min overnight, 2L/min PRN")
 
         st.markdown("---")
@@ -4014,12 +4014,13 @@ with tab6:
         
     # Height & Weight Auto-Calculator
     c_nw1, c_nw2, c_nw3 = st.columns(3)
-        with c_nw1:
-            num_pt_height_cm = st.number_input("Patient Height (cm)", min_value=100.0, max_value=250.0, value=float(st.session_state.get("num_pt_height_cm", 165.0)), step=0.5, key="num_pt_height_cm")
-        with c_nw2:
-            num_pt_weight_kg = st.number_input("Patient Actual Weight (kg)", min_value=10.0, max_value=250.0, value=float(st.session_state.get("num_pt_weight_kg", 60.0)), step=0.5, key="num_pt_actual_wt_diet")
-        with c_nw3:
-            is_female = 'f' in str(st.session_state.get('age_sex', '')).lower() or 'female' in str(st.session_state.get('age_sex', '')).lower()
+    
+    with c_nw1:
+        num_pt_height_cm = st.number_input("Patient Height (cm)", min_value=100.0, max_value=250.0, value=float(st.session_state.get("num_pt_height_cm", 165.0)), step=0.5, key="num_pt_height_cm")
+    with c_nw2:
+        num_pt_weight_kg = st.number_input("Patient Actual Weight (kg)", min_value=10.0, max_value=250.0, value=float(st.session_state.get("num_pt_weight_kg", 60.0)), step=0.5, key="num_pt_actual_wt_diet")
+    with c_nw3:
+        is_female = 'f' in str(st.session_state.get('age_sex', '')).lower() or 'female' in str(st.session_state.get('age_sex', '')).lower()
         calc_ibw = round(45.5 + 0.91 * (num_pt_height_cm - 152.4), 1) if is_female else round(50.0 + 0.91 * (num_pt_height_cm - 152.4), 1)
         calc_abw = round(calc_ibw + 0.4 * (num_pt_weight_kg - calc_ibw), 1) if num_pt_weight_kg > calc_ibw else num_pt_weight_kg
         st.metric("Ideal Weight (IBW)", f"{calc_ibw} kg", delta=f"Adjusted (ABW): {calc_abw} kg")
