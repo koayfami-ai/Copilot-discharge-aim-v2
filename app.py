@@ -1877,7 +1877,24 @@ def _get_active_problem_list_summary(ss):
 
 # Using main _get_active_inpatient_meds_summary helper defined above
 
-def _get_antibiotic_renal_dosing(drug_name, crcl):
+def _get_antibiotic_renal_dosing(drug_name, crcl)
+    import math
+    try:
+        crcl = float(crcl)
+        if not math.isfinite(crcl) or crcl <= 0:
+            crcl = None
+    except (TypeError, ValueError, OverflowError):
+    crcl = None
+    
+    if crcl is None:
+        return {
+        
+            "normal": "Refer to approved dosing guideline",
+            "rec": "CrCl unavailable - renal dosing cannot be calculated",
+            "hd": "Refer to approved dialysis dosing guideline",
+            "notes": "Enter valid renal function data and verify dosing with the clinical pharmacist."
+            }
+            
     try: crcl = float(crcl) if crcl is not None else 100.0
     except Exception: crcl = 100.0
         
@@ -2862,9 +2879,14 @@ with tab5:
         with c_abx1:
             sel_abx_drug = st.selectbox("Select Inpatient Antibiotic to Check Renal Dosing", ["IV Tazosin (Piperacillin/Tazobactam)", "IV Augmentin (Co-amoxiclav)", "IV Meropenem", "IV Cefepime", "IV Ceftriaxone (Rocephin)", "IV / Oral Unasyn (Ampicillin/Sulbactam)", "IV Vancomycin", "IV Cefazolin", "IV Ceftazidime (Fortum)", "IV / Oral Ciprofloxacin", "IV / Oral Levofloxacin", "IV Acyclovir"], key="sel_abx_calc_drug")
         with c_abx2:
-            abx_info = _get_antibiotic_renal_dosing(sel_abx_drug, live_calc_crcl if live_calc_crcl is not None else 100.0)
+            abx_info = _get_antibiotic_renal_dosing(sel_abx_drug, live_calc_crcl)
             crcl_disp = f"{live_calc_crcl} mL/min" if live_calc_crcl is not None else "N/A"
             egfr_disp = f"{live_calc_egfr} mL/min/1.73m²" if live_calc_egfr is not None else "N/A"
+            if live_calc_crcl is None: 
+                st.error(
+                    "CrCl unavailable. Renal-dose recommendation withheld. "
+                    "Enter valid renal function data.")
+
             st.info(f"""
             **{sel_abx_drug} Renal Dosing Guide:**
             • **Patient Live CrCl:** {crcl_disp} (CKD-EPI eGFR: {egfr_disp})
