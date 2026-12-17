@@ -3970,46 +3970,103 @@ with tab6:
             dxt_summary = ""
             if sel_dxt_chart == "Chart 1":
                 dxt_summary = f"""
+            DXT Top Up Chart ({sel_rapid_insulin})
+            
+            8 - 12 mmol/L     = {dxt_c1_a} units
+            12.1 - 16 mmol/L  = {dxt_c1_b} units
+            16.1 - 20 mmol/L  = {dxt_c1_c} units
+            20.1 - 24 mmol/L  = {dxt_c1_d} units
+            >24 mmol/L        = Inform MO
+            """
+            elif sel_dxt_chart == "Chart 2":
+                
+                dxt_summary = f"""
+            DXT Top Up Chart ({sel_rapid_insulin})
+            
+            8 - 14 mmol/L      = {dxt_c2_a} units
+            14.1 - 20 mmol/L  = {dxt_c2_b} units
+            20.1 - 24 mmol/L  = {dxt_c2_c} units
+            >24 mmol/L        = Inform MO
+            """
+                
+            elif sel_dxt_chart == "Custom":
+                dxt_summary = f"""
+                
+            DXT Top Up Chart ({sel_rapid_insulin})
+            {txt_dxt_custom}
+            """
+                
+            if sel_dxt_chart == "Chart 1":
                 st.markdown("#### Chart 1")
                 c1, c2 = st.columns(2)
-                with c1: 
-                    dxt_c1_a = st.number_input("8 - 12 mmol/L", min_value=0, max_value=50, value=0, key="dxt_c1_a")
-                    dxt_c1_b = st.number_input("12.1 - 16 mmol/L", min_value=0, max_value=50, value=6, key="dxt_c1_b")
-                with c2: 
-                    dxt_c1_c = st.number_input("16.1 - 20 mmol/L", min_value=0, max_value=50, value=8, key="dxt_c1_c")
-                    dxt_c1_d = st.number_input("20.1 - 24 mmol/L", min_value=0, max_value=50, value=10, key="dxt_c1_d")
-                st.warning(">24 mmol/L : Inform MO")
-                """
-                           
-             
-            elif sel_dxt_chart == "Chart 2":
-                dxt_summary = f"""
-                st.markdown("#### Chart 2")
-                    dxt_c2_a = st.number_input("8 - 14 mmol/L", min_value=0, max_value=50, value=4, key="dxt_c2_a")
-                    dxt_c2_b = st.number_input("14.1 - 20 mmol/L", min_value=0, max_value=50, value=6, key="dxt_c2_b")
-                    dxt_c2_c = st.number_input("20.1 - 24 mmol/L", min_value=0, max_value=50, value=8, key="dxt_c2_c")
-                st.warning(">24 mmol/L : Inform MO")
-                """
+                with c1:
+                    dxt_c1_a = st.number_input(
+                        "8 - 12 mmol/L",
+                        min_value=0,
+                        max_value=50,
+                        value=0,
+                        key="dxt_c1_a")
+                                               
+                    dxt_c1_b = st.number_input(
+                        "12.1 - 16 mmol/L",
+                        min_value=0,
+                        max_value=50,
+                        value=6,
+                        key="dxt_c1_b")
+                    
+                with c2:
+                    
+                    dxt_c1_c = st.number_input(
+                        "16.1 - 20 mmol/L",
+                        min_value=0,
+                        max_value=50,
+                        value=8,
+                        key="dxt_c1_c")
+                    
+                    dxt_c1_d = st.number_input(
+                        "20.1 - 24 mmol/L",
+                        min_value=0,
+                        max_value=50,
+                        value=10,
+                        key="dxt_c1_d")
+                    
+                    st.warning(">24 mmol/L : Inform MO")
             
-            else:
-                txt_dxt_custom = st.text_area(
-                    "Custom insulin Top-Up Chart", key="txt_dxt_custom", height=120)
+            elif sel_dxt_chart == "Chart 2":
                 
-            dxt_summary = f"{sel_rapid_insulin} | {sel_dxt_chart}"
+                st.markdown("#### Chart 2")
+                
+                dxt_c2_a = st.number_input(
+                    "8 - 14 mmol/L",
+                    min_value=0,
+                    max_value=50,
+                    value=4,
+                    key="dxt_c2_a")
+                
+                dxt_c2_b = st.number_input(
+                    "14.1 - 20 mmol/L",
+                    min_value=0,
+                    max_value=50,
+                    value=6,
+                    key="dxt_c2_b")
+                
+                dxt_c2_c = st.number_input(
+                    "20.1 - 24 mmol/L",
+                    min_value=0,
+                    max_value=50,
+                    value=8,
+                    key="dxt_c2_c)
+                    
+                st.warning(">24 mmol/L : Inform MO")
+                    
+                else:
+                    txt_dxt_custom = st.text_area(
+                        "Custom DXT Top-Up Chart",
+                        key="txt_dxt_custom",
+                        height=120)
+                    
+                    dxt_summary = f"{sel_rapid_insulin} | {sel_dxt_chart}"
    
-            st.markdown("**Premeal Top-Up Scale (Short-Acting Insulin per DXT):**") 
-            c_s1, c_s2 = st.columns(2)
-        
-            with c_s1:
-                txt_dxt_range_1 = st.text_input("DXT Range #1", value="10.1 - 14.0", key="txt_dxt_range_1")
-                txt_dxt_range_2 = st.text_input("DXT Range #2", value="14.1 - 18.0", key="txt_dxt_range_2")
-                txt_dxt_range_3 = st.text_input("DXT Range #3", value="18.1 - 22.0", key="txt_dxt_range_3")
-                txt_dxt_range_4 = st.text_input("DXT Range #4", value="> 22.0", key="txt_dxt_range_4")
-            with c_s2:
-                txt_ins_dose_1 = st.text_input("Actrapid Dose #1", value="4 units STAT", key="txt_ins_dose_1")
-                txt_ins_dose_2 = st.text_input("Actrapid Dose #2", value="6 units STAT", key="txt_ins_dose_2")
-                txt_ins_dose_3 = st.text_input("Actrapid Dose #3", value="8 units STAT", key="txt_ins_dose_3")
-                txt_ins_dose_4 = st.text_input("Actrapid Dose #4", value="10 units + Call Dr", key="txt_ins_dose_4")
 
         if sel_inpatient_glycemic_regime == "VRII Infusion":
             col_vr1, col_vr2 = st.columns(2)
@@ -4294,7 +4351,7 @@ with tab6:
             txt_passover_tasks = st.text_area("Passover On-Call Review Tasks", value="", key="txt_passover_tasks", placeholder="e.g. Trace blood culture result at 8pm, repeat ABG at 10pm if RR > 25")
 
             st.caption("11) Standard Supportive Care:")
-            chk_supp_lmwh = st.checkbox("LMWH / Unfractionated Heparin 5000 units BD", value=True, key="chk_supp_lmwh")
+            chk_supp_lmwh = st.checkbox("LMWH / S/C Unfractionated Heparin", value=True, key="chk_supp_lmwh")
             chk_supp_cphysio = st.checkbox("Chest physiotherapy", value=True, key="chk_supp_cphysio")
             chk_supp_deepbreath = st.checkbox("Deep breathing exercise", value=True, key="chk_supp_deepbreath")
             chk_supp_lphysio = st.checkbox("Limb physiotherapy", value=True, key="chk_supp_lphysio")
@@ -4304,7 +4361,7 @@ with tab6:
             st.caption("12) STAT Medications / Procedures:")
             txt_stat_orders = st.text_input("STAT Orders", value="", key="txt_stat_orders")
 
-            st.caption("13) Afternoon Scans / Procedures:")
+            st.caption("13) Bedside Scans / Procedures:")
             txt_pm_scans = st.text_input("Afternoon POCUS / Procedures", value="", key="txt_pm_scans")
 
             st.markdown("#### B. Long Term / Discharge Plan")
