@@ -594,7 +594,7 @@ def _on_click_copy_live(text_key):
     >24 mmol/L: Inform MO
     """
     elif chart == "Chart 2":
-    dxt_summary = f"""
+        dxt_summary = f"""
     DXT Top-Up Chart 2 - {insulin}
     8-14 mmol/L: {ss.get('dxt_c2_a', 4)} units
     14.1-20 mmol/L: {ss.get('dxt_c2_b', 6)} units
