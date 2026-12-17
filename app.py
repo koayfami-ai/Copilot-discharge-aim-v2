@@ -3733,31 +3733,31 @@ with tab6:
                 st.text_input(f"{idx_ino}. {ino_item} Dosage (mcg/kg/min or u/min)", value=st.session_state.get(f"txt_ino_dose_{k_slug}", ""), key=f"txt_ino_dose_{k_slug}", placeholder="e.g. 0.2 mcg/kg/min or 0.03 u/min")
             with c_ino_d2:
                 st.text_input(f"{idx_ino}. {ino_item} Infusion Pump Rate (mL/hr)", value=st.session_state.get(f"txt_ino_rate_{k_slug}", ""), key=f"txt_ino_rate_{k_slug}", placeholder="e.g. 8.0 mL/hr")
-            else:
-                c_ino_d1, c_ino_d2 = st.columns(2)
-                with c_ino_d1:
-                    st.text_input("Highest Inotrope Dosage (mcg/kg/min)", value="", key="txt_inotropes_max_dose", placeholder="e.g. 0.2 mcg/kg/min")
-                with c_ino_d2:
-                    st.text_input("Highest Infusion Pump Rate (mL/hr)", value="", key="txt_inotropes_max_rate", placeholder="e.g. 8 mL/hr")
-
+        else:
+            c_ino_d1, c_ino_d2 = st.columns(2)
+            with c_ino_d1:
+                st.text_input("Highest Inotrope Dosage (mcg/kg/min)", value="", key="txt_inotropes_max_dose", placeholder="e.g. 0.2 mcg/kg/min")
+            with c_ino_d2:
+                st.text_input("Highest Infusion Pump Rate (mL/hr)", value="", key="txt_inotropes_max_rate", placeholder="e.g. 8 mL/hr")
+                
             col_ino1, col_ino2 = st.columns(2)
             with col_ino1:
                 txt_inotropes_s_dt = st.date_input("Inotropes Start Date", value=None, format="DD/MM/YYYY", key="txt_inotropes_s_dt")
             with col_ino2:
                 txt_inotropes_off_dt = st.date_input("Inotropes Off Date", value=None, format="DD/MM/YYYY", key="txt_inotropes_off_dt")
-            txt_inotropes_remarks = st.text_input("Ward Inotropes / Vasopressors Remarks (Max Dose & Duration)", value="", key="txt_inotropes_remarks", placeholder="e.g. Max Noradrenaline 0.2 mcg/kg/min, weaned off 16/10/2026")
-            txt_sec8_others = st.text_input("Section 8 Inotropes Remarks / Additional Support Notes", value="", key="txt_sec8_others", placeholder="e.g. Central venous catheter site, arterial line monitoring notes, weaning protocol...")
+                txt_inotropes_remarks = st.text_input("Ward Inotropes / Vasopressors Remarks (Max Dose & Duration)", value="", key="txt_inotropes_remarks", placeholder="e.g. Max Noradrenaline 0.2 mcg/kg/min, weaned off 16/10/2026")
+                txt_sec8_others = st.text_input("Section 8 Inotropes Remarks / Additional Support Notes", value="", key="txt_sec8_others", placeholder="e.g. Central venous catheter site, arterial line monitoring notes, weaning protocol...")
 
-            with st.expander("💡 Inotrope & Vasopressor Dosage Guidelines Reference", expanded=False):
-                st.markdown("""
-                * ⭐ **Adrenaline Standard High-Concentration Dilution**: `6 mg in 50 mL NS` (120 mcg/mL) | Standard dose: `0.01 – 0.05 mcg/kg/min` | High: `0.05 – 0.5 mcg/kg/min`
-                * ⭐ **Noradrenaline Double Strength (NE DS)**: `8 mg in 50 mL NS` (160 mcg/mL) | Standard dose: `0.01 – 1 mcg/kg/min` | High dose: `1 – 3 mcg/kg/min`
-                * ⭐ **Dobutamine Standard Dilution**: `250 mg in 50 mL NS` (5 mg/mL) | Standard dose: `2 – 5 mcg/kg/min` | High dose: `5.1 – 20 mcg/kg/min`
-                * **Noradrenaline Single Strength (NE SS)**: `4 mg in 50 mL NS` (80 mcg/mL)
-                * **Dopamine**: Standard: `1 – 3 mcg/kg/min` | High dose: `3 – 20 mcg/kg/min` (Dilution: 200mg/50ml or 400mg/50ml)
-                * **Vasopressin**: Fixed rate: `0.01 – 0.03 unit/min` (vasoplegic shock) | Higher dose: `0.04 unit/min` (RV failure) | Standard: `0.04 unit/hr = 1 mL/hr` (20u in 50mL NS)
-                """)
-
+        with st.expander("💡 Inotrope & Vasopressor Dosage Guidelines Reference", expanded=False):
+            st.markdown("""
+            * ⭐ **Adrenaline Standard High-Concentration Dilution**: `6 mg in 50 mL NS` (120 mcg/mL) | Standard dose: `0.01 – 0.05 mcg/kg/min` | High: `0.05 – 0.5 mcg/kg/min`
+            * ⭐ **Noradrenaline Double Strength (NE DS)**: `8 mg in 50 mL NS` (160 mcg/mL) | Standard dose: `0.01 – 1 mcg/kg/min` | High dose: `1 – 3 mcg/kg/min`
+            * ⭐ **Dobutamine Standard Dilution**: `250 mg in 50 mL NS` (5 mg/mL) | Standard dose: `2 – 5 mcg/kg/min` | High dose: `5.1 – 20 mcg/kg/min`
+            * **Noradrenaline Single Strength (NE SS)**: `4 mg in 50 mL NS` (80 mcg/mL)
+            * **Dopamine**: Standard: `1 – 3 mcg/kg/min` | High dose: `3 – 20 mcg/kg/min` (Dilution: 200mg/50ml or 400mg/50ml)
+            * **Vasopressin**: Fixed rate: `0.01 – 0.03 unit/min` (vasoplegic shock) | Higher dose: `0.04 unit/min` (RV failure) | Standard: `0.04 unit/hr = 1 mL/hr` (20u in 50mL NS)
+            """)
+            
             st.markdown("### 🧮 Interactive Inotrope & Vasopressor Dosage Calculator")
             rad_calc_mode = st.radio("Calculator Mode", ["Desired Dose (mcg/kg/min) ➔ Required Infusion Rate (mL/hr)", "Infusion Rate (mL/hr) ➔ Delivered Dose (mcg/kg/min)"], key="rad_calc_mode")
 
