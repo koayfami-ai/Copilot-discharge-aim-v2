@@ -3700,7 +3700,7 @@ with tab6:
                 "Bloodstained",
                 "Purulent",
                 "Bilious",
-                “Frank blood",
+                “Frankblood",
                 "Milky",
                 "Other"], key="sel_drain_appearance")
         txt_drain_remarks = st.text_area("Drainage / Aspirate Remarks",key="txt_drain_remarks",height=80)
