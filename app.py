@@ -4138,16 +4138,16 @@ if sel_dialysis_needed == "Yes":
         with c_vas1:
                 
             sel_vascatheter = st.selectbox("Vascular Access / Catheter Site", ["None / Not Applicable", "Right IJC", "Left IJC", "Right Femoral", "Left Femoral", "Cuffed Catheter (Permcath)", "AVF (AV Fistula)"], key="sel_vascatheter")
-                dt_line_in = st.date_input("Line / Catheter Insertion Date", value=None, format="DD/MM/YYYY", key="dt_line_in")
-                dt_line_out = st.date_input("Line / Catheter Removal Date", value=None, format="DD/MM/YYYY", key="dt_line_out")
+            dt_line_in = st.date_input("Line / Catheter Insertion Date", value=None, format="DD/MM/YYYY", key="dt_line_in")
+            dt_line_out = st.date_input("Line / Catheter Removal Date", value=None, format="DD/MM/YYYY", key="dt_line_out")
         with c_vas2:
-                dt_hd_start = st.date_input("HD / Dialysis Start Date", value=None, format="DD/MM/YYYY", key="dt_hd_start")
-                dt_hd_complete = st.date_input("HD / Dialysis Complete Date", value=None, format="DD/MM/YYYY", key="dt_hd_complete")
-                dt_dialysis = st.date_input("Dialysis Date", value=None, format="DD/MM/YYYY", key="dt_dialysis")
+            dt_hd_start = st.date_input("HD / Dialysis Start Date", value=None, format="DD/MM/YYYY", key="dt_hd_start")
+            dt_hd_complete = st.date_input("HD / Dialysis Complete Date", value=None, format="DD/MM/YYYY", key="dt_hd_complete")
+            dt_dialysis = st.date_input("Dialysis Date", value=None, format="DD/MM/YYYY", key="dt_dialysis")
 
         with col_d2:
-                sel_renal_recovery = st.selectbox("Renal Recovery Status", ["Full Recovery", "Partial Recovery", "No Recovery / Dialysis Dependent", "Pending Assessment"], key="sel_renal_recovery")
-                txt_dialysis_access = st.text_input("Vascular Access & Dialysis Notes", value="", key="txt_dialysis_access", placeholder="e.g. Right Femoral Mahurkar catheter / Right Arm AVF, 4 hours session, UF target 2.0L")
+            sel_renal_recovery = st.selectbox("Renal Recovery Status", ["Full Recovery", "Partial Recovery", "No Recovery / Dialysis Dependent", "Pending Assessment"], key="sel_renal_recovery")
+            txt_dialysis_access = st.text_input("Vascular Access & Dialysis Notes", value="", key="txt_dialysis_access", placeholder="e.g. Right Femoral Mahurkar catheter / Right Arm AVF, 4 hours session, UF target 2.0L")
 
         txt_sec10_others = st.text_input("Section 10 Dialysis Remarks / Additional RRT Notes", value="", key="txt_sec10_others")
 
@@ -4155,7 +4155,7 @@ if sel_dialysis_needed == "Yes":
 
         # --- Section 11: Inpatient Invasive & Bedside Procedures ---
     st.subheader("💉 Section 11: Inpatient Invasive & Bedside Procedures")
-        col_pr1, col_pr2 = st.columns(2)
+    col_pr1, col_pr2 = st.columns(2)
         with col_pr1:
             chk_proc_pleural = st.checkbox("Pleural Tap / Intercostal Drain (ICD)", key="chk_proc_pleural")
             if chk_proc_pleural:
@@ -4199,8 +4199,8 @@ if sel_dialysis_needed == "Yes":
         st.markdown("---")
 
         # --- Section 12: Resuscitation Status Recommended by Medical Team ---
-        st.subheader("📜 Section 12: Resuscitation Status Recommended by Medical Team")
-        col_res1, col_res2 = st.columns(2)
+    st.subheader("📜 Section 12: Resuscitation Status Recommended by Medical Team")
+    col_res1, col_res2 = st.columns(2)
         with col_res1:
             sel_resus_main = st.selectbox("Resuscitation Code Directive Recommended", [
                 "Full Code",
