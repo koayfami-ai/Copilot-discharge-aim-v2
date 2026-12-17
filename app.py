@@ -3747,11 +3747,11 @@ with tab6:
     if sel_inotropes_needed == "Yes":
         mult_inotropes_ward = st.multiselect("Highest Inotropes / Vasopressors Required in Ward", ["Nil / None", "IV Noradrenaline", "IV Dobutamine", "IV Vasopressin", "IV Adrenaline", "IV Dopamine", "IV Milrinone", "IV Isoprenaline"], key="mult_inotropes_ward")
 
-    active_ino_selected = [
+        active_ino_selected = [
             x for x in mult_inotropes_ward
             if x != "Nil / None"
         ]
-
+        
         if active_ino_selected:
 
             st.markdown(
