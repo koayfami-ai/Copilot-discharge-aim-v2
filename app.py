@@ -2694,67 +2694,88 @@ with tab4:
         ("CRP", "mg/L"), ("Troponin", "ng/L"), ("NT-proBNP", "pg/mL"), ("Lactate", "mmol/L"),
         ("Procalcitonin / D-Dimer", "ng/mL")
     ]
-
+ 
+            
     lab_inputs = {}
+    
+        if entry_mode == "📱 Mobile Touch Grid (Scrollable Spreadsheet - Best for Phones)":
+            st.caption(
+                "Enter serial values across columns for each lab parameter.")
 
-    if entry_mode == "📱 Mobile Touch Grid (Scrollable Spreadsheet - Best for Phones)":
-        st.caption("💡 Tip: Enter serial values across columns for each lab parameter in this interactive spreadsheet table.")
-    if pd is not None:
-        cfg_labs = {
-            "Parameter": st.column_config.TextColumn("Parameter", disabled=True),
-            "Unit": st.column_config.TextColumn("Unit", disabled=True),
-            "Col1": st.column_config.TextColumn(date_adm_str),
-            "Col2": st.column_config.TextColumn(date_mid1_str),
-            "Col3": st.column_config.TextColumn(date_mid2_str),
-            "Col4": st.column_config.TextColumn(date_mid3_str),
-            "Col5": st.column_config.TextColumn(date_dis_str)
+        if pd is not None:
+            cfg_labs = {
+                "Parameter": st.column_config.TextColumn(
+                    "Parameter", disabled=True),
+                "Unit": st.column_config.TextColumn(
+                    "Unit", disabled=True),
+                "Col1": st.column_config.TextColumn(date_adm_str),
+                "Col2": st.column_config.TextColumn(date_mid1_str),
+                "Col3": st.column_config.TextColumn(date_mid2_str),
+                "Col4": st.column_config.TextColumn(date_mid3_str),
+                "Col5": st.column_config.TextColumn(date_dis_str)
             }
 
-    lab_rows = []
-    for item in lab_params:
-        p, u = _get_p_u(item)
-        p_key = p.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
-        lab_rows.append({
-            "Parameter": p,
-            "Unit": u,
-            "Col1": st.session_state.get(f"sel_{p_key}_d1", ""),
-            "Col2": st.session_state.get(f"sel_{p_key}_d2", ""),
-            "Col3": st.session_state.get(f"sel_{p_key}_d3", ""),
-            "Col4": st.session_state.get(f"sel_{p_key}_d4", ""),
-            "Col5": st.session_state.get(f"sel_{p_key}_d5", "")
-            })
-        df_labs_init = pd.DataFrame(lab_rows)
-        
-        edited_labs_df = st.data_editor(
-        df_labs_init,
-        column_config=cfg_labs,
-        num_rows="fixed",
-        **_w_kw(True),
-        key=f"mob_editor_labs_{st.session_state.get('draft_restore_version', 0)}"
-        )
-        
-        for idx, row in edited_labs_df.iterrows():
-            p_name = str(row.get("Parameter", "")).strip()
-            p_unit = str(row.get("Unit", "")).strip()
-            p_key = p_name.lower().replace('/', '_').replace(' ', '_').replace('-', '_')
+            lab_rows = []
 
-            v1 = str(row.get("Col1", "")) if row.get("Col1") is not None else ""
-            v2 = str(row.get("Col2", "")) if row.get("Col2") is not None else ""
-            v3 = str(row.get("Col3", "")) if row.get("Col3") is not None else ""
-            v4 = str(row.get("Col4", "")) if row.get("Col4") is not None else ""
-            v5 = str(row.get("Col5", "")) if row.get("Col5") is not None else ""
-            
-            st.session_state[f"sel_{p_key}_d1"] = v1
-            st.session_state[f"sel_{p_key}_d2"] = v2
-            st.session_state[f"sel_{p_key}_d3"] = v3
-            st.session_state[f"sel_{p_key}_d4"] = v4
-            st.session_state[f"sel_{p_key}_d5"] = v5
-        
-        if p_name:
-            lab_inputs[p_name] = (p_name, p_unit, v1, v2, v3, v4, v5)
-        
+            for item in lab_params:
+                p, u = _get_p_u(item)
+                p_key = (
+                    p.lower()
+                    .replace("/", "_")
+                    .replace(" ", "_")
+                    .replace("-", "_")
+                )
+
+                lab_rows.append({
+                    "Parameter": p,
+                    "Unit": u,
+                    "Col1": st.session_state.get(f"sel_{p_key}_d1", ""),
+                    "Col2": st.session_state.get(f"sel_{p_key}_d2", ""),
+                    "Col3": st.session_state.get(f"sel_{p_key}_d3", ""),
+                    "Col4": st.session_state.get(f"sel_{p_key}_d4", ""),
+                    "Col5": st.session_state.get(f"sel_{p_key}_d5", "")
+                })
+
+            df_labs_init = pd.DataFrame(lab_rows)
+
+            edited_labs_df = st.data_editor(
+                df_labs_init,
+                column_config=cfg_labs,
+                num_rows="fixed",
+                hide_index=True,
+                **_w_kw(True),
+                key=f"mob_editor_labs_{st.session_state.get('draft_restore_version', 0)}"
+            )
+
+            for idx, row in edited_labs_df.iterrows():
+                p_name = str(row.get("Parameter", "")).strip()
+                p_unit = str(row.get("Unit", "")).strip()
+                p_key = (
+                    p_name.lower()
+                    .replace("/", "_")
+                    .replace(" ", "_")
+                    .replace("-", "_")
+                )
+                values = []
+                for i in range(1, 6):
+                    val = row.get(f"Col{i}", "")
+                    val = "" if pd.isna(val) else str(val)
+                    
+    st.session_state[f"sel_{p_key}_d{i}"] = val
+                    values.append(val)
+
+                if p_name:
+                    lab_inputs[p_name] = (
+                        p_name,
+                        p_unit,
+                        *values
+                    )
+
         else:
-            st.warning("Pandas is required for spreadsheet view. Reverting to form field view below.")
+            st.warning(
+                "Pandas is required for spreadsheet view. "
+                "Reverting to form field view below."
+            )
             
         if not lab_inputs:
             for item in lab_params:
