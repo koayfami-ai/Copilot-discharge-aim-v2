@@ -3604,7 +3604,7 @@ with tab6:
             st.subheader("🩺 Section 5: POCUS Assessments & Haemodynamic Monitoring")
 
             st.markdown("#### 1. Lung POCUS (12-Zone Score /36 vs Anterior 8-Zone /24)")
-                    sel_pocus_lung_status = st.selectbox("Lung POCUS Assessment Status", ["Not Done", "Done"], key="sel_pocus_lung_status")
+            sel_pocus_lung_status = st.selectbox("Lung POCUS Assessment Status", ["Not Done", "Done"], key="sel_pocus_lung_status")
                     if sel_pocus_lung_status == "Done":
                         col_lp1, col_lp2 = st.columns(2)
                         with col_lp1:
@@ -3636,7 +3636,7 @@ with tab6:
                         txt_dvt_remarks = st.text_input("DVT POCUS Remarks / Findings", value="", key="txt_dvt_remarks", placeholder="e.g. Suspicious thrombus in Right Popliteal Vein, non-compressible")
 
             st.markdown("#### 4. Cardiac POCUS & Dynamic Haemodynamics (PLR Protocol)")
-                    sel_pocus_heart_status = st.selectbox("Cardiac POCUS Status", ["Not Done", "Done"], key="sel_pocus_heart_status")
+            sel_pocus_heart_status = st.selectbox("Cardiac POCUS Status", ["Not Done", "Done"], key="sel_pocus_heart_status")
                     if sel_pocus_heart_status == "Done":
                         txt_pocus_heart = st.text_area("Cardiac POCUS Findings (LV EF%, RV size/strain, Pericardial fluid, Valves)", value="", key="txt_pocus_heart", placeholder="e.g. Visually moderately impaired LV EF ~35%, normal RV size, no pericardial effusion")
                         sel_vti_status = st.selectbox("VTI / PLR Challenge Assessment Status", ["Not Done", "Done"], key="sel_vti_status")
