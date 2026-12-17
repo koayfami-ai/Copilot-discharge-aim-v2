@@ -4116,7 +4116,7 @@ txt_vrii_remarks = st.text_input("VRII / Glycemic Adjustment Remarks", value="",
 st.markdown("---")
 
         # --- Section 10: Renal Replacement Therapy (RRT) & Dialysis ---
-        st.subheader("🩸 Section 10: Renal Replacement Therapy (RRT) & Dialysis")
+    st.subheader("🩸 Section 10: Renal Replacement Therapy (RRT) & Dialysis")
         sel_dialysis_needed = st.selectbox("Inpatient Dialysis / RRT Required?", ["No", "Yes"], key="sel_dialysis_needed")
 
         if sel_dialysis_needed == "Yes":
