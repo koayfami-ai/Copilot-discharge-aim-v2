@@ -4057,7 +4057,7 @@ with tab_w4:
         st.warning(">24 mmol/L : Inform MO")
             
         elif sel_dxt_chart == "Chart 2":
-                
+            dxt_summary = f"""
         st.markdown("#### Chart 2")
                 
         dxt_c2_a = st.number_input(
