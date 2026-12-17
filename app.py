@@ -4409,38 +4409,77 @@ with tab_w5:
     st.caption("⚡ Record daily ward round notes with individual dates. Download individual daily notes below OR compile them collectively into the final summary!")
 
     def _render_day_block(day_label, date_key, text_key, prefix_key):
-        dt_val = st.date_input(f"{day_label} Date", value=None, format="DD/MM/YYYY", key=date_key)
+
+        dt_val = st.date_input(
+            f"{day_label} Date",
+            value=None,
+            format="DD/MM/YYYY",
+            key=date_key
+        )
+
         date_str = dt_val.strftime("%d/%m/%Y") if dt_val else ""
 
-    col_b1, col_b2, col_b3 = st.columns([1.2, 1, 1.2])
-    with col_b1:
-        st.button(f"⚡ Copy Live Status into {day_label} Note", key=f"btn_copy_live_{prefix_key}",
-                  on_click=_on_click_copy_live, args=(text_key,), **_w_kw(True))
+        col_b1, col_b2, col_b3 = st.columns([1.2, 1, 1.2])
 
-    with col_b2:
-        st.button(f"📋 Blank Template",
-        key=f"btn_tpl_{prefix_key}",
-        on_click=_on_click_blank_template,
-        args=(text_key,),
-        **_w_kw(True)
+        with col_b1:
+            st.button(
+                f"⚡ Copy Live Status into {day_label} Note",
+                key=f"btn_copy_live_{prefix_key}",
+                on_click=_on_click_copy_live,
+                args=(text_key,),
+                **_w_kw(True)
+            )
+
+        with col_b2:
+            st.button(
+                "📋 Blank Template",
+                key=f"btn_tpl_{prefix_key}",
+                on_click=_on_click_blank_template,
+                args=(text_key,),
+                **_w_kw(True)
+            )
+
+        with col_b3:
+            note_content = st.session_state.get(text_key, "")
+            patient_rn_val = st.session_state.get(
+                "rn_mrn", "Patient"
+            ) or "Patient"
+
+            safe_label = (
+                day_label.replace(" ", "_")
+                .replace("(", "")
+                .replace(")", "")
+                .replace("#", "")
+            )
+
+            st.download_button(
+                f"💾 Download {day_label} Note (.txt)",
+                data=note_content.encode("utf-8") if note_content else b"",
+                file_name=f"AIM_Ward_Note_{safe_label}_{patient_rn_val}.txt",
+                mime="text/plain",
+                key=f"btn_dl_{prefix_key}",
+                **_w_kw(True)
+            )
+
+        txt_val = st.text_area(
+            f"{day_label} Progress & Management Plan Notes",
+            key=text_key,
+            height=260,
+            placeholder=(
+                f"Enter {day_label} clinical progress, "
+                "hemodynamics, vitals, POCUS, treatments, "
+                "and management plan..."
+            )
         )
-    with col_b3:
-        note_content = st.session_state.get(text_key, "")
-        patient_rn_val = st.session_state.get("rn_mrn", "Patient") or "Patient"
-        safe_label = day_label.replace(" ", "_").replace("(", "").replace(")", "").replace("#", "")
-    st.download_button(f"💾 Download {day_label} Note (.txt)", 
-                       data=note_content.encode("utf-8") if note_content else b"",
-                       file_name=f"AIM_Ward_Note_{safe_label}_{patient_rn_val}.txt",
-                       mime="text/plain",key=f"btn_dl_{prefix_key}", **_w_kw(True))
-    
-    txt_val = st.text_area(f"{day_label} Progress & Management Plan Notes", value=st.session_state.get(text_key, ""),
-                           key=text_key,
-                           height=260,
-                           placeholder=f"Enter {day_label} clinical progress, hemodynamics, vitals, POCUS, treatments, and management plan...")
-    if txt_val and txt_val.strip():
-        st.caption(f"📋 **1-Tap Copyable Note Box for {day_label}** (Use the copy button at top-right of box below):")
-        st.code(txt_val, language="text")
-            return date_str, txt_val
+
+        if txt_val and txt_val.strip():
+            st.caption(
+                f"📋 **1-Tap Copyable Note Box for {day_label}** "
+                "(Use the copy button at top-right of box below):"
+            )
+            st.code(txt_val, language="text")
+
+        return date_str, txt_val
 
     # Ward First Review
     col_wr1, col_wr2 = st.columns(2)
