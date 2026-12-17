@@ -2698,10 +2698,10 @@ with tab4:
             
     lab_inputs = {}
     
-        if entry_mode == "📱 Mobile Touch Grid (Scrollable Spreadsheet - Best for Phones)":
+    if entry_mode == "📱 Mobile Touch Grid (Scrollable Spreadsheet - Best for Phones)":
             st.caption(
                 "Enter serial values across columns for each lab parameter.")
-
+        
         if pd is not None:
             cfg_labs = {
                 "Parameter": st.column_config.TextColumn(
