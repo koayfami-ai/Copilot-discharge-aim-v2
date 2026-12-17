@@ -612,8 +612,7 @@ def _on_click_copy_live(text_key):
     drainage_summary = ""
     
     if ss.get("chk_drainage", False):
-
-    drain_type = ss.get("sel_drain_type", "")
+        drain_type = ss.get("sel_drain_type", "")
     
     drain_output = ss.get("num_drain_output", 0)
     drain_appearance = ss.get("sel_drain_appearance", "")
