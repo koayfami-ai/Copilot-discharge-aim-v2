@@ -602,7 +602,7 @@ def _on_click_copy_live(text_key):
     >24 mmol/L: Inform MO
     """
     elif chart == "Custom":
-    dxt_summary = f"""
+        dxt_summary = f"""
     DXT Top-Up Custom Chart - {insulin}
     {ss.get('txt_dxt_custom', '')}
     """
