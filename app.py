@@ -4013,7 +4013,7 @@ with tab6:
                 txt_ins_dose_4 = st.text_input("Actrapid Dose #4", value="10 units + Call Dr", key="txt_ins_dose_4")
 
         if sel_inpatient_glycemic_regime == "VRII Infusion":
-            col_vr1, col_vr2 = st.columns(2
+            col_vr1, col_vr2 = st.columns(2)
             with col_vr1:
                 sel_vrii_scale = st.selectbox("VRII Scale (1–8 / Custom)", ["Scale 1", "Scale 2", "Scale 3", "Scale 4", "Scale 5", "Scale 6", "Scale 7", "Scale 8", "Custom Scale"], key="sel_vrii_scale")
                 st.caption("⚡ **Fixed VRII Scale Unit**: `units/kg/hr` + Basal Insulin")
