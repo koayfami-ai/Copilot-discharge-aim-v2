@@ -4038,48 +4038,47 @@ with tab_w4:
                 max_value=50,
                 value=6,
                 key="dxt_c1_b")
-                    
+        
         with c2: 
             dxt_c1_c = st.number_input(
-            "16.1 - 20 mmol/L",
-            min_value=0,
-            max_value=50,
-            value=8,
-            key="dxt_c1_c")
+                "16.1 - 20 mmol/L",
+                min_value=0,
+                max_value=50,
+                value=8,
+                key="dxt_c1_c")
                     
             dxt_c1_d = st.number_input(
-            "20.1 - 24 mmol/L",
-            min_value=0,
-            max_value=50,
-            value=10,
-            key="dxt_c1_d")
+                "20.1 - 24 mmol/L",
+                min_value=0,
+                max_value=50,
+                value=10,
+                key="dxt_c1_d")
                     
         st.warning(">24 mmol/L : Inform MO")
             
         elif sel_dxt_chart == "Chart 2":
-            dxt_summary = f"""
-        st.markdown("#### Chart 2")
+            st.markdown("#### Chart 2")
                 
-        dxt_c2_a = st.number_input(
-            "8 - 14 mmol/L",
-            min_value=0,
-            max_value=50,
-            value=4,
-            key="dxt_c2_a")
+            dxt_c2_a = st.number_input(
+                "8 - 14 mmol/L",
+                min_value=0,
+                max_value=50,
+                value=4,
+                key="dxt_c2_a")
                 
-        dxt_c2_b = st.number_input(
-            "14.1 - 20 mmol/L",
-            min_value=0,
-            max_value=50,
-            value=6,
-            key="dxt_c2_b")
+            dxt_c2_b = st.number_input(
+                "14.1 - 20 mmol/L",
+                min_value=0,
+                max_value=50,
+                value=6,
+                key="dxt_c2_b")
                 
-        dxt_c2_c = st.number_input(
-            "20.1 - 24 mmol/L",
-            min_value=0,
-            max_value=50,
-            value=8,
-            key="dxt_c2_c")
+            dxt_c2_c = st.number_input(
+                "20.1 - 24 mmol/L",
+                min_value=0,
+                max_value=50,
+                value=8,
+                key="dxt_c2_c")
                     
         st.warning(">24 mmol/L : Inform MO")
             
