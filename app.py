@@ -4317,16 +4317,64 @@ with tab_w5:
             num_plan_target_map = st.number_input("Target MAP (mmHg)", min_value=0.0, max_value=120.0, value=65.0, step=5.0, key="num_plan_target_map")
             num_plan_target_dbp = st.number_input("Target DBP (mmHg)", min_value=0.0, max_value=120.0, value=50.0, step=5.0, key="num_plan_target_dbp")
 
-        chk_arrhythmia_plan = st.checkbox("3) Cardiac Arrhythmia Management Required", key="chk_arrhythmia_plan")
+        chk_arrhythmia_plan = st.checkbox(
+            "3) Cardiac Arrhythmia Management Required",
+            key="chk_arrhythmia_plan"
+        )
+
         if chk_arrhythmia_plan:
+
             c_ar1, c_ar2 = st.columns(2)
-        with c_ar1:
-            sel_plan_digoxin = st.selectbox("IV Digoxin Dose", ["None", "0.0625 mg STAT bolus", "0.125 mg STAT bolus", "0.25 mg STAT bolus", "0.5 mg STAT bolus"], key="sel_plan_digoxin")
-            sel_plan_amiodarone = st.selectbox("IV Amiodarone (Max 1.2g/day)", ["None", "150 mg STAT bolus", "300 mg STAT bolus over 10 min", "150 mg over 1 hr infusion", "300 mg over 1 hr infusion", "600 mg over 23 hr infusion", "900 mg over 23 hr infusion"], key="sel_plan_amiodarone")
-        with c_ar2:
-            sel_plan_verapamil = st.selectbox("IV Verapamil", ["None", "2.5-5 mg PRN STAT", "Regular dose 40-80mg TDS"], key="sel_plan_verapamil")
-            txt_cardioversion = st.text_input("Cardioversion / Rate Control Notes", value="", key="txt_cardioversion")
-            txt_plan_arrhythmia_custom = st.text_input("Arrhythmia Custom Remarks / Notes", value="", key="txt_plan_arrhythmia_custom")
+
+            with c_ar1:
+                sel_plan_digoxin = st.selectbox(
+                    "IV Digoxin Dose",
+                    [
+                        "None",
+                        "0.0625 mg STAT bolus",
+                        "0.125 mg STAT bolus",
+                        "0.25 mg STAT bolus",
+                        "0.5 mg STAT bolus"
+                    ],
+                    key="sel_plan_digoxin"
+                )
+
+                sel_plan_amiodarone = st.selectbox(
+                    "IV Amiodarone (Max 1.2g/day)",
+                    [
+                        "None",
+                        "150 mg STAT bolus",
+                        "300 mg STAT bolus over 10 min",
+                        "150 mg over 1 hr infusion",
+                        "300 mg over 1 hr infusion",
+                        "600 mg over 23 hr infusion",
+                        "900 mg over 23 hr infusion"
+                    ],
+                    key="sel_plan_amiodarone"
+                )
+
+            with c_ar2:
+                sel_plan_verapamil = st.selectbox(
+                    "IV Verapamil",
+                    [
+                        "None",
+                        "2.5-5 mg PRN STAT",
+                        "Regular dose 40-80mg TDS"
+                    ],
+                    key="sel_plan_verapamil"
+                )
+
+                txt_cardioversion = st.text_input(
+                    "Cardioversion / Rate Control Notes",
+                    value="",
+                    key="txt_cardioversion"
+                )
+
+                txt_plan_arrhythmia_custom = st.text_input(
+                    "Arrhythmia Custom Remarks / Notes",
+                    value="",
+                    key="txt_plan_arrhythmia_custom"
+                )
 
         st.caption("4) Fluid Management Strategy:")
         rad_fluid_goal = st.radio("Fluid Goal", ["Decongestion", "Fluid Maintenance"], horizontal=True, key="rad_fluid_goal")
