@@ -3666,7 +3666,7 @@ with tab6:
             txt_sec5_others = st.text_input("Section 5 POCUS Remarks / Additional Scan Notes", value="", key="txt_sec5_others", placeholder="e.g. Other organ POCUS, pleural effusion tap notes, serial VExUS comparison...")
 
             st.markdown("---")
-
+    
     with tab_w3:
         st.subheader("🖼️ Section 6: Radiological Investigations")
         col_rad1, col_rad2 = st.columns(2)
@@ -4009,8 +4009,8 @@ with tab6:
 
         st.markdown("---")
 
-with tab_w4:
-    st.subheader("🥗 Section 9: Diet, Nutrition & Enteral Calculator")
+    with tab_w4:
+        st.subheader("🥗 Section 9: Diet, Nutrition & Enteral Calculator")
         
     # Height & Weight Auto-Calculator
     c_nw1, c_nw2, c_nw3 = st.columns(3)
