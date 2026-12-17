@@ -3967,7 +3967,9 @@ with tab6:
             sel_rapid_insulin = st.selectbox("Insulin Type",[
                 "SC Actrapid", "SC Novorapid"], key="sel_dxt_insulin")
             sel_dxt_chart = st.selectbox("Chart Type", ["Chart 1", "Chart 2", "Custom"], key="sel_dxt_chart")
+            dxt_summary = ""
             if sel_dxt_chart == "Chart 1":
+                dxt_summary = f"""
                 st.markdown("#### Chart 1")
                 c1, c2 = st.columns(2)
                 with c1: 
@@ -3976,9 +3978,10 @@ with tab6:
                 with c2: 
                     dxt_c1_c = st.number_input("16.1 - 20 mmol/L", min_value=0, max_value=50, value=8, key="dxt_c1_c")
                     dxt_c1_d = st.number_input("20.1 - 24 mmol/L", min_value=0, max_value=50, value=10, key="dxt_c1_d")
-                st.warning(">24 mmol/L : Inform MO"
+                st.warning(">24 mmol/L : Inform MO")
+                """
                            
-            """       
+             
             elif sel_dxt_chart == "Chart 2":
             st.markdown("#### Chart 2")dxt_c2_a = st.number_input("8 - 14 mmol/L", min_value=0, max_value=50, value=4, key="dxt_c2_a")
                     dxt_c2_b = st.number_input("14.1 - 20 mmol/L", min_value=0, max_value=50, value=6, key="dxt_c2_b")
