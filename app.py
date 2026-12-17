@@ -3623,9 +3623,9 @@ with tab6:
                         sel_vexus_grade = st.selectbox("VExUS Overall Venous Congestion Grade", ["Not Done", "None / Grade 0", "Mild Venous Congestion (Grade 1)", "Moderate Venous Congestion (Grade 2)", "Severe Venous Congestion (Grade 3)"], key="sel_vexus_grade")
 
             st.markdown("#### 3. Deep Vein Assessment (DVT POCUS)")
-                    sel_dvt_status = st.selectbox("DVT POCUS Assessment Status", ["Not Done", "Done"], key="sel_dvt_status")
-                    if sel_dvt_status == "Done":
-                        col_dvt1, col_dvt2 = st.columns(2)
+            sel_dvt_status = st.selectbox("DVT POCUS Assessment Status", ["Not Done", "Done"], key="sel_dvt_status")
+            if sel_dvt_status == "Done":
+                    col_dvt1, col_dvt2 = st.columns(2)
                     with col_dvt1:
                         sel_pop_l = st.selectbox("Popliteal Vein Left", ["Compressible", "Non-compressible", "Not Examined"], key="sel_pop_l")
                         sel_pop_r = st.selectbox("Popliteal Vein Right", ["Compressible", "Non-compressible", "Not Examined"], key="sel_pop_r")
@@ -3637,10 +3637,10 @@ with tab6:
 
             st.markdown("#### 4. Cardiac POCUS & Dynamic Haemodynamics (PLR Protocol)")
             sel_pocus_heart_status = st.selectbox("Cardiac POCUS Status", ["Not Done", "Done"], key="sel_pocus_heart_status")
-                    if sel_pocus_heart_status == "Done":
-                        txt_pocus_heart = st.text_area("Cardiac POCUS Findings (LV EF%, RV size/strain, Pericardial fluid, Valves)", value="", key="txt_pocus_heart", placeholder="e.g. Visually moderately impaired LV EF ~35%, normal RV size, no pericardial effusion")
-                        sel_vti_status = st.selectbox("VTI / PLR Challenge Assessment Status", ["Not Done", "Done"], key="sel_vti_status")
-                        if sel_vti_status == "Done":
+            if sel_pocus_heart_status == "Done":
+                    txt_pocus_heart = st.text_area("Cardiac POCUS Findings (LV EF%, RV size/strain, Pericardial fluid, Valves)", value="", key="txt_pocus_heart", placeholder="e.g. Visually moderately impaired LV EF ~35%, normal RV size, no pericardial effusion")
+                    sel_vti_status = st.selectbox("VTI / PLR Challenge Assessment Status", ["Not Done", "Done"], key="sel_vti_status")
+                    if sel_vti_status == "Done":
                             col_plr1, col_plr2, col_plr3 = st.columns(3)
                     with col_plr1:
                         num_vti_pre = st.number_input("VTI Pre-PLR / Challenge (cm)", min_value=0.0, max_value=50.0, value=0.0, step=0.5, key="num_vti_pre")
