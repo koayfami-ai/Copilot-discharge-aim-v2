@@ -3709,30 +3709,30 @@ with tab6:
         txt_drain_remarks = st.text_area("Drainage / Aspirate Remarks",key="txt_drain_remarks",height=80)
 
     st.markdown("#### 🧪 Electrolytes Reference Guide Table")
-        st.table({
-            "Electrolyte": ["Potassium (K+)", "Magnesium (Mg2+)", "Phosphate (PO4)", "Calcium (Ca2+)"],
-            "High Risk Patient Target": ["4.0 – 4.5 mmol/L", "1.0 – 1.5 mmol/L", "0.8 – 1.5 mmol/L", "2.20 – 2.45 mmol/L"],
-            "Usual Patient Target": ["3.5 – 5.0 mmol/L", "0.8 – 1.0 mmol/L", "0.8 – 1.5 mmol/L", "2.15 – 2.45 mmol/L"]
+    st.table({
+        "Electrolyte": ["Potassium (K+)", "Magnesium (Mg2+)", "Phosphate (PO4)", "Calcium (Ca2+)"],
+        "High Risk Patient Target": ["4.0 – 4.5 mmol/L", "1.0 – 1.5 mmol/L", "0.8 – 1.5 mmol/L", "2.20 – 2.45 mmol/L"],
+        "Usual Patient Target": ["3.5 – 5.0 mmol/L", "0.8 – 1.0 mmol/L", "0.8 – 1.5 mmol/L", "2.15 – 2.45 mmol/L"]
         })
 
-        st.markdown("---")
+    st.markdown("---")
 
-        # --- Section 8: Inotropic / Vasopressor Support & Interactive Calculator ---
-        st.subheader("🚑 Section 8: Inotropic / Vasopressor Support & Interactive Calculator")
-        sel_inotropes_needed = st.selectbox("Inotropes / Vasopressors Required in Ward?", ["No", "Yes"], key="sel_inotropes_needed")
-        if sel_inotropes_needed == "Yes":
-            mult_inotropes_ward = st.multiselect("Highest Inotropes / Vasopressors Required in Ward", ["Nil / None", "IV Noradrenaline", "IV Dobutamine", "IV Vasopressin", "IV Adrenaline", "IV Dopamine", "IV Milrinone", "IV Isoprenaline"], key="mult_inotropes_ward")
+    # --- Section 8: Inotropic / Vasopressor Support & Interactive Calculator ---
+    st.subheader("🚑 Section 8: Inotropic / Vasopressor Support & Interactive Calculator")
+    sel_inotropes_needed = st.selectbox("Inotropes / Vasopressors Required in Ward?", ["No", "Yes"], key="sel_inotropes_needed")
+    if sel_inotropes_needed == "Yes":
+        mult_inotropes_ward = st.multiselect("Highest Inotropes / Vasopressors Required in Ward", ["Nil / None", "IV Noradrenaline", "IV Dobutamine", "IV Vasopressin", "IV Adrenaline", "IV Dopamine", "IV Milrinone", "IV Isoprenaline"], key="mult_inotropes_ward")
 
-            active_ino_selected = [x for x in mult_inotropes_ward if x != "Nil / None"]
-            if active_ino_selected:
-                st.markdown("**Configure Individual Inotrope Dosage & Infusion Pump Rate (One by One):**")
-                for idx_ino, ino_item in enumerate(active_ino_selected, start=1):
-                    k_slug = ino_item.lower().replace(' ', '_').replace('/', '_')
-                    c_ino_d1, c_ino_d2 = st.columns(2)
-                    with c_ino_d1:
-                        st.text_input(f"{idx_ino}. {ino_item} Dosage (mcg/kg/min or u/min)", value=st.session_state.get(f"txt_ino_dose_{k_slug}", ""), key=f"txt_ino_dose_{k_slug}", placeholder="e.g. 0.2 mcg/kg/min or 0.03 u/min")
-                    with c_ino_d2:
-                        st.text_input(f"{idx_ino}. {ino_item} Infusion Pump Rate (mL/hr)", value=st.session_state.get(f"txt_ino_rate_{k_slug}", ""), key=f"txt_ino_rate_{k_slug}", placeholder="e.g. 8.0 mL/hr")
+        active_ino_selected = [x for x in mult_inotropes_ward if x != "Nil / None"]
+        if active_ino_selected:
+            st.markdown("**Configure Individual Inotrope Dosage & Infusion Pump Rate (One by One):**")
+            for idx_ino, ino_item in enumerate(active_ino_selected, start=1):
+                k_slug = ino_item.lower().replace(' ', '_').replace('/', '_')
+                c_ino_d1, c_ino_d2 = st.columns(2)
+            with c_ino_d1:
+            st.text_input(f"{idx_ino}. {ino_item} Dosage (mcg/kg/min or u/min)", value=st.session_state.get(f"txt_ino_dose_{k_slug}", ""), key=f"txt_ino_dose_{k_slug}", placeholder="e.g. 0.2 mcg/kg/min or 0.03 u/min")
+            with c_ino_d2:
+                st.text_input(f"{idx_ino}. {ino_item} Infusion Pump Rate (mL/hr)", value=st.session_state.get(f"txt_ino_rate_{k_slug}", ""), key=f"txt_ino_rate_{k_slug}", placeholder="e.g. 8.0 mL/hr")
             else:
                 c_ino_d1, c_ino_d2 = st.columns(2)
                 with c_ino_d1:
