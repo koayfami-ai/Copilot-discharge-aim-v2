@@ -2873,7 +2873,33 @@ with tab5:
             • **Dialysis (HD) Dose:** {abx_info['hd']}
             • **Clinical Notes:** {abx_info['notes']}
             """)
+        # ===== ANTIBIOTIC + CULTURE REVIEW CHART =====
 
+        st.markdown("---")
+        st.markdown("### 🧫 Antibiotic & Culture Review")
+        
+        st.markdown("#### Current Antibiotic Renal-Dosing Guide")
+        st.write(f"Antibiotic: {sel_abx_drug}")
+        st.write(f"CrCl: {crcl_disp}")
+        st.write(f"Renal-Dosing Guide: {abx_info['rec']}")
+        st.markdown("#### Culture & Sensitivity Results")
+        
+        culture_rows = []
+        for i in range(1, 11):
+            specimen = st.session_state.get(f"txt_cs_spec_{i}", "")
+            date = st.session_state.get(f"txt_cs_date_{i}", "")
+            organism = st.session_state.get(f"txt_cs_org_{i}", "")
+            antibiotic = st.session_state.get(f"txt_cs_abx_{i}", "")
+            
+            if date or organism or antibiotic: 
+                culture_rows.append({"Specimen": specimen, "Date": date,
+                    "Organism": organism, "Antibiotic / Sensitivity": antibiotic})
+                    
+        if culture_rows:
+            st.dataframe(culture_rows, use_container_width=True, hide_index=True)
+        else: 
+            st.info("No culture results recorded.")
+        
     with tab_m2:
         st.subheader("💊 Pre-Admission / Home Medications Reconciliation")
         st.caption("Record patient's home medications prior to admission and specify their status and clinical reason.")
