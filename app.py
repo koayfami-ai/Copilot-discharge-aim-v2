@@ -3605,13 +3605,13 @@ with tab6:
 
             st.markdown("#### 1. Lung POCUS (12-Zone Score /36 vs Anterior 8-Zone /24)")
             sel_pocus_lung_status = st.selectbox("Lung POCUS Assessment Status", ["Not Done", "Done"], key="sel_pocus_lung_status")
-                    if sel_pocus_lung_status == "Done":
-                        col_lp1, col_lp2 = st.columns(2)
-                        with col_lp1:
-                            rad_lung_mode = st.radio("Lung POCUS Assessment Mode", ["12-Zone Assessment (Score /36)", "Anterior 8-Zone Assessment (/24)"], key="rad_lung_mode")
-                            num_lus_score = st.number_input("Lung Ultrasound Score (LUS)", min_value=0, max_value=36 if "12" in rad_lung_mode else 24, value=0, step=1, key="num_lus_score")
-                        with col_lp2:
-                            txt_pocus_lung = st.text_area("Lung POCUS Zone Findings & Details", value="", key="txt_pocus_lung", placeholder="e.g. R1-R4: A-lines; R5-R6 & L5-L6: Coalescent B-lines with small subpleural consolidation")
+            if sel_pocus_lung_status == "Done":
+                    col_lp1, col_lp2 = st.columns(2)
+                    with col_lp1:
+                        rad_lung_mode = st.radio("Lung POCUS Assessment Mode", ["12-Zone Assessment (Score /36)", "Anterior 8-Zone Assessment (/24)"], key="rad_lung_mode")
+                        num_lus_score = st.number_input("Lung Ultrasound Score (LUS)", min_value=0, max_value=36 if "12" in rad_lung_mode else 24, value=0, step=1, key="num_lus_score")
+                    with col_lp2:
+                        txt_pocus_lung = st.text_area("Lung POCUS Zone Findings & Details", value="", key="txt_pocus_lung", placeholder="e.g. R1-R4: A-lines; R5-R6 & L5-L6: Coalescent B-lines with small subpleural consolidation")
 
             st.markdown("#### 2. Vascular POCUS & VExUS Venous Congestion Grade")
                     sel_pocus_vessels_status = st.selectbox("Vascular / IVC POCUS Status", ["Not Done", "Done"], key="sel_pocus_vessels_status")
