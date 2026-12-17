@@ -3989,8 +3989,7 @@ with tab_w4:
     txt_dis_glycemic_dose_val = st.text_input("Discharge Glycemic Dosage Details", value="", key="txt_dis_glycemic_dose_val", placeholder="e.g. Glargine 12u ON + Metformin 500mg BD")
 
     with c_dm2:
-
-    st.markdown("### 💉 Simplified Premeal Insulin Top-Up Chart")
+        st.markdown("### 💉 Simplified Premeal Insulin Top-Up Chart")
         sel_rapid_insulin = st.selectbox("Insulin Type",["SC Actrapid", "SC Novorapid"], key="sel_dxt_insulin")
         sel_dxt_chart = st.selectbox("Chart Type", ["Chart 1", "Chart 2", "Custom"], key="sel_dxt_chart")
         dxt_summary = ""
