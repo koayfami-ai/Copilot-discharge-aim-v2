@@ -3614,11 +3614,11 @@ with tab6:
                         txt_pocus_lung = st.text_area("Lung POCUS Zone Findings & Details", value="", key="txt_pocus_lung", placeholder="e.g. R1-R4: A-lines; R5-R6 & L5-L6: Coalescent B-lines with small subpleural consolidation")
 
             st.markdown("#### 2. Vascular POCUS & VExUS Venous Congestion Grade")
-                    sel_pocus_vessels_status = st.selectbox("Vascular / IVC POCUS Status", ["Not Done", "Done"], key="sel_pocus_vessels_status")
-                    if sel_pocus_vessels_status == "Done":
-                        c_vp1, c_vp2 = st.columns(2)
-                        c_vp1:num_ivc_diam = st.number_input("IVC Diameter (cm)", min_value=0.0, max_value=5.0, value=0.0, step=0.1, key="num_ivc_diam")
-                        sel_ivc_coll = st.selectbox("IVC Collapsibility", ["Not Examined", "Collapsible >50%", "Collapsible <50%", "Distended"], key="sel_ivc_coll")
+            sel_pocus_vessels_status = st.selectbox("Vascular / IVC POCUS Status", ["Not Done", "Done"], key="sel_pocus_vessels_status")
+            if sel_pocus_vessels_status == "Done":
+                    c_vp1, c_vp2 = st.columns(2)
+                    c_vp1:num_ivc_diam = st.number_input("IVC Diameter (cm)", min_value=0.0, max_value=5.0, value=0.0, step=0.1, key="num_ivc_diam")
+                    sel_ivc_coll = st.selectbox("IVC Collapsibility", ["Not Examined", "Collapsible >50%", "Collapsible <50%", "Distended"], key="sel_ivc_coll")
                     with c_vp2:
                         sel_vexus_grade = st.selectbox("VExUS Overall Venous Congestion Grade", ["Not Done", "None / Grade 0", "Mild Venous Congestion (Grade 1)", "Moderate Venous Congestion (Grade 2)", "Severe Venous Congestion (Grade 3)"], key="sel_vexus_grade")
 
