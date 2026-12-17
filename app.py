@@ -636,9 +636,9 @@ def _on_click_copy_live(text_key):
 4) Glycemic Management: {plan_dm}
 DXT Top-Up: {dxt_summary}"""
     if plan_family:
-    plan_acute_block += f"\n5) Family Communication & Direction of Care: {plan_family}"
-    plan_acute_block += f"\n6) Antibiotics: {plan_abx}\n"
-    plan_acute_block += f"\n7) Standard Supportive Care: {plan_standard}"
+        plan_acute_block += f"\n5) Family Communication & Direction of Care: {plan_family}"
+        plan_acute_block += f"\n6) Antibiotics: {plan_abx}\n"
+        plan_acute_block += f"\n7) Standard Supportive Care: {plan_standard}"
 
     plan_dis_block = f"""\n\nB. Long Term / Discharge Plan
 1) Target Discharge Date: {plan_dis_date if plan_dis_date else 'KIV upon clinical stability'}
