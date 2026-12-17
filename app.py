@@ -1884,7 +1884,7 @@ def _get_antibiotic_renal_dosing(drug_name, crcl):
         if not math.isfinite(crcl) or crcl <= 0:
             crcl = None
     except (TypeError, ValueError, OverflowError):
-    crcl = None
+        crcl = None
     
     if crcl is None:
         return {
