@@ -3998,7 +3998,7 @@ with tab6:
             dxt_summary = f"{sel_rapid_insulin} | {sel_dxt_chart}"
    
             st.markdown("**Premeal Top-Up Scale (Short-Acting Insulin per DXT):**") 
-                    c_s1, c_s2 = st.columns(2)
+            c_s1, c_s2 = st.columns(2)
         
             with c_s1:
                 txt_dxt_range_1 = st.text_input("DXT Range #1", value="10.1 - 14.0", key="txt_dxt_range_1")
