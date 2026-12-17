@@ -3747,32 +3747,92 @@ with tab6:
     if sel_inotropes_needed == "Yes":
         mult_inotropes_ward = st.multiselect("Highest Inotropes / Vasopressors Required in Ward", ["Nil / None", "IV Noradrenaline", "IV Dobutamine", "IV Vasopressin", "IV Adrenaline", "IV Dopamine", "IV Milrinone", "IV Isoprenaline"], key="mult_inotropes_ward")
 
-        active_ino_selected = [x for x in mult_inotropes_ward if x != "Nil / None"]
+    active_ino_selected = [
+            x for x in mult_inotropes_ward
+            if x != "Nil / None"
+        ]
+
         if active_ino_selected:
-            st.markdown("**Configure Individual Inotrope Dosage & Infusion Pump Rate (One by One):**")
+
+            st.markdown(
+                "**Configure Individual Inotrope Dosage & Infusion Pump Rate (One by One):**"
+            )
+
             for idx_ino, ino_item in enumerate(active_ino_selected, start=1):
-                k_slug = ino_item.lower().replace(' ', '_').replace('/', '_')
+
+                k_slug = ino_item.lower().replace(
+                    ' ', '_'
+                ).replace('/', '_')
+
                 c_ino_d1, c_ino_d2 = st.columns(2)
-            with c_ino_d1:
-                st.text_input(f"{idx_ino}. {ino_item} Dosage (mcg/kg/min or u/min)", value=st.session_state.get(f"txt_ino_dose_{k_slug}", ""), key=f"txt_ino_dose_{k_slug}", placeholder="e.g. 0.2 mcg/kg/min or 0.03 u/min")
-            with c_ino_d2:
-                st.text_input(f"{idx_ino}. {ino_item} Infusion Pump Rate (mL/hr)", value=st.session_state.get(f"txt_ino_rate_{k_slug}", ""), key=f"txt_ino_rate_{k_slug}", placeholder="e.g. 8.0 mL/hr")
+
+                with c_ino_d1:
+                    st.text_input(
+                        f"{idx_ino}. {ino_item} Dosage (mcg/kg/min or u/min)",
+                        key=f"txt_ino_dose_{k_slug}",
+                        placeholder="e.g. 0.2 mcg/kg/min or 0.03 u/min"
+                    )
+
+                with c_ino_d2:
+                    st.text_input(
+                        f"{idx_ino}. {ino_item} Infusion Pump Rate (mL/hr)",
+                        key=f"txt_ino_rate_{k_slug}",
+                        placeholder="e.g. 8.0 mL/hr"
+                    )
+
         else:
+
             c_ino_d1, c_ino_d2 = st.columns(2)
+
             with c_ino_d1:
-                st.text_input("Highest Inotrope Dosage (mcg/kg/min)", value="", key="txt_inotropes_max_dose", placeholder="e.g. 0.2 mcg/kg/min")
+                st.text_input(
+                    "Highest Inotrope Dosage (mcg/kg/min)",
+                    value="",
+                    key="txt_inotropes_max_dose"
+                )
+
             with c_ino_d2:
-                st.text_input("Highest Infusion Pump Rate (mL/hr)", value="", key="txt_inotropes_max_rate", placeholder="e.g. 8 mL/hr")
-                
-            col_ino1, col_ino2 = st.columns(2)
-            with col_ino1:
-                txt_inotropes_s_dt = st.date_input("Inotropes Start Date", value=None, format="DD/MM/YYYY", key="txt_inotropes_s_dt")
-            with col_ino2:
-                txt_inotropes_off_dt = st.date_input("Inotropes Off Date", value=None, format="DD/MM/YYYY", key="txt_inotropes_off_dt")
-                txt_inotropes_remarks = st.text_input("Ward Inotropes / Vasopressors Remarks (Max Dose & Duration)", value="", key="txt_inotropes_remarks", placeholder="e.g. Max Noradrenaline 0.2 mcg/kg/min, weaned off 16/10/2026")
-                txt_sec8_others = st.text_input("Section 8 Inotropes Remarks / Additional Support Notes", value="", key="txt_sec8_others", placeholder="e.g. Central venous catheter site, arterial line monitoring notes, weaning protocol...")
+                st.text_input(
+                    "Highest Infusion Pump Rate (mL/hr)",
+                    value="",
+                    key="txt_inotropes_max_rate"
+                )
+
+        # ===== INOTROPE DATES & REMARKS =====
+
+        col_ino1, col_ino2 = st.columns(2)
+
+        with col_ino1:
+            txt_inotropes_s_dt = st.date_input(
+                "Inotropes Start Date",
+                value=None,
+                format="DD/MM/YYYY",
+                key="txt_inotropes_s_dt"
+            )
+
+        with col_ino2:
+            txt_inotropes_off_dt = st.date_input(
+                "Inotropes Off Date",
+                value=None,
+                format="DD/MM/YYYY",
+                key="txt_inotropes_off_dt"
+            )
+
+        txt_inotropes_remarks = st.text_input(
+            "Ward Inotropes / Vasopressors Remarks (Max Dose & Duration)",
+            value="",
+            key="txt_inotropes_remarks",
+            placeholder="e.g. Max dose, duration and weaning details"
+        )
+
+        txt_sec8_others = st.text_input(
+            "Section 8 Inotropes Remarks / Additional Support Notes",
+            value="",
+            key="txt_sec8_others"
+        )
 
         with st.expander("💡 Inotrope & Vasopressor Dosage Guidelines Reference", expanded=False):
+
             st.markdown("""
             * ⭐ **Adrenaline Standard High-Concentration Dilution**: `6 mg in 50 mL NS` (120 mcg/mL) | Standard dose: `0.01 – 0.05 mcg/kg/min` | High: `0.05 – 0.5 mcg/kg/min`
             * ⭐ **Noradrenaline Double Strength (NE DS)**: `8 mg in 50 mL NS` (160 mcg/mL) | Standard dose: `0.01 – 1 mcg/kg/min` | High dose: `1 – 3 mcg/kg/min`
