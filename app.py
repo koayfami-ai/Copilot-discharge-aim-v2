@@ -3089,7 +3089,6 @@ with tab5:
                             "Ward dose not recorded."
                         )
                         
-                    )
 
                 elif hm_perin_stat == "Withheld, KIV restart on discharge":
 
