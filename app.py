@@ -3124,8 +3124,6 @@ with tab5:
                             "Enter the current ward dose."
                         )
 
-                    )
-
                 elif hm_perin_stat in [
                     "Withheld, review later outpt",
                     "Discontinued"
