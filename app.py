@@ -4363,22 +4363,13 @@ with tab6:
 
     
 # ===== CHART 1 =====
-    if sel_dxt_chart == "Chart 1":
-
-        st.markdown("#### Chart 1")
-
-        c1, c2 = st.columns(2)
-
-        with c1:
-            dxt_c1_a = st.number_input(
-                "8 - 12 mmol/L",
-                min_value=0,
-                max_value=50,
-                value=0,
-                key="dxt_c1_a"
-            )
-
-            dxt_c1_b = st.number_input(
+        if sel_dxt_chart == "Chart 1":
+            st.markdown("#### Chart 1")
+            c1, c2 = st.columns(2)
+            with c1:
+                dxt_c1_a = st.number_input("8 - 12 mmol/L",min_value=0, max_value=50, value=0,
+                                           key="dxt_c1_a")
+                dxt_c1_b = st.number_input(
                 "12.1 - 16 mmol/L",
                 min_value=0,
                 max_value=50,
@@ -4386,33 +4377,31 @@ with tab6:
                 key="dxt_c1_b"
             )
 
-        with c2:
-            dxt_c1_c = st.number_input(
+            with c2:
+                dxt_c1_c = st.number_input(
                 "16.1 - 20 mmol/L",
                 min_value=0,
                 max_value=50,
                 value=8,
                 key="dxt_c1_c"
-            )
+                )
 
-            dxt_c1_d = st.number_input(
+                dxt_c1_d = st.number_input(
                 "20.1 - 24 mmol/L",
                 min_value=0,
                 max_value=50,
                 value=10,
                 key="dxt_c1_d"
             )
-
-        st.warning(">24 mmol/L : Inform MO")
-
-        dxt_summary = (
+            st.warning(">24 mmol/L : Inform MO")
+            
+            dxt_summary = (
             f"{sel_rapid_insulin} - Chart 1\n"
             f"8 - 12 mmol/L: {dxt_c1_a} units\n"
             f"12.1 - 16 mmol/L: {dxt_c1_b} units\n"
             f"16.1 - 20 mmol/L: {dxt_c1_c} units\n"
             f"20.1 - 24 mmol/L: {dxt_c1_d} units\n"
-            ">24 mmol/L: Inform MO"
-        )
+            ">24 mmol/L: Inform MO")
           
 
 # ===== CHART 2 =====
