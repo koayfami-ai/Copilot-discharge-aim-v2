@@ -4220,17 +4220,18 @@ with tab6:
         st.caption("⚡ **Fixed VRII Scale Unit**: `units/kg/hr` + Basal Insulin")
         with col_vr2:
             txt_vrii_custom_regime = st.text_input("Custom VRII Regime / Adjustment Details", value="", key="txt_vrii_custom_regime", placeholder="e.g. Start VRII Scale 2 at 0.05 u/kg/hr, top-up Glargine 12u ON")
+            
+            txt_vrii_remarks = st.text_input("VRII / Glycemic Adjustment Remarks", value="", key="txt_vrii_remarks", placeholder="e.g. Adjust VRII scale if DXT > 14 mmol/L persistently")
 
-txt_vrii_remarks = st.text_input("VRII / Glycemic Adjustment Remarks", value="", key="txt_vrii_remarks", placeholder="e.g. Adjust VRII scale if DXT > 14 mmol/L persistently")
-
-st.markdown("---")
+        st.markdown("---")
 
         # --- Section 10: Renal Replacement Therapy (RRT) & Dialysis ---
-st.subheader("🩸 Section 10: Renal Replacement Therapy (RRT) & Dialysis")
-sel_dialysis_needed = st.selectbox("Inpatient Dialysis / RRT Required?", ["No", "Yes"], key="sel_dialysis_needed")
+        st.subheader("🩸 Section 10: Renal Replacement Therapy (RRT) & Dialysis")
 
-if sel_dialysis_needed == "Yes":
-        col_d1, col_d2 = st.columns(2)
+        sel_dialysis_needed = st.selectbox("Inpatient Dialysis / RRT Required?", ["No", "Yes"], key="sel_dialysis_needed")
+
+        if sel_dialysis_needed == "Yes":
+            col_d1, col_d2 = st.columns(2)
         with col_d1:
             sel_dialysis_mode = st.selectbox("Dialysis Mode", [
                 "IHD (Intermittent Hemodialysis)",
@@ -4243,7 +4244,7 @@ if sel_dialysis_needed == "Yes":
                 "Continue own PD via Tenckhoff",
                 "Conservative / Non-Dialysis"
             ], key="sel_dialysis_mode")
-
+        
         c_vas1, c_vas2 = st.columns(2)
         with c_vas1:
                 
@@ -4259,7 +4260,7 @@ if sel_dialysis_needed == "Yes":
             sel_renal_recovery = st.selectbox("Renal Recovery Status", ["Full Recovery", "Partial Recovery", "No Recovery / Dialysis Dependent", "Pending Assessment"], key="sel_renal_recovery")
             txt_dialysis_access = st.text_input("Vascular Access & Dialysis Notes", value="", key="txt_dialysis_access", placeholder="e.g. Right Femoral Mahurkar catheter / Right Arm AVF, 4 hours session, UF target 2.0L")
 
-        txt_sec10_others = st.text_input("Section 10 Dialysis Remarks / Additional RRT Notes", value="", key="txt_sec10_others")
+            txt_sec10_others = st.text_input("Section 10 Dialysis Remarks / Additional RRT Notes", value="", key="txt_sec10_others")
 
         st.markdown("---")
 
