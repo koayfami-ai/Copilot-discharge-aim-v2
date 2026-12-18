@@ -4257,7 +4257,7 @@ if sel_dialysis_needed == "Yes":
 
         # --- Section 11: Inpatient Invasive & Bedside Procedures ---
     st.subheader("💉 Section 11: Inpatient Invasive & Bedside Procedures")
-    col_pr1, col_pr2 = st.columns(2)
+col_pr1, col_pr2 = st.columns(2)
         with col_pr1:
             chk_proc_pleural = st.checkbox("Pleural Tap / Intercostal Drain (ICD)", key="chk_proc_pleural")
         if chk_proc_pleural:
