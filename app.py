@@ -4029,8 +4029,8 @@ with tab6:
         sel_wt = num_pt_weight_kg if rad_wt_basis == "Actual Weight" else (calc_abw if "Adjusted" in rad_wt_basis else calc_ibw)
 
     col_nut1, col_nut2 = st.columns(2)
-        with col_nut1:
-            txt_nut_fluid = st.text_input("Fluid Target / Balance", value="", key="txt_nut_fluid", placeholder="e.g. 1.5L / 24h or Restricted 1.2L")
+    with col_nut1:
+        txt_nut_fluid = st.text_input("Fluid Target / Balance", value="", key="txt_nut_fluid", placeholder="e.g. 1.5L / 24h or Restricted 1.2L")
         num_nut_protein = st.number_input("Protein Target (g/kg/day)", min_value=0.4, max_value=2.5, value=1.2, step=0.1, key="num_nut_protein")
         tot_protein = round(sel_wt * num_nut_protein, 1)
         st.caption(f"⚡ Calculated Total Daily Protein: **{tot_protein} g/day** ({sel_wt} kg × {num_nut_protein} g/kg)")
@@ -4039,8 +4039,8 @@ with tab6:
         tot_carbs = round(sel_wt * num_nut_carbs, 1)
         st.caption(f"⚡ Calculated Total Daily Carbs: **{tot_carbs} g/day**")
 
-        with col_nut2:
-            num_nut_fat = st.number_input("Fat Target (g/kg/day)", min_value=0.5, max_value=2.5, value=1.0, step=0.1, key="num_nut_fat")
+    with col_nut2:
+        num_nut_fat = st.number_input("Fat Target (g/kg/day)", min_value=0.5, max_value=2.5, value=1.0, step=0.1, key="num_nut_fat")
         tot_fat = round(sel_wt * num_nut_fat, 1)
         st.caption(f"⚡ Calculated Total Daily Fat: **{tot_fat} g/day**")
 
@@ -4057,7 +4057,7 @@ with tab6:
 
         st.subheader("🩸 Glucose monitoring and glycemic mx")
     c_dm1, c_dm2 = st.columns(2)
-        with c_dm1:
+    with c_dm1:
             txt_so_dxt_target = st.text_input("Target DXT Range (mmol/L)", value="4.0 - 10.0 mmol/L", key="txt_so_dxt_target")
         sel_dxt_freq = st.selectbox("DXT Monitoring Frequency", ["OFF", "QID", "TDS", "BD", "OD", "4 hrly", "2 hrly", "1 hrly", "hrly"], key="sel_dxt_freq")
         sel_inpatient_glycemic_regime = st.selectbox("Inpatient Glycemic Regime", ["None / Not Required", "OHA Only", "Basal Regime", "Basal Plus", "Basal-Bolus Regime", "VRII Infusion", "Fixed Rate Insulin Infusion", "Pre-mixed Mixtard BD"], key="sel_inpatient_glycemic_regime")
