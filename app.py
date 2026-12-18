@@ -4190,7 +4190,7 @@ with tab6:
     # ===== CUSTOM CHART =====
     elif sel_dxt_chart == "Custom":
 
-            st.markdown("#### Custom DXT Top-Up Chart")
+        st.markdown("#### Custom DXT Top-Up Chart")
 
         txt_dxt_custom = st.text_area(
             "Custom DXT Top-Up Chart",
