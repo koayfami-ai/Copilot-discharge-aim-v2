@@ -3039,15 +3039,14 @@ with tab5:
 
                 c_d, c_s = st.columns([2, 1])
 
+                # ORIGINAL HOME DOSE
                 hm_perin_dose = c_d.selectbox(
                     "Original Home Dose",
                     ["4 mg OD", "2 mg OD", "6 mg OD", "8 mg OD"],
                     key="sel_hm_perin_dose"
                 )
 
-                hm_perin_action = None
-                actual_ward_dose = ""
-
+                # MEDICATION STATUS
                 hm_perin_stat = c_s.selectbox(
                     "Action / Status",
                     hm_statuses,
@@ -3062,75 +3061,87 @@ with tab5:
                     key="txt_hm_perin_reason"
                 )
 
+                # Original home medication
                 med_name = f"Perindopril {hm_perin_dose}"
+
+                # Initialise variables safely
+                hm_perin_action = None
+                actual_ward_dose = ""
+
+                # ========================================
+                # A. CURRENTLY CONTINUED IN WARD
+                # ========================================
 
                 if hm_perin_stat == "Currently continued in ward":
 
                     hm_perin_action = st.selectbox(
                         "Ward Dose Adjustment",
-                        hm_dose_actions,
+                        [
+                            "Maintain same dose",
+                            "Increase dose in ward",
+                            "Reduce dose in ward"
+                        ],
                         key="sel_hm_perin_action"
                     )
 
                     if hm_perin_action == "Maintain same dose":
-                        ward_dose = hm_perin_dose
+
+                        actual_ward_dose = hm_perin_dose
 
                     else:
-                        ward_dose = st.text_input(
+
+                        actual_ward_dose = st.text_input(
                             "New Ward Dose & Frequency",
                             key="txt_hm_perin_ward_dose",
-                            placeholder="Enter actual prescribed ward dose"
+                            placeholder="e.g. 6 mg OD"
+                        ).strip()
+
+                    if actual_ward_dose:
+
+                        ward_med_name = (
+                            f"Perindopril {actual_ward_dose}"
                         )
 
-                    if ward_dose.strip():
                         st.info(
                             f"Current Ward Prescription: "
-                            f"Perindopril {ward_dose}"
+                            f"{ward_med_name}"
                         )
+
+                        continued_home_meds.append(
+                            (
+                                ward_med_name,
+                                hm_perin_stat,
+                                hm_perin_reason
+                            )
+                        )
+
                     else:
+
                         st.warning(
-                            "Ward dose not recorded."
+                            "Please enter the current ward dose."
                         )
-                        
+
+                # ========================================
+                # B. WITHHELD - KIV DISCHARGE RESTART
+                # ========================================
 
                 elif hm_perin_stat == "Withheld, KIV restart on discharge":
 
                     st.warning(
-                        "Medication withheld. "
-                        "Discharge restart requires prescriber confirmation."
+                        "Currently withheld. "
+                        "Restart requires prescriber review."
                     )
 
                     st.text_input(
                         "Proposed Discharge Dose & Frequency",
                         key="txt_hm_perin_discharge_dose",
-                        placeholder="Enter proposed discharge regimen"
+                        placeholder="Enter proposed discharge dose"
                     )
 
                     st.checkbox(
                         "Discharge restart approved by prescriber",
                         key="chk_hm_perin_restart_approved"
                     )
-
-                    # Use actual ward dose, not original home dose
-                    actual_ward_dose = str(ward_dose or "").strip()
-
-                    if actual_ward_dose:
-                        continued_home_meds.append(
-                            (
-                                f"Perindopril {actual_ward_dose}",
-                                hm_perin_stat,
-                                hm_perin_reason
-                            )
-                        )
-                    else:
-                        st.warning(
-                            "Enter the current ward dose."
-                        )
-
-                elif hm_perin_stat in [
-                    "Withheld, review later outpt",
-                    "Discontinued"
-                ]:
 
                     withheld_home_meds.append(
                         (
@@ -3140,7 +3151,49 @@ with tab5:
                         )
                     )
 
+                # ========================================
+                # C. WITHHELD - OUTPATIENT REVIEW
+                # ========================================
+
+                elif hm_perin_stat == "Withheld, review later outpt":
+
+                    withheld_home_meds.append(
+                        (
+                            med_name,
+                            hm_perin_stat,
+                            hm_perin_reason
+                        )
+                    )
+
+                    st.info(
+                        "Medication withheld. "
+                        "For outpatient review."
+                    )
+
+                # ========================================
+                # D. DISCONTINUED
+                # ========================================
+
+                elif hm_perin_stat == "Discontinued":
+
+                    withheld_home_meds.append(
+                        (
+                            med_name,
+                            hm_perin_stat,
+                            hm_perin_reason
+                        )
+                    )
+
+                    st.info(
+                        "Medication discontinued."
+                    )
+
+                # ========================================
+                # E. ORIGINAL HOME MEDICATION RECORD
+                # ========================================
+
                 if hm_perin_stat:
+
                     entry_str = (
                         f"• {med_name} — [{hm_perin_stat}]"
                     )
@@ -3151,31 +3204,13 @@ with tab5:
                         )
 
                     home_meds_list.append(entry_str)
+
                 else:
+
                     st.warning(
                         "Select a medication status."
                     )
-        
-                # Current ward dose for Perindopril
-                if hm_perin_action == "Maintain same dose":
-                    actual_ward_dose = hm_perin_dose
-                else:
-                    actual_ward_dose = str(
-                        st.session_state.get(
-                            "txt_hm_perin_ward_dose"
-                        ) or ""
-                    ).strip()
 
-                if actual_ward_dose:
-                    continued_home_meds.append(
-                        (
-                            f"Perindopril {actual_ward_dose}",
-                            hm_perin_stat,
-                            hm_perin_reason
-                        )
-                    )
-                else:
-                    st.warning("Please enter the current ward dose.")
 
                     
             # 2. Entresto (Sacubitril / Valsartan)
