@@ -4936,9 +4936,9 @@ with tab6:
             
         col_add_fu, _ = st.columns([1, 1])
         with col_add_fu:
-        if st.button("➕ Add Another Progress Review Note", key="btn_add_fu_review", **_w_kw(True)):
-            st.session_state["followup_review_count"] = fu_count + 1
-            st.rerun()
+            if st.button("➕ Add Another Progress Review Note", key="btn_add_fu_review", **_w_kw(True)):
+                st.session_state["followup_review_count"] = fu_count + 1
+                st.rerun()
 
 with tab7:
     st.header("7. Discharge Medication Regimen & Prescriptions")
