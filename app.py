@@ -4298,9 +4298,9 @@ sel_dialysis_needed = st.selectbox("Inpatient Dialysis / RRT Required?", ["No", 
 
         st.markdown("---")
 
-        # --- Section 12: Resuscitation Status Recommended by Medical Team ---
-    st.subheader("📜 Section 12: Resuscitation Status Recommended by Medical Team")
-    col_res1, col_res2 = st.columns(2)
+# --- Section 12: Resuscitation Status Recommended by Medical Team ---
+        st.subheader("📜 Section 12: Resuscitation Status Recommended by Medical Team")
+        col_res1, col_res2 = st.columns(2)
         with col_res1:
             sel_resus_main = st.selectbox("Resuscitation Code Directive Recommended", [
             "Full Code",
@@ -4321,25 +4321,24 @@ sel_dialysis_needed = st.selectbox("Inpatient Dialysis / RRT Required?", ["No", 
                 "Opioids / Palliative Pain Management",
                 "Palliative Care Referral"
                 ], default=["Antibiotics Therapy", "IV Fluids & Hydration", "Enteral / Oral Feeding"], key="mult_continue_tx")
-
         with col_res2:
             txt_resus_discussion = st.text_area("Family Discussion Notes & Ceiling of Care Remarks", value="", key="txt_resus_discussion", placeholder="e.g. Discussed with patient's spouse regarding prognosis. Agreed for DNAR order, continue full active medical treatment on ward.")
             txt_sec12_others = st.text_input("Section 12 Resuscitation Remarks / Additional Directives", value="", key="txt_sec12_others", placeholder="e.g. Next-of-kin contact details, surrogate decision maker notes...")
 
-st.markdown("---")
+    st.markdown("---")
 
     with tab_w5:
         st.subheader("🧪 Planned Repeat Investigations & Structured Management Plan")
         st.caption("⚡ Specify planned repeat laboratory tests, imagings, and management goals before ward rounds:")
         
     col_plan_a, col_plan_b = st.columns(2)
-        with col_plan_a:
-            st.markdown("**🧪 Planned Repeat Laboratory Investigations**")
-            dt_plan_ix_date_1 = st.date_input("Target Date for Repeat Labs #1", value=None, format="DD/MM/YYYY", key="dt_plan_ix_date_1")
+    with col_plan_a:
+        st.markdown("**🧪 Planned Repeat Laboratory Investigations**")
+        dt_plan_ix_date_1 = st.date_input("Target Date for Repeat Labs #1", value=None, format="DD/MM/YYYY", key="dt_plan_ix_date_1")
         mult_plan_ix_1 = st.multiselect("Select Labs to Repeat #1", ["FBC", "RP (Urea / Creat / Electrolytes)", "Calcium", "Magnesium", "Phosphate", "Coagulation Profile (PT/aPTT/INR)", "LFT", "ABG", "VBG", "Lactate", "CRP", "Blood C&S", "Urine C&S", "Sputum C&S"], key="mult_plan_ix_1")
 
 
-            dt_plan_ix_date_2 = st.date_input("Target Date for Repeat Labs #2", value=None, format="DD/MM/YYYY", key="dt_plan_ix_date_2")
+        dt_plan_ix_date_2 = st.date_input("Target Date for Repeat Labs #2", value=None, format="DD/MM/YYYY", key="dt_plan_ix_date_2")
         mult_plan_ix_2 = st.multiselect("Select Labs to Repeat #2", ["FBC", "RP (Urea / Creat / Electrolytes)", "Calcium", "Magnesium", "Phosphate", "Coagulation Profile (PT/aPTT/INR)", "LFT", "ABG", "VBG", "Lactate", "CRP", "Blood C&S", "Urine C&S", "Sputum C&S"], key="mult_plan_ix_2")
         txt_plan_ix_special = st.text_input("Special Tests / Remarks", value="", key="txt_plan_ix_special", placeholder="e.g. Trop I, ProBNP, TFT, Serum Cortisol, ANA, C3/C4, RF")
         st.text_input("Repeat Labs", key="txt_rpt_labs")
@@ -4361,7 +4360,7 @@ st.markdown("---")
             key="dt_rpt_imaging"
         )
 
-        with col_plan_b:
+    with col_plan_b:
             st.markdown("### 📋 Ward Round Management Plan")
             
         st.markdown("#### A. Acute Management Plan")
