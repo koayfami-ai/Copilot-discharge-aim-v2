@@ -641,35 +641,41 @@ def _on_click_copy_live(text_key):
     fup_str = ", ".join(mult_fup_plan) if isinstance(mult_fup_plan, list) and mult_fup_plan else "AIM Rapid Review Clinic follow-up in 2 weeks"
     plan_dis_fup = st.session_state.get('txt_plan_dis_fup', '').strip() or fup_str
     ss = st.session_state
+    # DXT TOP-UP CHART SUMMARY
+
     insulin = ss.get("sel_dxt_insulin", "")
     chart = ss.get("sel_dxt_chart", "")
-    dxt_summary = ""
-    if chart == "Chart 1":
-        dxt_summary = f"""
-        
-    DXT Top-Up Chart 1 - {insulin}
-    8-12 mmol/L: {ss.get('dxt_c1_a', 0)} units
-    12.1-16 mmol/L: {ss.get('dxt_c1_b', 6)} units
-    16.1-20 mmol/L: {ss.get('dxt_c1_c', 8)} units
-    20.1-24 mmol/L: {ss.get('dxt_c1_d', 10)} units
-    >24 mmol/L: Inform MO
-    """
-    elif chart == "Chart 2":
-        dxt_summary = f"""
-    DXT Top-Up Chart 2 - {insulin}
-    8-14 mmol/L: {ss.get('dxt_c2_a', 4)} units
-    14.1-20 mmol/L: {ss.get('dxt_c2_b', 6)} units
-    20.1-24 mmol/L: {ss.get('dxt_c2_c', 8)} units
-    >24 mmol/L: Inform MO
-    """
-    elif chart == "Custom":
-        dxt_summary = f"""
-    DXT Top-Up Custom Chart - {insulin}
-    {ss.get('txt_dxt_custom', '')}
-    """
 
-    ss = st.session_state
-    
+    dxt_summary = ""
+
+    if chart == "Chart 1":
+
+        dxt_summary = (
+            f"DXT Top-Up Chart 1 - {insulin}\n"
+            f"8-12 mmol/L: {ss.get('dxt_c1_a', 0)} units\n"
+            f"12.1-16 mmol/L: {ss.get('dxt_c1_b', 6)} units\n"
+            f"16.1-20 mmol/L: {ss.get('dxt_c1_c', 8)} units\n"
+            f"20.1-24 mmol/L: {ss.get('dxt_c1_d', 10)} units\n"
+            f">24 mmol/L: Inform MO"
+        )
+
+    elif chart == "Chart 2":
+
+        dxt_summary = (
+            f"DXT Top-Up Chart 2 - {insulin}\n"
+            f"8-14 mmol/L: {ss.get('dxt_c2_a', 4)} units\n"
+            f"14.1-20 mmol/L: {ss.get('dxt_c2_b', 6)} units\n"
+            f"20.1-24 mmol/L: {ss.get('dxt_c2_c', 8)} units\n"
+            f">24 mmol/L: Inform MO"
+        )
+
+    elif chart == "Custom":
+
+        dxt_summary = (
+            f"DXT Top-Up Custom Chart - {insulin}\n"
+            f"{ss.get('txt_dxt_custom', '')}"
+        )
+
     drainage_summary = ""
     
     if ss.get("chk_drainage", False):
