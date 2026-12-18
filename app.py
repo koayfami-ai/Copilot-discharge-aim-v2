@@ -4267,12 +4267,12 @@ with col_pr1:
             dt_pleural_out = c_p_out.date_input("Line Out / Removal Date", value=None, format="DD/MM/YYYY", key="dt_pleural_out")
             txt_pleural_remarks = st.text_input("Pleural Fluid Analysis & Drainage Remarks", value="", key="txt_pleural_remarks", placeholder="e.g. Exudative, Light's criteria met, 800 mL straw-colored fluid drained")
 
-        chk_proc_pericardio = st.checkbox("Pericardlocentesis", key="chk_proc_pericardio")
+    chk_proc_pericardio = st.checkbox("Pericardlocentesis", key="chk_proc_pericardio")
     if chk_proc_pericardio:
             dt_pericardio = st.date_input("Procedure Date", value=None, format="DD/MM/YYYY", key="dt_pericardio")
             txt_pericardio_remarks = st.text_input("Pericardial Fluid Result & Remarks", value="", key="txt_pericardio_remarks", placeholder="e.g. 350 mL serosanguinous fluid drained, PCR TB negative")
 
-        chk_proc_ascitic = st.checkbox("Peritoneal Drainage / Paracentesis", key="chk_proc_ascitic")
+    chk_proc_ascitic = st.checkbox("Peritoneal Drainage / Paracentesis", key="chk_proc_ascitic")
     if chk_proc_ascitic:
             c_ain, c_aout = st.columns(2)
             dt_ascitic_in = c_ain.date_input("Line In Date", value=None, format="DD/MM/YYYY", key="dt_ascitic_in")
@@ -4280,17 +4280,17 @@ with col_pr1:
             txt_ascitic_remarks = st.text_input("Ascitic Drain Remarks / SAAG Result", value="", key="txt_ascitic_remarks", placeholder="e.g. SAAG > 1.1 g/dL, PMN < 250/uL")
 
 with col_pr2:
-    chk_proc_lumbar = st.checkbox("Lumbar Puncture (LP)", key="chk_proc_lumbar")
+chk_proc_lumbar = st.checkbox("Lumbar Puncture (LP)", key="chk_proc_lumbar")
     if chk_proc_lumbar:
             dt_lp = st.date_input("LP Procedure Date", value=None, format="DD/MM/YYYY", key="dt_lp")
             txt_lp_remarks = st.text_input("CSF Analysis Results", value="", key="txt_lp_remarks", placeholder="e.g. Clear CSF, opening pressure 14 cmH2O, protein 0.4 g/L")
 
-    chk_proc_bmat = st.checkbox("Bone Marrow Aspiration & Trephine (BMAT)", key="chk_proc_bmat")
+chk_proc_bmat = st.checkbox("Bone Marrow Aspiration & Trephine (BMAT)", key="chk_proc_bmat")
     if chk_proc_bmat:
             dt_bmat = st.date_input("BMAT Procedure Date", value=None, format="DD/MM/YYYY", key="dt_bmat")
             txt_bmat_remarks = st.text_input("BMAT Site & Result Remarks", value="", key="txt_bmat_remarks", placeholder="e.g. Right posterior superior iliac spine BMAT done")
 
-            chk_proc_cvl = st.checkbox("Central Venous Line (CVL)", key="chk_proc_cvl")
+chk_proc_cvl = st.checkbox("Central Venous Line (CVL)", key="chk_proc_cvl")
     if chk_proc_cvl:
             c_cin, c_cout = st.columns(2)
             dt_cvl_in = c_cin.date_input("Line In Date", value=None, format="DD/MM/YYYY", key="dt_cvl_in")
