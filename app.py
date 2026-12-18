@@ -3151,7 +3151,11 @@ with tab5:
                     st.warning(
                         "Select a medication status."
                     )
-        
+                    
+                    st.write("DEBUG - Home dose:", hm_perin_dose)
+                    st.write("DEBUG - Ward action:", hm_perin_action)
+                    st.write("DEBUG - Ward dose:", ward_dose)
+
             # 2. Entresto (Sacubitril / Valsartan)
             chk_hm_entresto = st.checkbox("Entresto (Sacubitril / Valsartan)", key="chk_hm_entresto")
             if chk_hm_entresto:
