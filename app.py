@@ -350,6 +350,13 @@ def _get_reconciled_meds_data(ss):
         ste_det = ss.get('txt_ste_custom', '').strip()
         if ste_det:
             ste_custom_summary = f"Other Steroid Regime: {ste_det}"
+            
+    live_reconciliation = ss.get("home_med_reconciliation")
+            
+    if live_reconciliation is not None:
+        home_meds_list = live_reconciliation["home_meds_list"]
+        continued_home_meds = live_reconciliation["continued_home_meds"]
+        withheld_home_meds = live_reconciliation["withheld_home_meds"]
 
     return {
         'home_meds_list': home_meds_list,
