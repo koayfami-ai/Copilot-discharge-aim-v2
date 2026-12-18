@@ -4059,12 +4059,12 @@ with tab6:
     c_dm1, c_dm2 = st.columns(2)
     with c_dm1:
             txt_so_dxt_target = st.text_input("Target DXT Range (mmol/L)", value="4.0 - 10.0 mmol/L", key="txt_so_dxt_target")
-        sel_dxt_freq = st.selectbox("DXT Monitoring Frequency", ["OFF", "QID", "TDS", "BD", "OD", "4 hrly", "2 hrly", "1 hrly", "hrly"], key="sel_dxt_freq")
-        sel_inpatient_glycemic_regime = st.selectbox("Inpatient Glycemic Regime", ["None / Not Required", "OHA Only", "Basal Regime", "Basal Plus", "Basal-Bolus Regime", "VRII Infusion", "Fixed Rate Insulin Infusion", "Pre-mixed Mixtard BD"], key="sel_inpatient_glycemic_regime")
-        if sel_inpatient_glycemic_regime == "Fixed Rate Insulin Infusion":
-            txt_fixed_rate_dose = st.text_input("Fixed Rate Infusion Rate / Dose", value="", key="txt_fixed_rate_dose", placeholder="e.g. Actrapid 2 units/hr fixed infusion")
+    sel_dxt_freq = st.selectbox("DXT Monitoring Frequency", ["OFF", "QID", "TDS", "BD", "OD", "4 hrly", "2 hrly", "1 hrly", "hrly"], key="sel_dxt_freq")
+    sel_inpatient_glycemic_regime = st.selectbox("Inpatient Glycemic Regime", ["None / Not Required", "OHA Only", "Basal Regime", "Basal Plus", "Basal-Bolus Regime", "VRII Infusion", "Fixed Rate Insulin Infusion", "Pre-mixed Mixtard BD"], key="sel_inpatient_glycemic_regime")
+    if sel_inpatient_glycemic_regime == "Fixed Rate Insulin Infusion":
+        txt_fixed_rate_dose = st.text_input("Fixed Rate Infusion Rate / Dose", value="", key="txt_fixed_rate_dose", placeholder="e.g. Actrapid 2 units/hr fixed infusion")
             
-        st.markdown("**1. Basal / Intermediate Insulin Selection:**")
+    st.markdown("**1. Basal / Intermediate Insulin Selection:**")
     c_b1, c_b2 = st.columns([1.5, 1])
         with c_b1:
             sel_basal_type = st.selectbox("Basal Agent & Timing", ["None / Off", "SC Insulatard BD", "SC Insulatard ON", "SC Insulatard OM", "SC Glargine OM", "SC Glargine ON", "SC Glargine BD", "SC Mixtard BD", "SC Mixtard OM/ON"], key="sel_basal_type")
