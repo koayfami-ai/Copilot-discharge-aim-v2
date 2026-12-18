@@ -4613,45 +4613,149 @@ with tab6:
             key="dt_rpt_imaging")
 
         with col_plan_b:
+
             st.markdown("### 📋 Ward Round Management Plan")
-            
+
+            # ===== RESPIRATORY MANAGEMENT =====
+
             st.caption("1) Respiratory & Oxygenation:")
-            chk_prop_up = st.checkbox("Prop up patient (45 degrees)", value=True, key="chk_prop_up")
-            txt_plan_resp_oxy = st.text_input("Escalate / De-escalate Oxygen Notes", value="", key="txt_plan_resp_oxy", placeholder="e.g. Keep SpO2 94-98% over weekend, wean HFNC to NC 3L/min")
-            sel_resp_support_plan = st.selectbox("Special Respiratory Support Referral / Orders", ["None", "Refer for HFNC / NIV", "Intubate", "Highest HFM / HFNC / NIV", "Keep current oxygen"], key="sel_resp_support_plan")
-            
-        if sel_resp_support_plan == "Keep current oxygen":
-            txt_keep_oxy_spec = st.text_input("Specify Keep Oxygen Modality / Target", value="", key="txt_keep_oxy_spec", placeholder="e.g. Keep NC 3L/min to maintain SpO2 > 95%")
-            
-            st.markdown("**Inpatient Nebulisation Therapy Orders (Check to Configure):**")
+
+            chk_prop_up = st.checkbox(
+                "Prop up patient (45 degrees)",
+                value=True,
+                key="chk_prop_up"
+            )
+
+            txt_plan_resp_oxy = st.text_input(
+                "Escalate / De-escalate Oxygen Notes",
+                value="",
+                key="txt_plan_resp_oxy",
+                placeholder="e.g. Keep SpO2 94-98% over weekend, wean HFNC to NC 3L/min"
+            )
+
+            sel_resp_support_plan = st.selectbox(
+                "Special Respiratory Support Referral / Orders",
+                [
+                    "None",
+                    "Refer for HFNC / NIV",
+                    "Intubate",
+                    "Highest HFM / HFNC / NIV",
+                    "Keep current oxygen"
+                ],
+                key="sel_resp_support_plan"
+            )
+
+            if sel_resp_support_plan == "Keep current oxygen":
+                txt_keep_oxy_spec = st.text_input(
+                    "Specify Keep Oxygen Modality / Target",
+                    value="",
+                    key="txt_keep_oxy_spec",
+                    placeholder="e.g. Keep NC 3L/min to maintain SpO2 > 95%"
+                )
+
+            # ===== NEBULISATION MANAGEMENT =====
+
+            st.markdown(
+                "**Inpatient Nebulisation Therapy Orders (Check to Configure):**"
+            )
+
             c_neb1, c_neb2 = st.columns(2)
-        with c_neb1:
-            chk_plan_comb_neb = st.checkbox("Neb Combivent", key="chk_plan_comb_neb")
-        if chk_plan_comb_neb:
-            sel_plan_comb_neb = st.selectbox("Combivent Action", ["Continue", "Increase", "Reduce", "Off"], index=0, key="sel_plan_comb_neb")
-            sel_plan_comb_freq = st.selectbox("Combivent Freq", ["4 hrly", "QID", "TDS", "BD", "STAT"], key="sel_plan_comb_freq")
 
-            chk_plan_salb_neb = st.checkbox("Neb Salbutamol", key="chk_plan_salb_neb")
-        if chk_plan_salb_neb:
-            sel_plan_salb_neb = st.selectbox("Salbutamol Action", ["Continue", "Increase", "Reduce", "Off"], index=0, key="sel_plan_salb_neb")
-            sel_plan_salb_freq = st.selectbox("Salbutamol Freq", ["QID", "4 hrly", "2 hrly", "STAT"], key="sel_plan_salb_freq")
-            
-            chk_plan_pulm_neb = st.checkbox("Neb Pulmicort", key="chk_plan_pulm_neb")
-        if chk_plan_pulm_neb:
-            sel_plan_pulm_neb = st.selectbox("Pulmicort Action", ["Continue", "Increase", "Reduce", "Off"], index=0, key="sel_plan_pulm_neb")
-            sel_plan_pulm_dose = st.selectbox("Pulmicort Dose", ["0.5mg BD", "1mg BD", "2mg BD", "3mg BD"], key="sel_plan_pulm_dose")
+            # ===== COLUMN 1 =====
+
+            with c_neb1:
+
+                chk_plan_comb_neb = st.checkbox(
+                    "Neb Combivent",
+                    key="chk_plan_comb_neb"
+                )
+
+                if chk_plan_comb_neb:
+                    sel_plan_comb_neb = st.selectbox(
+                        "Combivent Action",
+                        ["Continue", "Increase", "Reduce", "Off"],
+                        index=0,
+                        key="sel_plan_comb_neb"
+                    )
+
+                    sel_plan_comb_freq = st.selectbox(
+                        "Combivent Freq",
+                        ["4 hrly", "QID", "TDS", "BD", "STAT"],
+                        key="sel_plan_comb_freq"
+                    )
+
+                chk_plan_salb_neb = st.checkbox(
+                    "Neb Salbutamol",
+                    key="chk_plan_salb_neb"
+                )
+
+                if chk_plan_salb_neb:
+                    sel_plan_salb_neb = st.selectbox(
+                        "Salbutamol Action",
+                        ["Continue", "Increase", "Reduce", "Off"],
+                        index=0,
+                        key="sel_plan_salb_neb"
+                    )
+
+                    sel_plan_salb_freq = st.selectbox(
+                        "Salbutamol Freq",
+                        ["QID", "4 hrly", "2 hrly", "STAT"],
+                        key="sel_plan_salb_freq"
+                    )
+
+                chk_plan_pulm_neb = st.checkbox(
+                    "Neb Pulmicort",
+                    key="chk_plan_pulm_neb"
+                )
+
+                if chk_plan_pulm_neb:
+                    sel_plan_pulm_neb = st.selectbox(
+                        "Pulmicort Action",
+                        ["Continue", "Increase", "Reduce", "Off"],
+                        index=0,
+                        key="sel_plan_pulm_neb"
+                    )
+
+                    sel_plan_pulm_dose = st.selectbox(
+                        "Pulmicort Dose",
+                        ["0.5mg BD", "1mg BD", "2mg BD", "3mg BD"],
+                        key="sel_plan_pulm_dose"
+                    )
+
+            # ===== COLUMN 2 =====
+
+            with c_neb2:
+
+                chk_plan_gtn_neb = st.checkbox(
+                    "Neb GTN",
+                    key="chk_plan_gtn_neb"
+                )
+
+                if chk_plan_gtn_neb:
+                    sel_plan_gtn_neb = st.selectbox(
+                        "GTN Action",
+                        ["Continue 5mg PRN", "Off"],
+                        index=0,
+                        key="sel_plan_gtn_neb"
+                    )
+
+                chk_plan_adren_neb = st.checkbox(
+                    "Neb Adrenaline",
+                    key="chk_plan_adren_neb"
+                )
+
+                if chk_plan_adren_neb:
+                    sel_plan_adren_neb = st.selectbox(
+                        "Adrenaline Action",
+                        ["Continue", "Off"],
+                        index=0,
+                        key="sel_plan_adren_neb"
+                    )
+                    
+                chk_plan_saline_neb = st.checkbox("Neb Hypertonic Saline", key="chk_plan_saline_neb")
                 
-        with c_neb2:
-            chk_plan_gtn_neb = st.checkbox("Neb GTN", key="chk_plan_gtn_neb")
-        if chk_plan_gtn_neb:
-            sel_plan_gtn_neb = st.selectbox("GTN Action", ["Continue 5mg PRN", "Off"], index=0, key="sel_plan_gtn_neb")
-            chk_plan_adren_neb = st.checkbox("Neb Adrenaline", key="chk_plan_adren_neb")
-        if chk_plan_adren_neb:
-            sel_plan_adren_neb = st.selectbox("Adrenaline Action", ["Continue", "Off"], index=0, key="sel_plan_adren_neb")
-
-            chk_plan_saline_neb = st.checkbox("Neb Hypertonic Saline", key="chk_plan_saline_neb")
-        if chk_plan_saline_neb:
-                sel_plan_saline_neb = st.selectbox("Hypertonic Saline Action", ["Continue 3%", "Off"], index=0, key="sel_plan_saline_neb")
+                if chk_plan_saline_neb:
+                    sel_plan_saline_neb = st.selectbox("Hypertonic Saline Action", ["Continue 3%", "Off"], index=0, key="sel_plan_saline_neb")
 
 
         st.caption("2) Circulatory & CVS (Inotropes & MAP):")
