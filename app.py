@@ -4405,10 +4405,10 @@ with tab6:
           
 
 # ===== CHART 2 =====
-    elif sel_dxt_chart == "Chart 2":
-        st.markdown("#### Chart 2")
+        elif sel_dxt_chart == "Chart 2":
+            st.markdown("#### Chart 2")
 
-        dxt_c2_a = st.number_input(
+            dxt_c2_a = st.number_input(
                 "8 - 14 mmol/L",
                 min_value=0,
                 max_value=50,
@@ -4416,21 +4416,19 @@ with tab6:
                 key="dxt_c2_a"
             )
 
-        dxt_c2_b = st.number_input(
+            dxt_c2_b = st.number_input(
                 "14.1 - 20 mmol/L",
                 min_value=0,
                 max_value=50,
                 value=6,
-                key="dxt_c2_b"
-            )
+                key="dxt_c2_b")
 
-        dxt_c2_c = st.number_input(
+            dxt_c2_c = st.number_input(
             "20.1 - 24 mmol/L",
             min_value=0,
             max_value=50,
             value=8,
-            key="dxt_c2_c"
-        )
+            key="dxt_c2_c")
 
         st.warning(">24 mmol/L : Inform MO")
 
@@ -4443,30 +4441,28 @@ with tab6:
         )
 
     # ===== CUSTOM CHART =====
-    elif sel_dxt_chart == "Custom":
+        elif sel_dxt_chart == "Custom":
+            st.markdown("#### Custom DXT Top-Up Chart")
 
-        st.markdown("#### Custom DXT Top-Up Chart")
-
-        txt_dxt_custom = st.text_area(
+            txt_dxt_custom = st.text_area(
             "Custom DXT Top-Up Chart",
             key="txt_dxt_custom",
-            height=120
-        )
+            height=120)
 
         dxt_summary = (
             f"{sel_rapid_insulin} - Custom Chart\n"
-            f"{txt_dxt_custom.strip() or 'Not specified'}"
-        )
+            f"{txt_dxt_custom.strip() or 'Not specified'}")
 
         if sel_inpatient_glycemic_regime == "VRII Infusion":
             col_vr1, col_vr2 = st.columns(2)
-        with col_vr1:
-            sel_vrii_scale = st.selectbox("VRII Scale (1–8 / Custom)", ["Scale 1", "Scale 2", "Scale 3", "Scale 4", "Scale 5", "Scale 6", "Scale 7", "Scale 8", "Custom Scale"], key="sel_vrii_scale")
+            with col_vr1:
+                sel_vrii_scale = st.selectbox("VRII Scale (1–8 / Custom)", ["Scale 1", "Scale 2", "Scale 3", "Scale 4", "Scale 5", "Scale 6", "Scale 7", "Scale 8", "Custom Scale"], key="sel_vrii_scale")
+        
         st.caption("⚡ **Fixed VRII Scale Unit**: `units/kg/hr` + Basal Insulin")
-        with col_vr2:
-            txt_vrii_custom_regime = st.text_input("Custom VRII Regime / Adjustment Details", value="", key="txt_vrii_custom_regime", placeholder="e.g. Start VRII Scale 2 at 0.05 u/kg/hr, top-up Glargine 12u ON")
+            with col_vr2:
+                txt_vrii_custom_regime = st.text_input("Custom VRII Regime / Adjustment Details", value="", key="txt_vrii_custom_regime", placeholder="e.g. Start VRII Scale 2 at 0.05 u/kg/hr, top-up Glargine 12u ON")
             
-            txt_vrii_remarks = st.text_input("VRII / Glycemic Adjustment Remarks", value="", key="txt_vrii_remarks", placeholder="e.g. Adjust VRII scale if DXT > 14 mmol/L persistently")
+                txt_vrii_remarks = st.text_input("VRII / Glycemic Adjustment Remarks", value="", key="txt_vrii_remarks", placeholder="e.g. Adjust VRII scale if DXT > 14 mmol/L persistently")
 
         st.markdown("---")
 
