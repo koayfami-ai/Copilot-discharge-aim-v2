@@ -4098,7 +4098,7 @@ with tab6:
     "Chart 1","Chart 2","Custom"],key="sel_dxt_chart")
 
 # ===== CHART 1 =====
-        if sel_dxt_chart == "Chart 1":
+    if sel_dxt_chart == "Chart 1":
 
             st.markdown("#### Chart 1")
 
