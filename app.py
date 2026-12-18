@@ -3162,9 +3162,8 @@ with tab5:
                                 hm_perin_reason
                             )
                         )
-                    else:
-                        st.warning(
-                            "Enter the current ward dose."
+                else:
+                    st.warning("Enter the current ward dose."
                         )
 
                     
