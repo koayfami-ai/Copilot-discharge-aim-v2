@@ -3882,7 +3882,7 @@ with tab6:
             """)
             
         st.markdown("### 🧮 Interactive Inotrope & Vasopressor Dosage Calculator")
-            rad_calc_mode = st.radio("Calculator Mode", ["Desired Dose (mcg/kg/min) ➔ Required Infusion Rate (mL/hr)", "Infusion Rate (mL/hr) ➔ Delivered Dose (mcg/kg/min)"], key="rad_calc_mode")
+        rad_calc_mode = st.radio("Calculator Mode", ["Desired Dose (mcg/kg/min) ➔ Required Infusion Rate (mL/hr)", "Infusion Rate (mL/hr) ➔ Delivered Dose (mcg/kg/min)"], key="rad_calc_mode")
 
         col_calc1, col_calc2 = st.columns(2)
         with col_calc1:
