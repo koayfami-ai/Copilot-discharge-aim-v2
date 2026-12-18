@@ -3424,13 +3424,13 @@ with tab5:
                 else:
                     st.markdown("• *Nil home medications withheld/discontinued.*")
         if st.session_state.get("chk_hm_perin"):
-        st.write("HOME DOSE:",
-        st.session_state.get("sel_hm_perin_dose"))
-        st.write("WARD ACTION:",
-        st.session_state.get("sel_hm_perin_action"))
-        st.write("NEW WARD DOSE:",
-                 st.session_state.get("txt_hm_perin_ward_dose"))
-        st.write("CONTINUED LIST:",
+            st.write("HOME DOSE:",
+                     st.session_state.get("sel_hm_perin_dose"))
+            st.write("WARD ACTION:",
+                     st.session_state.get("sel_hm_perin_action"))
+            st.write("NEW WARD DOSE:",
+                     st.session_state.get("txt_hm_perin_ward_dose"))
+            st.write("CONTINUED LIST:",
                 continued_home_meds)
 
 
