@@ -4097,12 +4097,13 @@ with tab6:
     sel_dxt_chart = st.selectbox("Chart Type",[
     "Chart 1","Chart 2","Custom"],key="sel_dxt_chart")
 
+    
 # ===== CHART 1 =====
     if sel_dxt_chart == "Chart 1":
 
         st.markdown("#### Chart 1")
 
-    c1, c2 = st.columns(2)
+        c1, c2 = st.columns(2)
 
         with c1:
             dxt_c1_a = st.number_input(
@@ -4138,9 +4139,9 @@ with tab6:
                 key="dxt_c1_d"
             )
 
-            st.warning(">24 mmol/L : Inform MO")
+        st.warning(">24 mmol/L : Inform MO")
 
-            dxt_summary = (
+        dxt_summary = (
             f"{sel_rapid_insulin} - Chart 1\n"
             f"8 - 12 mmol/L: {dxt_c1_a} units\n"
             f"12.1 - 16 mmol/L: {dxt_c1_b} units\n"
@@ -4148,6 +4149,7 @@ with tab6:
             f"20.1 - 24 mmol/L: {dxt_c1_d} units\n"
             ">24 mmol/L: Inform MO"
         )
+          
 
 # ===== CHART 2 =====
     elif sel_dxt_chart == "Chart 2":
