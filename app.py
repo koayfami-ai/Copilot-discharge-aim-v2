@@ -4150,7 +4150,7 @@ with tab6:
         )
 
 # ===== CHART 2 =====
-        elif sel_dxt_chart == "Chart 2":
+    elif sel_dxt_chart == "Chart 2":
         st.markdown("#### Chart 2")
 
         dxt_c2_a = st.number_input(
