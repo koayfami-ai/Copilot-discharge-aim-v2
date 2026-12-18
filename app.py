@@ -4102,9 +4102,9 @@ with tab6:
 
             st.markdown("#### Chart 1")
 
-        c1, c2 = st.columns(2)
+    c1, c2 = st.columns(2)
 
-        with c1:
+    with c1:
             dxt_c1_a = st.number_input(
                 "8 - 12 mmol/L",
                 min_value=0,
