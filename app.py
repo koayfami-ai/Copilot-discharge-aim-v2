@@ -4363,19 +4363,18 @@ with col_pr2:
             key="txt_sec11_others",
             placeholder="e.g. Post-procedure chest X-ray result, lab/cytology results pending..."
         )
-
-        st.markdown("---")
+            st.markdown("---")
 
         # ===== SECTION 12: RESUSCITATION STATUS =====
 
-        st.subheader(
+            st.subheader(
             "📜 Section 12: Resuscitation Status Recommended by Medical Team"
         )
 
-        col_res1, col_res2 = st.columns(2)
+            col_res1, col_res2 = st.columns(2)
 
-        with col_res1:
-            sel_resus_main = st.selectbox(
+            with col_res1:
+                sel_resus_main = st.selectbox(
                 "Resuscitation Code Directive Recommended",
                 [
                     "Full Code",
