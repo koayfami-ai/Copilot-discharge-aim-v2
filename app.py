@@ -4285,31 +4285,87 @@ with col_pr2:
             dt_lp = st.date_input("LP Procedure Date", value=None, format="DD/MM/YYYY", key="dt_lp")
             txt_lp_remarks = st.text_input("CSF Analysis Results", value="", key="txt_lp_remarks", placeholder="e.g. Clear CSF, opening pressure 14 cmH2O, protein 0.4 g/L")
 
-chk_proc_bmat = st.checkbox("Bone Marrow Aspiration & Trephine (BMAT)", key="chk_proc_bmat")
-if chk_proc_bmat:
-        dt_bmat = st.date_input("BMAT Procedure Date", value=None, format="DD/MM/YYYY", key="dt_bmat")
-        txt_bmat_remarks = st.text_input("BMAT Site & Result Remarks", value="", key="txt_bmat_remarks", placeholder="e.g. Right posterior superior iliac spine BMAT done")
+# ===== BONE MARROW PROCEDURE =====
 
-chk_proc_cvl = st.checkbox("Central Venous Line (CVL)", key="chk_proc_cvl")
-if chk_proc_cvl:
+        chk_proc_bmat = st.checkbox(
+            "Bone Marrow Aspiration & Trephine (BMAT)",
+            key="chk_proc_bmat"
+        )
+
+        if chk_proc_bmat:
+            dt_bmat = st.date_input(
+                "BMAT Procedure Date",
+                value=None,
+                format="DD/MM/YYYY",
+                key="dt_bmat"
+            )
+
+            txt_bmat_remarks = st.text_input(
+                "BMAT Site & Result Remarks",
+                value="",
+                key="txt_bmat_remarks",
+                placeholder="e.g. Right posterior superior iliac spine BMAT done"
+            )
+
+        # ===== CENTRAL VENOUS LINE =====
+
+        chk_proc_cvl = st.checkbox(
+            "Central Venous Line (CVL)",
+            key="chk_proc_cvl"
+        )
+
+        if chk_proc_cvl:
             c_cin, c_cout = st.columns(2)
-            dt_cvl_in = c_cin.date_input("Line In Date", value=None, format="DD/MM/YYYY", key="dt_cvl_in")
-            dt_cvl_out = c_cout.date_input("Line Out Date", value=None, format="DD/MM/YYYY", key="dt_cvl_out")
-            txt_cvl_remarks = st.text_input("CVL Line Site & Remarks", value="", key="txt_cvl_remarks", placeholder="e.g. Right Internal Jugular CVL, line intact, no infection")
-        txt_sec11_others = st.text_input("Section 11 Procedures Remarks / Additional Procedure Notes", value="", key="txt_sec11_others", placeholder="e.g. Post-procedure chest X-ray result, lab/cytology results pending...")
+
+            dt_cvl_in = c_cin.date_input(
+                "Line In Date",
+                value=None,
+                format="DD/MM/YYYY",
+                key="dt_cvl_in"
+            )
+
+            dt_cvl_out = c_cout.date_input(
+                "Line Out Date",
+                value=None,
+                format="DD/MM/YYYY",
+                key="dt_cvl_out"
+            )
+
+            txt_cvl_remarks = st.text_input(
+                "CVL Line Site & Remarks",
+                value="",
+                key="txt_cvl_remarks",
+                placeholder="e.g. Right Internal Jugular CVL, line intact, no infection"
+            )
+
+        txt_sec11_others = st.text_input(
+            "Section 11 Procedures Remarks / Additional Procedure Notes",
+            value="",
+            key="txt_sec11_others",
+            placeholder="e.g. Post-procedure chest X-ray result, lab/cytology results pending..."
+        )
+
         st.markdown("---")
 
-# --- Section 12: Resuscitation Status Recommended by Medical Team ---
-        st.subheader("📜 Section 12: Resuscitation Status Recommended by Medical Team")
+        # ===== SECTION 12: RESUSCITATION STATUS =====
+
+        st.subheader(
+            "📜 Section 12: Resuscitation Status Recommended by Medical Team"
+        )
 
         col_res1, col_res2 = st.columns(2)
 
         with col_res1:
-            sel_resus_main = st.selectbox("Resuscitation Code Directive Recommended", [
-            "Full Code",
-            "DNAR and Comfort Care",
-            "Intubate but no CPR",
-            "Undecided"], key="sel_resus_main")
+            sel_resus_main = st.selectbox(
+                "Resuscitation Code Directive Recommended",
+                [
+                    "Full Code",
+                    "DNAR and Comfort Care",
+                    "Intubate but no CPR",
+                    "Undecided"
+                ],
+                key="sel_resus_main"
+            )
 
         mult_continue_tx = []
         if sel_resus_main in ["DNAR and Comfort Care", "Intubate but no CPR"]:
