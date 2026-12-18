@@ -4457,8 +4457,7 @@ with tab6:
             col_vr1, col_vr2 = st.columns(2)
             with col_vr1:
                 sel_vrii_scale = st.selectbox("VRII Scale (1–8 / Custom)", ["Scale 1", "Scale 2", "Scale 3", "Scale 4", "Scale 5", "Scale 6", "Scale 7", "Scale 8", "Custom Scale"], key="sel_vrii_scale")
-        
-        st.caption("⚡ **Fixed VRII Scale Unit**: `units/kg/hr` + Basal Insulin")
+                st.caption("⚡ **Fixed VRII Scale Unit**: `units/kg/hr` + Basal Insulin")
             with col_vr2:
                 txt_vrii_custom_regime = st.text_input("Custom VRII Regime / Adjustment Details", value="", key="txt_vrii_custom_regime", placeholder="e.g. Start VRII Scale 2 at 0.05 u/kg/hr, top-up Glargine 12u ON")
             
