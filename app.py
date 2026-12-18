@@ -3898,7 +3898,8 @@ with tab6:
                     "Dopamine Standard (200 mg in 50 mL NS = 4000 mcg/mL)",
                     "Dopamine Double Conc (400 mg in 50 mL NS = 8000 mcg/mL)"
                 ], key="sel_vp_agent")
-                pt_wt_ino = st.number_input("Patient Body Weight (kg)", min_value=10.0, max_value=250.0, value=float(st.session_state.get("num_pt_weight_kg", 60.0)), step=0.5, key="num_pt_wt_ino")
+            
+            pt_wt_ino = st.number_input("Patient Body Weight (kg)", min_value=10.0, max_value=250.0, value=float(st.session_state.get("num_pt_weight_kg", 60.0)), step=0.5, key="num_pt_wt_ino")
 
         with col_calc2:
             conc_mcg_ml = 80.0 is_fixed = False
