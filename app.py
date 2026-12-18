@@ -3902,49 +3902,50 @@ with tab6:
             pt_wt_ino = st.number_input("Patient Body Weight (kg)", min_value=10.0, max_value=250.0, value=float(st.session_state.get("num_pt_weight_kg", 60.0)), step=0.5, key="num_pt_wt_ino")
 
         with col_calc2:
-            conc_mcg_ml = 80.0 is_fixed = False
-                agent_name = "Noradrenaline"
+            conc_mcg_ml = 80.0 
+            is_fixed = False
+            agent_name = "Noradrenaline"
+            
+            if "Noradrenaline Double" in sel_vp_agent:
+                conc_mcg_ml = 160.0; agent_name = "Noradrenaline"
+            elif "Noradrenaline" in sel_vp_agent:
+                conc_mcg_ml = 80.0; agent_name = "Noradrenaline"
+            elif "Dobutamine Double" in sel_vp_agent:
+                conc_mcg_ml = 10000.0; agent_name = "Dobutamine"
+            elif "Dobutamine" in sel_vp_agent:
+                conc_mcg_ml = 5000.0; agent_name = "Dobutamine"
+            elif "Adrenaline (6 mg" in sel_vp_agent:
+                conc_mcg_ml = 120.0; agent_name = "Adrenaline"
+            elif "Adrenaline" in sel_vp_agent:
+                conc_mcg_ml = 20.0; agent_name = "Adrenaline"
+            elif "Vasopressin (20" in sel_vp_agent:
+                conc_units_ml = 0.4; is_fixed = True; agent_name = "Vasopressin"
+            elif "Vasopressin" in sel_vp_agent:
+                conc_units_ml = 1.0; is_fixed = True; agent_name = "Vasopressin"
+            elif "Dopamine Double" in sel_vp_agent:
+                conc_mcg_ml = 8000.0; agent_name = "Dopamine"
+            elif "Dopamine" in sel_vp_agent:
+                conc_mcg_ml = 4000.0; agent_name = "Dopamine"
 
-                if "Noradrenaline Double" in sel_vp_agent:
-                    conc_mcg_ml = 160.0; agent_name = "Noradrenaline"
-                elif "Noradrenaline" in sel_vp_agent:
-                    conc_mcg_ml = 80.0; agent_name = "Noradrenaline"
-                elif "Dobutamine Double" in sel_vp_agent:
-                    conc_mcg_ml = 10000.0; agent_name = "Dobutamine"
-                elif "Dobutamine" in sel_vp_agent:
-                    conc_mcg_ml = 5000.0; agent_name = "Dobutamine"
-                elif "Adrenaline (6 mg" in sel_vp_agent:
-                    conc_mcg_ml = 120.0; agent_name = "Adrenaline"
-                elif "Adrenaline" in sel_vp_agent:
-                    conc_mcg_ml = 20.0; agent_name = "Adrenaline"
-                elif "Vasopressin (20" in sel_vp_agent:
-                    conc_units_ml = 0.4; is_fixed = True; agent_name = "Vasopressin"
-                elif "Vasopressin" in sel_vp_agent:
-                    conc_units_ml = 1.0; is_fixed = True; agent_name = "Vasopressin"
-                elif "Dopamine Double" in sel_vp_agent:
-                    conc_mcg_ml = 8000.0; agent_name = "Dopamine"
-                elif "Dopamine" in sel_vp_agent:
-                    conc_mcg_ml = 4000.0; agent_name = "Dopamine"
-
-                if "Desired Dose" in rad_calc_mode:
-                    if is_fixed:
-                        inp_dose = st.number_input("Target Dose (units/min)", min_value=0.001, max_value=0.500, value=0.010, step=0.005, format="%.3f", key="num_inp_fixed_dose")
-                        calc_rate = round((inp_dose * 60.0) / conc_units_ml, 1)
-                        st.metric(f"Required {agent_name} Pump Rate", f"{calc_rate} mL/hr", delta=f"{inp_dose:.3f} units/min")
-                        if inp_dose > 0.03:
+            if "Desired Dose" in rad_calc_mode:
+                if is_fixed:
+                    inp_dose = st.number_input("Target Dose (units/min)", min_value=0.001, max_value=0.500, value=0.010, step=0.005, format="%.3f", key="num_inp_fixed_dose")
+                    calc_rate = round((inp_dose * 60.0) / conc_units_ml, 1)
+                    st.metric(f"Required {agent_name} Pump Rate", f"{calc_rate} mL/hr", delta=f"{inp_dose:.3f} units/min")
+                    if inp_dose > 0.03:
                             st.warning(f"⚠️ **High Dose Alert!** {inp_dose:.3f} units/min exceeds standard vasoplegic shock rate (0.01 - 0.03 u/min).")
-                    else:
-                        inp_dose = st.number_input("Target Dose (mcg/kg/min)", min_value=0.001, max_value=10.0, value=0.100, step=0.05, format="%.2f", key="num_inp_wt_dose")
-                        calc_rate = round((inp_dose * pt_wt_ino * 60.0) / conc_mcg_ml, 1)
-                        st.metric(f"Required {agent_name} Pump Rate", f"{calc_rate} mL/hr", delta=f"{inp_dose:.2f} mcg/kg/min")
+                else:
+                    inp_dose = st.number_input("Target Dose (mcg/kg/min)", min_value=0.001, max_value=10.0, value=0.100, step=0.05, format="%.2f", key="num_inp_wt_dose")
+                    calc_rate = round((inp_dose * pt_wt_ino * 60.0) / conc_mcg_ml, 1)
+                    st.metric(f"Required {agent_name} Pump Rate", f"{calc_rate} mL/hr", delta=f"{inp_dose:.2f} mcg/kg/min")
 
-                        if agent_name == "Noradrenaline" and inp_dose > 0.25:
-                            st.error(f"🚨 **HIGH DOSE ALERT!** Noradrenaline {inp_dose:.2f} mcg/kg/min. Monitor MAP & peripheral perfusion closely!")
-                        elif agent_name == "Adrenaline" and inp_dose > 0.05:
-                            st.warning(f"⚠️ **High Dose Alert!** Adrenaline {inp_dose:.2f} mcg/kg/min.")
-                        elif agent_name == "Dobutamine" and inp_dose > 10.0:
-                            st.warning(f"⚠️ **High Dose Alert!** Dobutamine {inp_dose:.2f} mcg/kg/min.")
-                        elif agent_name == "Dopamine" and inp_dose > 10.0:
+                    if agent_name == "Noradrenaline" and inp_dose > 0.25:
+                        st.error(f"🚨 **HIGH DOSE ALERT!** Noradrenaline {inp_dose:.2f} mcg/kg/min. Monitor MAP & peripheral perfusion closely!")
+                    elif agent_name == "Adrenaline" and inp_dose > 0.05:
+                        st.warning(f"⚠️ **High Dose Alert!** Adrenaline {inp_dose:.2f} mcg/kg/min.")
+                    elif agent_name == "Dobutamine" and inp_dose > 10.0:
+                        st.warning(f"⚠️ **High Dose Alert!** Dobutamine {inp_dose:.2f} mcg/kg/min.")
+                    elif agent_name == "Dopamine" and inp_dose > 10.0:
                             st.warning(f"⚠️ **High Dose Alert!** Dopamine {inp_dose:.2f} mcg/kg/min.")
                 else:
                     inp_rate = st.number_input("Pump Infusion Rate (mL/hr)", min_value=0.1, max_value=200.0, value=5.0, step=0.5, key="num_inp_rate_val")
