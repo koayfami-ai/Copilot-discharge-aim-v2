@@ -5478,20 +5478,6 @@ with tab6:
         live_ino_act_list = st.session_state.get("mult_inotropes_ward", [])
         ino_act_str = ", ".join(live_ino_act_list) if live_ino_act_list else "None"
         inmed_act_str = _get_active_inpatient_meds_summary(st.session_state)
-        st.write(
-            "DEBUG INPATIENT CHECKBOXES:",
-            {
-                k: v
-                for k, v in st.session_state.items()
-                if k.startswith("chk_in_") and v is True
-            }
-        )
-
-        st.write(
-            "DEBUG INPATIENT SUMMARY:",
-            inmed_act_str
-        )
-
         rec_act_data = _get_reconciled_meds_data(st.session_state)
         home_cont_list = [f"{n} [{s}]" for n, s, r in rec_act_data['continued_home_meds']]
         home_cont_str = ", ".join(home_cont_list) if home_cont_list else "None"
@@ -6664,6 +6650,59 @@ with tab8:
             summary_text += f"\n{dexa_regimen_summary}\n"
         if ste_custom_summary:
             summary_text += f"• Other Steroid Regime: {ste_custom}\n"
+# ==========================================
+        # KIV RESTART ON DISCHARGE
+        # ==========================================
+
+        rec = ss.get("home_med_reconciliation") or {}
+        kiv_meds = rec.get("kiv_discharge_meds", [])
+
+        summary_text += "\nGroup C: KIV Restart on Discharge:\n"
+
+        if kiv_meds:
+
+            for original, proposed, approved, reason in kiv_meds:
+
+                proposed = str(proposed or "").strip()
+                original = str(original or "").strip()
+                reason = str(reason or "").strip()
+
+                summary_text += (
+                    f"• Original Home Medication: {original}\n"
+                )
+
+                if approved and proposed:
+
+                    summary_text += (
+                        f"  Proposed Discharge Regimen: {proposed}\n"
+                        "  Restart approval recorded: Yes\n"
+                        "  Final prescription verification required\n"
+                    )
+
+                elif approved and not proposed:
+
+                    summary_text += (
+                        "  Restart approval recorded: Yes\n"
+                        "  Discharge regimen: NOT RECORDED\n"
+                        "  INCOMPLETE: Do not include in final prescription\n"
+                    )
+
+                else:
+
+                    summary_text += (
+                        f"  Proposed Discharge Regimen: "
+                        f"{proposed or 'Not recorded'}\n"
+                        "  Restart approval recorded: No\n"
+                        "  Restart pending clinical decision\n"
+                    )
+
+                if reason:
+                    summary_text += (
+                        f"  Reason/Notes: {reason}\n"
+                    )
+
+        else:
+            summary_text += "• NIL\n"
 
         summary_text += "\nPre-Admission Medications Withheld / Discontinued:\n"
         if withheld_home_meds:
