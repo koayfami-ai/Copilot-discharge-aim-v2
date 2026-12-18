@@ -3152,19 +3152,27 @@ with tab5:
                     st.warning(
                         "Select a medication status."
                     )
-                # Use actual ward dose, not original home dose
-                    actual_ward_dose = str(ward_dose or "").strip()
+        
+                # Current ward dose for Perindopril
+                if hm_perin_action == "Maintain same dose":
+                    actual_ward_dose = hm_perin_dose
+                else:
+                    actual_ward_dose = str(
+                        st.session_state.get(
+                            "txt_hm_perin_ward_dose"
+                        ) or ""
+                    ).strip()
 
                 if actual_ward_dose:
-                        continued_home_meds.append(
-                            (f"Perindopril {actual_ward_dose}",
-                                hm_perin_stat,
-                                hm_perin_reason
-                            )
+                    continued_home_meds.append(
+                        (
+                            f"Perindopril {actual_ward_dose}",
+                            hm_perin_stat,
+                            hm_perin_reason
                         )
+                    )
                 else:
-                    st.warning("Enter the current ward dose."
-                        )
+                    st.warning("Please enter the current ward dose.")
 
                     
             # 2. Entresto (Sacubitril / Valsartan)
