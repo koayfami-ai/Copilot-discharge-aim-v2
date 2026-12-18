@@ -4325,45 +4325,52 @@ with col_pr2:
                     placeholder="e.g. Right posterior superior iliac spine BMAT done"
                 )
 
-
-        # ===== CENTRAL VENOUS LINE =====
+# ===== CENTRAL VENOUS LINE =====
 
             chk_proc_cvl = st.checkbox(
-            "Central Venous Line (CVL)",
-            key="chk_proc_cvl"
-        )
+                "Central Venous Line (CVL)",
+                key="chk_proc_cvl"
+            )
 
             if chk_proc_cvl:
+
                 c_cin, c_cout = st.columns(2)
 
                 dt_cvl_in = c_cin.date_input(
-                "Line In Date",
-                value=None,
-                format="DD/MM/YYYY",
-                key="dt_cvl_in"
-            )
+                    "Line In Date",
+                    value=None,
+                    format="DD/MM/YYYY",
+                    key="dt_cvl_in"
+                )
 
                 dt_cvl_out = c_cout.date_input(
-                "Line Out Date",
-                value=None,
-                format="DD/MM/YYYY",
-                key="dt_cvl_out"
-            )
-
+                    "Line Out Date",
+                    value=None,
+                    format="DD/MM/YYYY",
+                    key="dt_cvl_out"
+                )
+                
                 txt_cvl_remarks = st.text_input(
-                "CVL Line Site & Remarks",
-                value="",
-                key="txt_cvl_remarks",
-                placeholder="e.g. Right Internal Jugular CVL, line intact, no infection"
-            )
+                    "CVL Line Site & Remarks",
+                    value="",
+                    key="txt_cvl_remarks",
+                    placeholder="e.g. Right Internal Jugular CVL, line intact, no infection"
+                )
 
-            txt_sec11_others = st.text_input(
+        # ===== SECTION 11 ADDITIONAL REMARKS =====
+
+        txt_sec11_others = st.text_input(
             "Section 11 Procedures Remarks / Additional Procedure Notes",
             value="",
             key="txt_sec11_others",
             placeholder="e.g. Post-procedure chest X-ray result, lab/cytology results pending..."
         )
-            st.markdown("---")
+
+        st.markdown("---")
+
+      
+                
+                
 
      # ===== SECTION 12: RESUSCITATION STATUS =====
 
