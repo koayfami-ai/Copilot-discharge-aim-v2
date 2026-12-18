@@ -4056,10 +4056,10 @@ with tab6:
         tot_cal = round(sel_wt * num_nut_cal, 0)
         st.caption(f"⚡ Calculated Total Daily Calories: **{tot_cal} kcal/day** (*70% in first 48 hrs = {round(tot_cal*0.7,0)} kcal*)")
 
-            txt_nut_remarks = st.text_input("Nutritional Plan Remarks", value="", key="txt_nut_remarks", placeholder="e.g. Enteral feeding formula Nepro HP 200ml 4 hourly, step up as tolerated")
+        txt_nut_remarks = st.text_input("Nutritional Plan Remarks", value="", key="txt_nut_remarks", placeholder="e.g. Enteral feeding formula Nepro HP 200ml 4 hourly, step up as tolerated")
 
         st.markdown("**Swallowing Test / Speech Therapy (ST) Status:**")
-            sel_swallowing_test = st.selectbox("Swallowing Test / ST Status", ["Not Done", "Pass (Oral Diet Allowed)", "Failed / NPO / Speech Therapy Referral"], key="sel_swallowing_test")
+        sel_swallowing_test = st.selectbox("Swallowing Test / ST Status", ["Not Done", "Pass (Oral Diet Allowed)", "Failed / NPO / Speech Therapy Referral"], key="sel_swallowing_test")
 
         st.markdown("---")
 
