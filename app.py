@@ -4121,7 +4121,7 @@ with tab6:
                 key="dxt_c1_b"
             )
 
-        with c2:
+    with c2:
             dxt_c1_c = st.number_input(
                 "16.1 - 20 mmol/L",
                 min_value=0,
