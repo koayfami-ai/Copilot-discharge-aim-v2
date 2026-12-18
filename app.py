@@ -4365,16 +4365,17 @@ with col_pr2:
         )
             st.markdown("---")
 
-        # ===== SECTION 12: RESUSCITATION STATUS =====
+     # ===== SECTION 12: RESUSCITATION STATUS =====
 
-            st.subheader(
+        st.subheader(
             "📜 Section 12: Resuscitation Status Recommended by Medical Team"
         )
 
-            col_res1, col_res2 = st.columns(2)
+        col_res1, col_res2 = st.columns(2)
 
-            with col_res1:
-                sel_resus_main = st.selectbox(
+        with col_res1:
+
+            sel_resus_main = st.selectbox(
                 "Resuscitation Code Directive Recommended",
                 [
                     "Full Code",
@@ -4384,36 +4385,105 @@ with col_pr2:
                 ],
                 key="sel_resus_main"
             )
-                
-                mult_continue_tx = []
-            if sel_resus_main in ["DNAR and Comfort Care", "Intubate but no CPR"]:
-                st.markdown("**Medical Treatments to Continue (Select all that apply):**")
-                mult_continue_tx = st.multiselect("Continue Active Therapy", [
-                "Antibiotics Therapy",
-                "IV Fluids & Hydration",
-                "Enteral / Oral Feeding",
-                "Inotropes / Vasopressors Support",
-                "Renal Replacement / Dialysis",
-                "NIV / HFNC Oxygenation",
-                "Opioids / Palliative Pain Management",
-                "Palliative Care Referral"
-                ], default=["Antibiotics Therapy", "IV Fluids & Hydration", "Enteral / Oral Feeding"], key="mult_continue_tx")
-            with col_res2:
-                txt_resus_discussion = st.text_area("Family Discussion Notes & Ceiling of Care Remarks", value="", key="txt_resus_discussion", placeholder="e.g. Discussed with patient's spouse regarding prognosis. Agreed for DNAR order, continue full active medical treatment on ward.")
-            
-            txt_sec12_others = st.text_input("Section 12 Resuscitation Remarks / Additional Directives", value="", key="txt_sec12_others", placeholder="e.g. Next-of-kin contact details, surrogate decision maker notes...")
-    
-            st.markdown("---")
+
+            mult_continue_tx = []
+
+            if sel_resus_main in [
+                "DNAR and Comfort Care",
+                "Intubate but no CPR"
+            ]:
+
+                st.markdown(
+                    "**Medical Treatments to Continue (Select all that apply):**"
+                )
+
+                mult_continue_tx = st.multiselect(
+                    "Continue Active Therapy",
+                    [
+                        "Antibiotics Therapy",
+                        "IV Fluids & Hydration",
+                        "Enteral / Oral Feeding",
+                        "Inotropes / Vasopressors Support",
+                        "Renal Replacement / Dialysis",
+                        "NIV / HFNC Oxygenation",
+                        "Opioids / Palliative Pain Management",
+                        "Palliative Care Referral"
+                    ],
+                    default=[
+                        "Antibiotics Therapy",
+                        "IV Fluids & Hydration",
+                        "Enteral / Oral Feeding"
+                    ],
+                    key="mult_continue_tx"
+                )
+
+        with col_res2:
+
+            txt_resus_discussion = st.text_area(
+                "Family Discussion Notes & Ceiling of Care Remarks",
+                value="",
+                key="txt_resus_discussion",
+                placeholder="e.g. Document ceiling-of-care discussion"
+            )
+
+        txt_sec12_others = st.text_input(
+            "Section 12 Resuscitation Remarks / Additional Directives",
+            value="",
+            key="txt_sec12_others",
+            placeholder="e.g. Next-of-kin contact and additional directives"
+        )
+
+        st.markdown("---")
+
+
+    # ===== TAB 5: WARD ROUND MANAGEMENT =====
 
     with tab_w5:
-        st.subheader("🧪 Planned Repeat Investigations & Structured Management Plan")
-        st.caption("⚡ Specify planned repeat laboratory tests, imagings, and management goals before ward rounds:")
-        
-    col_plan_a, col_plan_b = st.columns(2)
+
+        st.subheader(
+            "🧪 Planned Repeat Investigations & Structured Management Plan"
+        )
+
+        st.caption(
+            "⚡ Specify planned repeat laboratory tests, "
+            "imaging and management goals before ward rounds:"
+        )
+
+        col_plan_a, col_plan_b = st.columns(2)
+
         with col_plan_a:
-            st.markdown("**🧪 Planned Repeat Laboratory Investigations**")
-            dt_plan_ix_date_1 = st.date_input("Target Date for Repeat Labs #1", value=None, format="DD/MM/YYYY", key="dt_plan_ix_date_1")
-            mult_plan_ix_1 = st.multiselect("Select Labs to Repeat #1", ["FBC", "RP (Urea / Creat / Electrolytes)", "Calcium", "Magnesium", "Phosphate", "Coagulation Profile (PT/aPTT/INR)", "LFT", "ABG", "VBG", "Lactate", "CRP", "Blood C&S", "Urine C&S", "Sputum C&S"], key="mult_plan_ix_1")
+
+            st.markdown(
+                "**🧪 Planned Repeat Laboratory Investigations**"
+            )
+
+            dt_plan_ix_date_1 = st.date_input(
+                "Target Date for Repeat Labs #1",
+                value=None,
+                format="DD/MM/YYYY",
+                key="dt_plan_ix_date_1"
+            )
+
+            mult_plan_ix_1 = st.multiselect(
+                "Select Labs to Repeat #1",
+                [
+                    "FBC",
+                    "RP (Urea / Creat / Electrolytes)",
+                    "Calcium",
+                    "Magnesium",
+                    "Phosphate",
+                    "Coagulation Profile (PT/aPTT/INR)",
+                    "LFT",
+                    "ABG",
+                    "VBG",
+                    "Lactate",
+                    "CRP",
+                    "Blood C&S",
+                    "Urine C&S",
+                    "Sputum C&S"
+                ],
+                key="mult_plan_ix_1"
+            )
 
 
             dt_plan_ix_date_2 = st.date_input("Target Date for Repeat Labs #2", value=None, format="DD/MM/YYYY", key="dt_plan_ix_date_2")
@@ -4422,27 +4492,25 @@ with col_pr2:
             st.text_input("Repeat Labs", key="txt_rpt_labs")
             st.date_input("Repeat Labs Date", key="dt_rpt_labs")
 
-           st.markdown("**🖼️ Planned Repeat Imaging**")
-        dt_plan_img_date_1 = st.date_input("Target Date for Imaging #1", value=None, format="DD/MM/YYYY", key="dt_plan_img_date_1")
-        mult_plan_img_1 = st.multiselect("Select Imaging to Obtain #1", ["CXR", "CT Brain", "CECT Thorax", "CECT TAP", "CTPA", "CECT Brain", "USG KUB", "USG Abdomen"], key="mult_plan_img_1")
+            st.markdown("**🖼️ Planned Repeat Imaging**")
+            dt_plan_img_date_1 = st.date_input("Target Date for Imaging #1", value=None, format="DD/MM/YYYY", key="dt_plan_img_date_1")
+            mult_plan_img_1 = st.multiselect("Select Imaging to Obtain #1", ["CXR", "CT Brain", "CECT Thorax", "CECT TAP", "CTPA", "CECT Brain", "USG KUB", "USG Abdomen"], key="mult_plan_img_1")
 
-        dt_plan_img_date_2 = st.date_input("Target Date for Imaging #2", value=None, format="DD/MM/YYYY", key="dt_plan_img_date_2")
-        mult_plan_img_2 = st.multiselect("Select Imaging to Obtain #2", ["CXR", "CT Brain", "CECT Thorax", "CECT TAP", "CTPA", "CECT Brain", "USG KUB", "USG Abdomen"], key="mult_plan_img_2")
-        txt_plan_img_remarks = st.text_input("Imaging Remarks / Urgency", value="", key="txt_plan_img_remarks", placeholder="e.g. Rule out pulmonary embolism, compare with prior CT")
-        st.text_input(
-            "Other Repeat Imaging",
+            dt_plan_img_date_2 = st.date_input("Target Date for Imaging #2", value=None, format="DD/MM/YYYY", key="dt_plan_img_date_2")
+            mult_plan_img_2 = st.multiselect("Select Imaging to Obtain #2", ["CXR", "CT Brain", "CECT Thorax", "CECT TAP", "CTPA", "CECT Brain", "USG KUB", "USG Abdomen"], key="mult_plan_img_2")
+            txt_plan_img_remarks = st.text_input("Imaging Remarks / Urgency", value="", key="txt_plan_img_remarks", placeholder="e.g. Rule out pulmonary embolism, compare with prior CT")
+            st.text_input("Other Repeat Imaging",
             key="txt_rpt_imaging"
             )
-        st.date_input(
+            st.date_input(
             "Repeat Imaging Date",
-            key="dt_rpt_imaging"
-        )
+            key="dt_rpt_imaging")
 
-            with col_plan_b:
-                st.markdown("### 📋 Ward Round Management Plan")
+        with col_plan_b:
+            st.markdown("### 📋 Ward Round Management Plan")
             
-        st.markdown("#### A. Acute Management Plan")
-        st.caption("1) Respiratory & Oxygenation:")
+            st.caption("1) Respiratory & Oxygenation:")
+        
         chk_prop_up = st.checkbox("Prop up patient (45 degrees)", value=True, key="chk_prop_up")
         txt_plan_resp_oxy = st.text_input("Escalate / De-escalate Oxygen Notes", value="", key="txt_plan_resp_oxy", placeholder="e.g. Keep SpO2 94-98% over weekend, wean HFNC to NC 3L/min")
         sel_resp_support_plan = st.selectbox("Special Respiratory Support Referral / Orders", ["None", "Refer for HFNC / NIV", "Intubate", "Highest HFM / HFNC / NIV", "Keep current oxygen"], key="sel_resp_support_plan")
