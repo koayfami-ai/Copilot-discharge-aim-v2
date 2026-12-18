@@ -4101,9 +4101,9 @@ with tab6:
     # ===== DXT TOP-UP CHART =====
         st.markdown("### 💉 DXT Top-Up Chart")
 
-            sel_rapid_insulin = st.selectbox("Insulin Type",["SC Actrapid","SC Novorapid"],key="sel_dxt_insulin")
+        sel_rapid_insulin = st.selectbox("Insulin Type",["SC Actrapid","SC Novorapid"],key="sel_dxt_insulin")
 
-            sel_dxt_chart = st.selectbox("Chart Type",["Chart 1","Chart 2","Custom"],key="sel_dxt_chart")
+        sel_dxt_chart = st.selectbox("Chart Type",["Chart 1","Chart 2","Custom"],key="sel_dxt_chart")
 
     
 # ===== CHART 1 =====
