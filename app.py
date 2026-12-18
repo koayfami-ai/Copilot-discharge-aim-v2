@@ -4300,8 +4300,7 @@ if chk_proc_cvl:
 
 st.markdown("---")
 
-# --- Section 12: Resuscitation Status 
-Recommended by Medical Team ---
+# --- Section 12: Resuscitation Status Recommended by Medical Team ---
         st.subheader("📜 Section 12: Resuscitation Status Recommended by Medical Team")
 
         col_res1, col_res2 = st.columns(2)
