@@ -4328,36 +4328,36 @@ with col_pr2:
 
         # ===== CENTRAL VENOUS LINE =====
 
-        chk_proc_cvl = st.checkbox(
+            chk_proc_cvl = st.checkbox(
             "Central Venous Line (CVL)",
             key="chk_proc_cvl"
         )
 
-        if chk_proc_cvl:
-            c_cin, c_cout = st.columns(2)
+            if chk_proc_cvl:
+                c_cin, c_cout = st.columns(2)
 
-            dt_cvl_in = c_cin.date_input(
+                dt_cvl_in = c_cin.date_input(
                 "Line In Date",
                 value=None,
                 format="DD/MM/YYYY",
                 key="dt_cvl_in"
             )
 
-            dt_cvl_out = c_cout.date_input(
+                dt_cvl_out = c_cout.date_input(
                 "Line Out Date",
                 value=None,
                 format="DD/MM/YYYY",
                 key="dt_cvl_out"
             )
 
-            txt_cvl_remarks = st.text_input(
+                txt_cvl_remarks = st.text_input(
                 "CVL Line Site & Remarks",
                 value="",
                 key="txt_cvl_remarks",
                 placeholder="e.g. Right Internal Jugular CVL, line intact, no infection"
             )
 
-        txt_sec11_others = st.text_input(
+            txt_sec11_others = st.text_input(
             "Section 11 Procedures Remarks / Additional Procedure Notes",
             value="",
             key="txt_sec11_others",
