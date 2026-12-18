@@ -3012,13 +3012,23 @@ with tab5:
         else: 
             st.info("No culture results recorded.")
         
+
     with tab_m2:
+
         st.subheader("💊 Pre-Admission / Home Medications Reconciliation")
-        st.caption("Record patient's home medications prior to admission and specify their status and clinical reason.")
+
+        st.caption(
+            "Record original home medications, ward dose adjustments, "
+            "withheld medications and proposed discharge changes."
+        )
 
         home_meds_list = []
         continued_home_meds = []
         withheld_home_meds = []
+
+        kiv_discharge_meds = []
+        outpatient_review_meds = []
+        discontinued_home_meds = []
 
         hm_statuses = [
             "Currently continued in ward",
@@ -3033,467 +3043,783 @@ with tab5:
             "Reduce dose in ward"
         ]
 
-        col_hm1, col_hm2 = st.columns(2)
-        with col_hm1:
-            # 1. Perindopril
-            chk_hm_perin = st.checkbox(
-                "Perindopril",
-                key="chk_hm_perin"
+        # ==========================================
+        # REUSABLE HOME MEDICATION FUNCTION
+        # ==========================================
+
+        def render_home_med(
+            label,
+            prefix,
+            chk_key,
+            dose_key,
+            stat_key,
+            reason_key,
+            dose_options,
+            freq_key=None,
+            freq_options=None
+        ):
+
+            selected = st.checkbox(
+                label,
+                key=chk_key
             )
 
-            if chk_hm_perin:
+            if not selected:
+                return
 
-                c_d, c_s = st.columns([2, 1])
+            c_d, c_s = st.columns([2, 1])
 
-                # ORIGINAL HOME DOSE
-                hm_perin_dose = c_d.selectbox(
-                    "Original Home Dose",
-                    ["4 mg OD", "2 mg OD", "6 mg OD", "8 mg OD"],
-                    key="sel_hm_perin_dose"
+            home_dose = c_d.selectbox(
+                "Original Home Dose",
+                dose_options,
+                key=dose_key
+            )
+
+            if freq_key and freq_options:
+                home_freq = c_d.selectbox(
+                    "Original Home Frequency",
+                    freq_options,
+                    key=freq_key
+                )
+                home_regimen = f"{home_dose} {home_freq}"
+            else:
+                home_regimen = home_dose
+
+            status = c_s.selectbox(
+                "Action / Status",
+                hm_statuses,
+                index=None,
+                placeholder="Select status",
+                key=stat_key
+            )
+
+            reason = st.text_input(
+                "Reason for Status Change / Notes",
+                key=reason_key,
+                placeholder="Clinical reason / dose adjustment"
+            )
+
+            original_med = f"{prefix} {home_regimen}"
+
+            # ======================================
+            # A. CURRENTLY CONTINUED IN WARD
+            # ======================================
+
+            if status == "Currently continued in ward":
+
+                action = st.selectbox(
+                    "Ward Dose Adjustment",
+                    hm_dose_actions,
+                    key=f"{chk_key}_ward_action"
                 )
 
-                # MEDICATION STATUS
-                hm_perin_stat = c_s.selectbox(
-                    "Action / Status",
-                    hm_statuses,
-                    index=None,
-                    placeholder="Select status",
-                    key="sel_hm_perin_stat"
-                )
+                if action == "Maintain same dose":
 
-                hm_perin_reason = st.text_input(
-                    "Reason for Status Change / Notes",
-                    value="",
-                    key="txt_hm_perin_reason"
-                )
+                    ward_dose = home_regimen
 
-                # Original home medication
-                med_name = f"Perindopril {hm_perin_dose}"
+                else:
 
-                # Initialise variables safely
-                hm_perin_action = None
-                actual_ward_dose = ""
+                    ward_dose = st.text_input(
+                        "New Ward Dose & Frequency",
+                        key=f"{chk_key}_ward_dose",
+                        placeholder="Enter actual prescribed ward dose"
+                    ).strip()
 
-                # ========================================
-                # A. CURRENTLY CONTINUED IN WARD
-                # ========================================
+                if ward_dose:
 
-                if hm_perin_stat == "Currently continued in ward":
+                    ward_med = f"{prefix} {ward_dose}"
 
-                    hm_perin_action = st.selectbox(
-                        "Ward Dose Adjustment",
-                        [
-                            "Maintain same dose",
-                            "Increase dose in ward",
-                            "Reduce dose in ward"
-                        ],
-                        key="sel_hm_perin_action"
+                    st.info(
+                        f"Current Ward Medication: {ward_med}"
                     )
 
-                    if hm_perin_action == "Maintain same dose":
+                    continued_home_meds.append(
+                        (
+                            ward_med,
+                            status,
+                            reason
+                        )
+                    )
 
-                        actual_ward_dose = hm_perin_dose
+                else:
+                    st.warning(
+                        "Enter the actual ward dose and frequency."
+                    )
 
+            # ======================================
+            # B. KIV RESTART ON DISCHARGE
+            # ======================================
+
+            elif status == "Withheld, KIV restart on discharge":
+
+                st.warning(
+                    "Currently withheld. "
+                    "Discharge restart requires prescriber review."
+                )
+
+                discharge_dose = st.text_input(
+                    "Proposed Discharge Dose & Frequency",
+                    key=f"{chk_key}_discharge_dose",
+                    placeholder="May differ from original home dose"
+                )
+
+                approved = st.checkbox(
+                    "Restart approved by prescriber",
+                    key=f"{chk_key}_restart_approved"
+                )
+
+                withheld_home_meds.append(
+                    (original_med, status, reason)
+                )
+
+                kiv_discharge_meds.append(
+                    (
+                        original_med,
+                        discharge_dose,
+                        approved,
+                        reason
+                    )
+                )
+
+                if approved and not discharge_dose.strip():
+                    st.error(
+                        "Enter and verify the discharge regimen "
+                        "before preparing a prescription."
+                    )
+
+            # ======================================
+            # C. WITHHELD - OUTPATIENT REVIEW
+            # ======================================
+
+            elif status == "Withheld, review later outpt":
+
+                withheld_home_meds.append(
+                    (original_med, status, reason)
+                )
+
+                outpatient_review_meds.append(
+                    (original_med, reason)
+                )
+
+                st.info(
+                    "Medication withheld pending outpatient review."
+                )
+
+            # ======================================
+            # D. DISCONTINUED
+            # ======================================
+
+            elif status == "Discontinued":
+
+                withheld_home_meds.append(
+                    (original_med, status, reason)
+                )
+
+                discontinued_home_meds.append(
+                    (original_med, reason)
+                )
+
+                st.info("Medication discontinued.")
+
+            # ======================================
+            # ORIGINAL HOME MEDICATION HISTORY
+            # ======================================
+
+            if status:
+
+                entry = f"• {original_med} — [{status}]"
+
+                if reason:
+                    entry += f" (Reason: {reason})"
+
+                home_meds_list.append(entry)
+
+            else:
+                st.warning("Select a medication status.")
+
+            st.markdown("---")
+
+
+        # ==========================================
+        # MEDICATION SELECTION
+        # ==========================================
+
+        col_hm1, col_hm2 = st.columns(2)
+
+        with col_hm1:
+
+            # 1. Perindopril
+            render_home_med(
+                "Perindopril",
+                "Perindopril",
+                "chk_hm_perin",
+                "sel_hm_perin_dose",
+                "sel_hm_perin_stat",
+                "txt_hm_perin_reason",
+                ["4 mg OD", "2 mg OD", "6 mg OD", "8 mg OD"]
+            )
+
+            # 2. Entresto
+            render_home_med(
+                "Entresto (Sacubitril / Valsartan)",
+                "Entresto (Sacubitril/Valsartan)",
+                "chk_hm_entresto",
+                "sel_hm_entresto_dose",
+                "sel_hm_entresto_stat",
+                "txt_hm_entresto_reason",
+                [
+                    "50 mg BD",
+                    "25 mg BD",
+                    "100 mg BD",
+                    "150 mg BD",
+                    "200 mg BD"
+                ]
+            )
+
+            # 3. Empagliflozin
+            render_home_med(
+                "Empagliflozin",
+                "Empagliflozin",
+                "chk_hm_empa",
+                "sel_hm_empa_dose",
+                "sel_hm_empa_stat",
+                "txt_hm_empa_reason",
+                ["10 mg OD", "12.5 mg OD", "25 mg OD"]
+            )
+
+            # 4. Dapagliflozin
+            render_home_med(
+                "Dapagliflozin",
+                "Dapagliflozin",
+                "chk_hm_dapa",
+                "sel_hm_dapa_dose",
+                "sel_hm_dapa_stat",
+                "txt_hm_dapa_reason",
+                ["10 mg OD"]
+            )
+
+            # 5. Atorvastatin
+            render_home_med(
+                "Atorvastatin",
+                "Atorvastatin",
+                "chk_hm_atorva",
+                "sel_hm_atorva_dose",
+                "sel_hm_atorva_stat",
+                "txt_hm_atorva_reason",
+                [
+                    "40 mg OD",
+                    "10 mg OD",
+                    "20 mg OD",
+                    "80 mg OD"
+                ]
+            )
+
+            # 6. Metformin
+            render_home_med(
+                "Metformin",
+                "Metformin",
+                "chk_hm_metformin",
+                "sel_hm_metformin_dose",
+                "sel_hm_metformin_stat",
+                "txt_hm_metformin_reason",
+                [
+                    "500 mg BD",
+                    "1 g BD",
+                    "500 mg TDS",
+                    "850 mg BD",
+                    "1 g TDS",
+                    "500 mg OD",
+                    "1 g OD"
+                ]
+            )
+
+            # 7. Gliclazide MR
+            render_home_med(
+                "Gliclazide MR",
+                "Gliclazide MR",
+                "chk_hm_glic_mr",
+                "sel_hm_glic_mr_dose",
+                "sel_hm_glic_mr_stat",
+                "txt_hm_glic_mr_reason",
+                [
+                    "30 mg OD",
+                    "60 mg OD",
+                    "90 mg OD",
+                    "120 mg OD"
+                ]
+            )
+
+        with col_hm2:
+
+            # 8. Gliclazide Standard
+            render_home_med(
+                "Gliclazide (Standard)",
+                "Gliclazide",
+                "chk_hm_glic_std",
+                "sel_hm_glic_std_dose",
+                "sel_hm_glic_std_stat",
+                "txt_hm_glic_std_reason",
+                ["40 mg", "80 mg", "120 mg", "160 mg"],
+                "sel_hm_glic_std_freq",
+                ["OD", "BD"]
+            )
+
+            # 9. Glyprin
+            render_home_med(
+                "Glyprin (Aspirin)",
+                "Glyprin (Aspirin)",
+                "chk_hm_glyprin",
+                "sel_hm_glyprin_dose",
+                "sel_hm_glyprin_stat",
+                "txt_hm_glyprin_reason",
+                ["100 mg OD"]
+            )
+
+            # 10. Spironolactone
+            render_home_med(
+                "Spironolactone",
+                "Spironolactone",
+                "chk_hm_spiro",
+                "sel_hm_spiro_dose",
+                "sel_hm_spiro_stat",
+                "txt_hm_spiro_reason",
+                [
+                    "25 mg",
+                    "12.5 mg",
+                    "37.5 mg",
+                    "50 mg",
+                    "75 mg",
+                    "100 mg"
+                ],
+                "sel_hm_spiro_freq",
+                ["OD", "BD"]
+            )
+
+            # 11. Frusemide
+            render_home_med(
+                "Frusemide",
+                "Frusemide",
+                "chk_hm_fruse",
+                "sel_hm_fruse_dose",
+                "sel_hm_fruse_stat",
+                "txt_hm_fruse_reason",
+                ["40 mg", "20 mg", "60 mg", "80 mg"],
+                "sel_hm_fruse_freq",
+                ["OD", "BD", "TDS", "QID"]
+            )
+
+            # 12. Amlodipine
+            render_home_med(
+                "Amlodipine",
+                "Amlodipine",
+                "chk_hm_amlo",
+                "sel_hm_amlo_dose",
+                "sel_hm_amlo_stat",
+                "txt_hm_amlo_reason",
+                ["10 mg OD", "5 mg OD"]
+            )
+
+            # 13. Felodipine
+            render_home_med(
+                "Felodipine",
+                "Felodipine",
+                "chk_hm_felodipine",
+                "sel_hm_felod_dose",
+                "sel_hm_felod_stat",
+                "txt_hm_felod_reason",
+                ["5 mg", "10 mg"],
+                "sel_hm_felod_freq",
+                ["OD", "BD"]
+            )
+
+            # 14. Bisoprolol
+            render_home_med(
+                "Bisoprolol",
+                "Bisoprolol",
+                "chk_hm_biso",
+                "sel_hm_biso_dose",
+                "sel_hm_biso_stat",
+                "txt_hm_biso_reason",
+                [
+                    "2.5 mg OD",
+                    "1.25 mg OD",
+                    "3.75 mg OD",
+                    "5 mg OD",
+                    "7.5 mg OD",
+                    "10 mg OD"
+                ]
+            )
+
+
+        # ==========================================
+        # 15. SUBCUTANEOUS INSULIN
+        # ==========================================
+
+        st.markdown("#### Subcutaneous Insulin")
+
+        chk_hm_ins = st.checkbox(
+            "Subcutaneous Insulin",
+            key="chk_hm_ins"
+        )
+
+        if chk_hm_ins:
+
+            insulin_types = [
+                "SC Actrapid",
+                "SC NovoRapid",
+                "SC Insulatard",
+                "SC Mixtard",
+                "SC Glargine / Lantus",
+                "SC Humalog",
+                "SC Levemir"
+            ]
+
+            insulin_freq = [
+                "TDS", "BD", "ON", "OD", "QID"
+            ]
+
+            st.caption("Original Home Insulin Regimen")
+
+            c1, c2, c3 = st.columns([1.5, 1, 1])
+
+            ins_t1 = c1.selectbox(
+                "Insulin Type #1",
+                insulin_types,
+                key="sel_hm_ins_t1"
+            )
+
+            ins_d1 = c2.text_input(
+                "Dose #1",
+                key="txt_hm_ins_d1",
+                placeholder="e.g. 8 units"
+            )
+
+            ins_f1 = c3.selectbox(
+                "Frequency #1",
+                insulin_freq,
+                key="sel_hm_ins_f1"
+            )
+
+            c1, c2, c3 = st.columns([1.5, 1, 1])
+
+            ins_t2 = c1.selectbox(
+                "Insulin Type #2 (Optional)",
+                ["None"] + insulin_types,
+                key="sel_hm_ins_t2"
+            )
+
+            ins_d2 = c2.text_input(
+                "Dose #2",
+                key="txt_hm_ins_d2"
+            )
+
+            ins_f2 = c3.selectbox(
+                "Frequency #2",
+                insulin_freq,
+                key="sel_hm_ins_f2"
+            )
+
+            ins_status = st.selectbox(
+                "Insulin Medication Status",
+                hm_statuses,
+                index=None,
+                placeholder="Select status",
+                key="sel_hm_ins_stat"
+            )
+
+            ins_reason = st.text_input(
+                "Reason for Insulin Status Change",
+                key="txt_hm_ins_reason"
+            )
+
+            insulin_parts = []
+
+            if ins_d1.strip():
+                insulin_parts.append(
+                    f"{ins_t1} {ins_d1.strip()} {ins_f1}"
+                )
+
+            if ins_t2 != "None" and ins_d2.strip():
+                insulin_parts.append(
+                    f"{ins_t2} {ins_d2.strip()} {ins_f2}"
+                )
+
+            original_insulin = (
+                " + ".join(insulin_parts)
+                if insulin_parts
+                else ""
+            )
+
+            if not original_insulin:
+                st.warning("Enter the original insulin regimen.")
+
+            if ins_status and original_insulin:
+
+                home_meds_list.append(
+                    f"• {original_insulin} — [{ins_status}]"
+                )
+
+            if ins_status == "Currently continued in ward":
+
+                ins_action = st.selectbox(
+                    "Ward Insulin Dose Adjustment",
+                    hm_dose_actions,
+                    key="chk_hm_ins_ward_action"
+                )
+
+                if ins_action == "Maintain same dose":
+                    ward_insulin = original_insulin
+                else:
+                    ward_insulin = st.text_area(
+                        "Actual Ward Insulin Regimen",
+                        key="chk_hm_ins_ward_dose",
+                        placeholder="Enter full insulin type, dose and timing"
+                    ).strip()
+
+                if ward_insulin:
+                    continued_home_meds.append(
+                        (
+                            ward_insulin,
+                            ins_status,
+                            ins_reason
+                        )
+                    )
+
+                    st.info(
+                        f"Current Ward Insulin: {ward_insulin}"
+                    )
+                else:
+                    st.warning("Ward insulin regimen not recorded.")
+
+            elif ins_status == "Withheld, KIV restart on discharge":
+
+                discharge_insulin = st.text_area(
+                    "Proposed Discharge Insulin Regimen",
+                    key="chk_hm_ins_discharge_dose"
+                )
+
+                approved_insulin = st.checkbox(
+                    "Insulin restart approved by prescriber",
+                    key="chk_hm_ins_restart_approved"
+                )
+
+                withheld_home_meds.append(
+                    (original_insulin, ins_status, ins_reason)
+                )
+
+                kiv_discharge_meds.append(
+                    (
+                        original_insulin,
+                        discharge_insulin,
+                        approved_insulin,
+                        ins_reason
+                    )
+                )
+
+            elif ins_status in [
+                "Withheld, review later outpt",
+                "Discontinued"
+            ]:
+
+                withheld_home_meds.append(
+                    (original_insulin, ins_status, ins_reason)
+                )
+
+                if ins_status == "Discontinued":
+                    discontinued_home_meds.append(
+                        (original_insulin, ins_reason)
+                    )
+                else:
+                    outpatient_review_meds.append(
+                        (original_insulin, ins_reason)
+                    )
+
+
+        # ==========================================
+        # 16. OTHER HOME MEDICATIONS
+        # ==========================================
+
+        st.markdown("#### Other Pre-Admission Medications")
+
+        chk_hm_custom = st.checkbox(
+            "Other Pre-Admission Home Medications",
+            key="chk_hm_custom"
+        )
+
+        if chk_hm_custom:
+
+            custom_name = st.text_input(
+                "Original Medication & Dose Details",
+                key="txt_hm_custom_name",
+                placeholder="e.g. Symbicort 160/4.5 2 puffs BD"
+            )
+
+            custom_status = st.selectbox(
+                "Action / Status",
+                hm_statuses,
+                index=None,
+                placeholder="Select status",
+                key="sel_hm_custom_stat"
+            )
+
+            custom_reason = st.text_input(
+                "Reason for Status Change",
+                key="txt_hm_custom_reason"
+            )
+
+            if custom_name.strip() and custom_status:
+
+                home_meds_list.append(
+                    f"• {custom_name} — [{custom_status}]"
+                )
+
+                if custom_status == "Currently continued in ward":
+
+                    custom_action = st.selectbox(
+                        "Ward Dose Adjustment",
+                        hm_dose_actions,
+                        key="chk_hm_custom_ward_action"
+                    )
+
+                    if custom_action == "Maintain same dose":
+                        custom_ward = custom_name
                     else:
-
-                        actual_ward_dose = st.text_input(
-                            "New Ward Dose & Frequency",
-                            key="txt_hm_perin_ward_dose",
-                            placeholder="e.g. 6 mg OD"
-                        ).strip()
-
-                    if actual_ward_dose:
-
-                        ward_med_name = (
-                            f"Perindopril {actual_ward_dose}"
+                        custom_ward = st.text_input(
+                            "Actual Ward Medication & Dose",
+                            key="chk_hm_custom_ward_dose"
                         )
 
-                        st.info(
-                            f"Current Ward Prescription: "
-                            f"{ward_med_name}"
-                        )
-
+                    if custom_ward.strip():
                         continued_home_meds.append(
                             (
-                                ward_med_name,
-                                hm_perin_stat,
-                                hm_perin_reason
+                                custom_ward,
+                                custom_status,
+                                custom_reason
                             )
                         )
 
-                    else:
-
-                        st.warning(
-                            "Please enter the current ward dose."
-                        )
-
-                # ========================================
-                # B. WITHHELD - KIV DISCHARGE RESTART
-                # ========================================
-
-                elif hm_perin_stat == "Withheld, KIV restart on discharge":
-
-                    st.warning(
-                        "Currently withheld. "
-                        "Restart requires prescriber review."
-                    )
-
-                    st.text_input(
-                        "Proposed Discharge Dose & Frequency",
-                        key="txt_hm_perin_discharge_dose",
-                        placeholder="Enter proposed discharge dose"
-                    )
-
-                    st.checkbox(
-                        "Discharge restart approved by prescriber",
-                        key="chk_hm_perin_restart_approved"
-                    )
-
+                else:
                     withheld_home_meds.append(
                         (
-                            med_name,
-                            hm_perin_stat,
-                            hm_perin_reason
+                            custom_name,
+                            custom_status,
+                            custom_reason
                         )
                     )
 
-                # ========================================
-                # C. WITHHELD - OUTPATIENT REVIEW
-                # ========================================
+                    if custom_status == "Withheld, KIV restart on discharge":
 
-                elif hm_perin_stat == "Withheld, review later outpt":
-
-                    withheld_home_meds.append(
-                        (
-                            med_name,
-                            hm_perin_stat,
-                            hm_perin_reason
-                        )
-                    )
-
-                    st.info(
-                        "Medication withheld. "
-                        "For outpatient review."
-                    )
-
-                # ========================================
-                # D. DISCONTINUED
-                # ========================================
-
-                elif hm_perin_stat == "Discontinued":
-
-                    withheld_home_meds.append(
-                        (
-                            med_name,
-                            hm_perin_stat,
-                            hm_perin_reason
-                        )
-                    )
-
-                    st.info(
-                        "Medication discontinued."
-                    )
-
-                # ========================================
-                # E. ORIGINAL HOME MEDICATION RECORD
-                # ========================================
-
-                if hm_perin_stat:
-
-                    entry_str = (
-                        f"• {med_name} — [{hm_perin_stat}]"
-                    )
-
-                    if hm_perin_reason:
-                        entry_str += (
-                            f" (Reason: {hm_perin_reason})"
+                        custom_discharge = st.text_input(
+                            "Proposed Discharge Medication & Dose",
+                            key="chk_hm_custom_discharge_dose"
                         )
 
-                    home_meds_list.append(entry_str)
+                        custom_approved = st.checkbox(
+                            "Restart approved by prescriber",
+                            key="chk_hm_custom_restart_approved"
+                        )
 
-                else:
+                        kiv_discharge_meds.append(
+                            (
+                                custom_name,
+                                custom_discharge,
+                                custom_approved,
+                                custom_reason
+                            )
+                        )
 
-                    st.warning(
-                        "Select a medication status."
-                    )
+                    elif custom_status == "Withheld, review later outpt":
+                        outpatient_review_meds.append(
+                            (custom_name, custom_reason)
+                        )
+
+                    elif custom_status == "Discontinued":
+                        discontinued_home_meds.append(
+                            (custom_name, custom_reason)
+                        )
 
 
-                    
-            # 2. Entresto (Sacubitril / Valsartan)
-            chk_hm_entresto = st.checkbox("Entresto (Sacubitril / Valsartan)", key="chk_hm_entresto")
-            if chk_hm_entresto:
-                c_d, c_s = st.columns([2, 1])
-                hm_entresto_dose = c_d.selectbox("Dose", ["50 mg BD", "25 mg BD", "100 mg BD", "150 mg BD", "200 mg BD"], key="sel_hm_entresto_dose")
-                hm_entresto_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_entresto_stat")
-                hm_entresto_reason = st.text_input("Reason for Status Change / Notes", value="", key="txt_hm_entresto_reason", placeholder="e.g. Reason for change / withholding")
-                med_name = f"Entresto (Sacubitril/Valsartan) {hm_entresto_dose}"
-                entry_str = f"• {med_name} — [{hm_entresto_stat}]" + (f" (Reason: {hm_entresto_reason})" if hm_entresto_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_entresto_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((med_name, hm_entresto_stat, hm_entresto_reason))
-                else:
-                    withheld_home_meds.append((med_name, hm_entresto_stat, hm_entresto_reason))
+        # ==========================================
+        # LIVE MEDICATION RECONCILIATION PREVIEW
+        # ==========================================
 
-            # 3. Empagliflozin
-            chk_hm_empa = st.checkbox("Empagliflozin", key="chk_hm_empa")
-            if chk_hm_empa:
-                c_d, c_s = st.columns([2, 1])
-                hm_empa_dose = c_d.selectbox("Dose", ["10 mg OD", "12.5 mg OD", "25 mg OD"], key="sel_hm_empa_dose")
-                hm_empa_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_empa_stat")
-                hm_empa_reason = st.text_input("Reason for Status Change / Notes", value="", key="txt_hm_empa_reason", placeholder="e.g. Reason for change / withholding")
-                med_name = f"Empagliflozin {hm_empa_dose}"
-                entry_str = f"• {med_name} — [{hm_empa_stat}]" + (f" (Reason: {hm_empa_reason})" if hm_empa_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_empa_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((med_name, hm_empa_stat, hm_empa_reason))
-                else:
-                    withheld_home_meds.append((med_name, hm_empa_stat, hm_empa_reason))
-
-            # 4. Dapagliflozin
-            chk_hm_dapa = st.checkbox("Dapagliflozin", key="chk_hm_dapa")
-            if chk_hm_dapa:
-                c_d, c_s = st.columns([2, 1])
-                hm_dapa_dose = c_d.selectbox("Dose", ["10 mg OD"], key="sel_hm_dapa_dose")
-                hm_dapa_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_dapa_stat")
-                hm_dapa_reason = st.text_input("Reason for Status Change / Notes", value="", key="txt_hm_dapa_reason", placeholder="e.g. Reason for change / withholding")
-                med_name = f"Dapagliflozin {hm_dapa_dose}"
-                entry_str = f"• {med_name} — [{hm_dapa_stat}]" + (f" (Reason: {hm_dapa_reason})" if hm_dapa_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_dapa_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((med_name, hm_dapa_stat, hm_dapa_reason))
-                else:
-                    withheld_home_meds.append((med_name, hm_dapa_stat, hm_dapa_reason))
-
-            # 5. Atorvastatin
-            chk_hm_atorva = st.checkbox("Atorvastatin", key="chk_hm_atorva")
-            if chk_hm_atorva:
-                c_d, c_s = st.columns([2, 1])
-                hm_atorva_dose = c_d.selectbox("Dose", ["40 mg OD", "10 mg OD", "20 mg OD", "80 mg OD"], key="sel_hm_atorva_dose")
-                hm_atorva_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_atorva_stat")
-                hm_atorva_reason = st.text_input("Reason for Status Change / Notes", value="", key="txt_hm_atorva_reason", placeholder="e.g. Reason for change / withholding")
-                med_name = f"Atorvastatin {hm_atorva_dose}"
-                entry_str = f"• {med_name} — [{hm_atorva_stat}]" + (f" (Reason: {hm_atorva_reason})" if hm_atorva_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_atorva_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((med_name, hm_atorva_stat, hm_atorva_reason))
-                else:
-                    withheld_home_meds.append((med_name, hm_atorva_stat, hm_atorva_reason))
-
-            # 6. Metformin
-            chk_hm_metformin = st.checkbox("Metformin", key="chk_hm_metformin")
-            if chk_hm_metformin:
-                c_d, c_s = st.columns([2, 1])
-                hm_metformin_dose = c_d.selectbox("Dose", ["500 mg BD", "1 g BD", "500 mg TDS", "850 mg BD", "1 g TDS", "500 mg OD", "1 g OD"], key="sel_hm_metformin_dose")
-                hm_metformin_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_metformin_stat")
-                hm_metformin_reason = st.text_input("Reason for Status Change / Notes", value="", key="txt_hm_metformin_reason", placeholder="e.g. Reason for change / withholding")
-                med_name = f"Metformin {hm_metformin_dose}"
-                entry_str = f"• {med_name} — [{hm_metformin_stat}]" + (f" (Reason: {hm_metformin_reason})" if hm_metformin_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_metformin_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((med_name, hm_metformin_stat, hm_metformin_reason))
-                else:
-                    withheld_home_meds.append((med_name, hm_metformin_stat, hm_metformin_reason))
-
-            # 7. SC Insulin
-            chk_hm_ins = st.checkbox("Subcutaneous Insulin", key="chk_hm_ins")
-            if chk_hm_ins:
-                st.caption("Configure Subcutaneous Insulin Regimen (Supports Dual / Basal-Bolus combination):")
-                ins_types_options = ["SC Actrapid", "SC NovoRapid", "SC Insulatard", "SC Mixtard", "SC Glargine / Lantus", "SC Humalog", "SC Levemir"]
-                ins_freq_options = ["TDS", "BD", "ON", "OD", "QID"]
-
-                c_reg1, c_d1, c_f1 = st.columns([1.5, 1, 1])
-                hm_ins_t1 = c_reg1.selectbox("Type #1", ins_types_options, index=0, key="sel_hm_ins_t1")
-                hm_ins_d1 = c_d1.text_input("Dose #1", value="", key="txt_hm_ins_d1")
-                hm_ins_f1 = c_f1.selectbox("Freq #1", ins_freq_options, index=0, key="sel_hm_ins_f1")
-
-                c_reg2, c_d2, c_f2 = st.columns([1.5, 1, 1])
-                hm_ins_t2 = c_reg2.selectbox("Type #2 (Optional)", ["None"] + ins_types_options, index=3, key="sel_hm_ins_t2")
-                hm_ins_d2 = c_d2.text_input("Dose #2", value="10u" if hm_ins_t2 != "None" else "", key="txt_hm_ins_d2")
-                hm_ins_f2 = c_f2.selectbox("Freq #2", ins_freq_options, index=2, key="sel_hm_ins_f2")
-
-                c_s, c_r = st.columns([1.5, 2.5])
-                hm_ins_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_ins_stat")
-                hm_ins_reason = c_r.text_input("Reason for Status Change / Notes", value="", key="txt_hm_ins_reason", placeholder="e.g. Dose adjusted for glycemic control")
-
-                m_str = f"{hm_ins_t1} {hm_ins_d1} {hm_ins_f1}"
-                if hm_ins_t2 and hm_ins_t2 != "None" and hm_ins_d2.strip():
-                    m_str += f" + {hm_ins_t2} {hm_ins_d2} {hm_ins_f2}"
-                med_name = f"SC Insulin ({m_str})"
-                entry_str = f"• {med_name} — [{hm_ins_stat}]" + (f" (Reason: {hm_ins_reason})" if hm_ins_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_ins_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((med_name, hm_ins_stat, hm_ins_reason))
-                else:
-                    withheld_home_meds.append((med_name, hm_ins_stat, hm_ins_reason))
-
-            # 8. Gliclazide MR
-            chk_hm_glic_mr = st.checkbox("Gliclazide MR", key="chk_hm_glic_mr")
-            if chk_hm_glic_mr:
-                c_d, c_s = st.columns([2, 1])
-                hm_glic_mr_dose = c_d.selectbox("Dose", ["30 mg OD", "60 mg OD", "90 mg OD", "120 mg OD"], key="sel_hm_glic_mr_dose")
-                hm_glic_mr_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_glic_mr_stat")
-                hm_glic_mr_reason = st.text_input("Reason for Status Change / Notes", value="", key="txt_hm_glic_mr_reason", placeholder="e.g. Reason for change / withholding")
-                med_name = f"Gliclazide MR {hm_glic_mr_dose}"
-                entry_str = f"• {med_name} — [{hm_glic_mr_stat}]" + (f" (Reason: {hm_glic_mr_reason})" if hm_glic_mr_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_glic_mr_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((med_name, hm_glic_mr_stat, hm_glic_mr_reason))
-                else:
-                    withheld_home_meds.append((med_name, hm_glic_mr_stat, hm_glic_mr_reason))
-
-        with col_hm2:
-            # 9. Gliclazide (Standard)
-            chk_hm_glic_std = st.checkbox("Gliclazide (Standard)", key="chk_hm_glic_std")
-            if chk_hm_glic_std:
-                c_d, c_f, c_s = st.columns([1, 1, 1])
-                hm_glic_std_dose = c_d.selectbox("Dose", ["40 mg", "80 mg", "120 mg", "160 mg"], key="sel_hm_glic_std_dose")
-                hm_glic_std_freq = c_f.selectbox("Freq", ["OD", "BD"], key="sel_hm_glic_std_freq")
-                hm_glic_std_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_glic_std_stat")
-                hm_glic_std_reason = st.text_input("Reason for Status Change / Notes", value="", key="txt_hm_glic_std_reason", placeholder="e.g. Reason for change / withholding")
-                med_name = f"Gliclazide {hm_glic_std_dose} {hm_glic_std_freq}"
-                entry_str = f"• {med_name} — [{hm_glic_std_stat}]" + (f" (Reason: {hm_glic_std_reason})" if hm_glic_std_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_glic_std_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((med_name, hm_glic_std_stat, hm_glic_std_reason))
-                else:
-                    withheld_home_meds.append((med_name, hm_glic_std_stat, hm_glic_std_reason))
-
-            # 10. Glyprin (Aspirin)
-            chk_hm_glyprin = st.checkbox("Glyprin (Aspirin)", key="chk_hm_glyprin")
-            if chk_hm_glyprin:
-                c_d, c_s = st.columns([2, 1])
-                hm_glyprin_dose = c_d.selectbox("Dose", ["100 mg OD"], key="sel_hm_glyprin_dose")
-                hm_glyprin_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_glyprin_stat")
-                hm_glyprin_reason = st.text_input("Reason for Status Change / Notes", value="", key="txt_hm_glyprin_reason", placeholder="e.g. Reason for change / withholding")
-                med_name = f"Glyprin (Aspirin) {hm_glyprin_dose}"
-                entry_str = f"• {med_name} — [{hm_glyprin_stat}]" + (f" (Reason: {hm_glyprin_reason})" if hm_glyprin_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_glyprin_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((med_name, hm_glyprin_stat, hm_glyprin_reason))
-                else:
-                    withheld_home_meds.append((med_name, hm_glyprin_stat, hm_glyprin_reason))
-
-            # 11. Spironolactone
-            chk_hm_spiro = st.checkbox("Spironolactone", key="chk_hm_spiro")
-            if chk_hm_spiro:
-                c_d, c_f, c_s = st.columns([1, 1, 1])
-                hm_spiro_dose = c_d.selectbox("Dose", ["25 mg", "12.5 mg", "37.5 mg", "50 mg", "75 mg", "100 mg"], key="sel_hm_spiro_dose")
-                hm_spiro_freq = c_f.selectbox("Freq", ["OD", "BD"], key="sel_hm_spiro_freq")
-                hm_spiro_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_spiro_stat")
-                hm_spiro_reason = st.text_input("Reason for Status Change / Notes", value="", key="txt_hm_spiro_reason", placeholder="e.g. Reason for change / withholding")
-                med_name = f"Spironolactone {hm_spiro_dose} {hm_spiro_freq}"
-                entry_str = f"• {med_name} — [{hm_spiro_stat}]" + (f" (Reason: {hm_spiro_reason})" if hm_spiro_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_spiro_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((med_name, hm_spiro_stat, hm_spiro_reason))
-                else:
-                    withheld_home_meds.append((med_name, hm_spiro_stat, hm_spiro_reason))
-
-            # 12. Frusemide
-            chk_hm_fruse = st.checkbox("Frusemide", key="chk_hm_fruse")
-            if chk_hm_fruse:
-                c_d, c_f, c_s = st.columns([1, 1, 1])
-                hm_fruse_dose = c_d.selectbox("Dose", ["40 mg", "20 mg", "60 mg", "80 mg"], key="sel_hm_fruse_dose")
-                hm_fruse_freq = c_f.selectbox("Freq", ["OD", "BD", "TDS", "QID"], key="sel_hm_fruse_freq")
-                hm_fruse_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_fruse_stat")
-                hm_fruse_reason = st.text_input("Reason for Status Change / Notes", value="", key="txt_hm_fruse_reason", placeholder="e.g. Reason for change / withholding")
-                med_name = f"Frusemide {hm_fruse_dose} {hm_fruse_freq}"
-                entry_str = f"• {med_name} — [{hm_fruse_stat}]" + (f" (Reason: {hm_fruse_reason})" if hm_fruse_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_fruse_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((med_name, hm_fruse_stat, hm_fruse_reason))
-                else:
-                    withheld_home_meds.append((med_name, hm_fruse_stat, hm_fruse_reason))
-
-            # 13. Amlodipine
-            chk_hm_amlo = st.checkbox("Amlodipine", key="chk_hm_amlo")
-            if chk_hm_amlo:
-                c_d, c_s = st.columns([2, 1])
-                hm_amlo_dose = c_d.selectbox("Dose", ["10 mg OD", "5 mg OD"], key="sel_hm_amlo_dose")
-                hm_amlo_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_amlo_stat")
-                hm_amlo_reason = st.text_input("Reason for Status Change / Notes", value="", key="txt_hm_amlo_reason", placeholder="e.g. Reason for change / withholding")
-                med_name = f"Amlodipine {hm_amlo_dose}"
-                entry_str = f"• {med_name} — [{hm_amlo_stat}]" + (f" (Reason: {hm_amlo_reason})" if hm_amlo_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_amlo_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((med_name, hm_amlo_stat, hm_amlo_reason))
-                else:
-                    withheld_home_meds.append((med_name, hm_amlo_stat, hm_amlo_reason))
-
-            # 14. Felodipine
-            chk_hm_felodipine = st.checkbox("Felodipine", key="chk_hm_felodipine")
-            if chk_hm_felodipine:
-                c_d, c_f, c_s = st.columns([1, 1, 1])
-                hm_felod_dose = c_d.selectbox("Dose", ["5 mg", "10 mg"], key="sel_hm_felod_dose")
-                hm_felod_freq = c_f.selectbox("Freq", ["OD", "BD"], key="sel_hm_felod_freq")
-                hm_felod_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_felod_stat")
-                hm_felod_reason = st.text_input("Reason for Status Change / Notes", value="", key="txt_hm_felod_reason", placeholder="e.g. Reason for change / withholding")
-                med_name = f"Felodipine {hm_felod_dose} {hm_felod_freq}"
-                entry_str = f"• {med_name} — [{hm_felod_stat}]" + (f" (Reason: {hm_felod_reason})" if hm_felod_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_felod_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((med_name, hm_felod_stat, hm_felod_reason))
-                else:
-                    withheld_home_meds.append((med_name, hm_felod_stat, hm_felod_reason))
-
-            # 15. Bisoprolol
-            chk_hm_biso = st.checkbox("Bisoprolol", key="chk_hm_biso")
-            if chk_hm_biso:
-                c_d, c_s = st.columns([2, 1])
-                hm_biso_dose = c_d.selectbox("Dose", ["2.5 mg OD", "1.25 mg OD", "3.75 mg OD", "5 mg OD", "7.5 mg OD", "10 mg OD"], key="sel_hm_biso_dose")
-                hm_biso_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_biso_stat")
-                hm_biso_reason = st.text_input("Reason for Status Change / Notes", value="", key="txt_hm_biso_reason", placeholder="e.g. Reason for change / withholding")
-                med_name = f"Bisoprolol {hm_biso_dose}"
-                entry_str = f"• {med_name} — [{hm_biso_stat}]" + (f" (Reason: {hm_biso_reason})" if hm_biso_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_biso_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((med_name, hm_biso_stat, hm_biso_reason))
-                else:
-                    withheld_home_meds.append((med_name, hm_biso_stat, hm_biso_reason))
-
-        # 16. Custom Home Meds
-        chk_hm_custom = st.checkbox("Other Pre-Admission Home Medications", key="chk_hm_custom")
-        if chk_hm_custom:
-            c_d, c_s = st.columns([2, 1])
-            hm_custom_name = c_d.text_input("Medication & Dose Details", value="", key="txt_hm_custom_name", placeholder="e.g. Symbicort Turbuhaler 160/4.5 2 puffs BD")
-            hm_custom_stat = c_s.selectbox("Action / Status", hm_statuses, key="sel_hm_custom_stat")
-            hm_custom_reason = st.text_input("Reason for Status Change / Notes", value="", key="txt_hm_custom_reason")
-            if hm_custom_name:
-                entry_str = f"• {hm_custom_name} — [{hm_custom_stat}]" + (f" (Reason: {hm_custom_reason})" if hm_custom_reason else "")
-                home_meds_list.append(entry_str)
-                if hm_custom_stat in ["Continue in ward and discharge", "Withheld and restart on discharge", "Reduce", "Increase"]:
-                    continued_home_meds.append((hm_custom_name, hm_custom_stat, hm_custom_reason))
-                else:
-                    withheld_home_meds.append((hm_custom_name, hm_custom_stat, hm_custom_reason))
-
-        # Live Preview Box
         if home_meds_list:
-            with st.expander("📋 Live Pre-Admission Medications Reconciliation Preview", expanded=True):
-                st.markdown("**Master Reconciliation List:**")
-                for hline in home_meds_list:
-                    st.markdown(hline)
-                st.markdown("---\n**Group A: Active / Continued / Restarted Home Meds:**")
+
+            with st.expander(
+                "📋 Live Pre-Admission Medications Reconciliation Preview",
+                expanded=True
+            ):
+
+                st.markdown("**Original Home Medications:**")
+
+                for item in home_meds_list:
+                    st.markdown(item)
+
+                st.markdown("---")
+
+                st.markdown(
+                    "**Current Ward Medications:**"
+                )
+
                 if continued_home_meds:
-                    for name, stat, reason in continued_home_meds:
-                        r_str = f" *(Reason: {reason})*" if reason else ""
-                        st.markdown(f"• {name} — **[{stat}]**{r_str}")
+
+                    for name, status, reason in continued_home_meds:
+
+                        st.markdown(
+                            f"• {name} [{status}]"
+                        )
+
                 else:
-                    st.markdown("• *Nil home medications continued/restarted.*")
-                st.markdown("**Pre-Admission Meds Withheld / Discontinued / Off:**")
-                if withheld_home_meds:
-                    for name, stat, reason in withheld_home_meds:
-                        r_str = f" *(Reason: {reason})*" if reason else ""
-                        st.markdown(f"• {name} — **[{stat}]**{r_str}")
-                else:
-                    st.markdown("• *Nil home medications withheld/discontinued.*")
+                    st.caption("No continued ward medications recorded.")
+
+                st.markdown("---")
+
+                st.markdown("**KIV Restart on Discharge:**")
+
+                for name, proposed, approved, reason in kiv_discharge_meds:
+
+                    approval_text = (
+                        "Approved for prescription review"
+                        if approved and str(proposed).strip()
+                        else "Pending prescription decision"
+                    )
+
+                    st.markdown(
+                        f"• {name}: "
+                        f"Proposed discharge regimen: "
+                        f"{proposed or 'Not recorded'} "
+                        f"[{approval_text}]"
+                    )
+
+                st.markdown("---")
+
+                st.markdown("**Withheld for Outpatient Review:**")
+
+                for name, reason in outpatient_review_meds:
+                    st.markdown(
+                        f"• {name}"
+                    )
+
+                st.markdown("**Discontinued:**")
+
+                for name, reason in discontinued_home_meds:
+                    st.markdown(
+                        f"• {name}"
+                    )
+
+        # Store reconciliation data separately from widget keys
+        st.session_state["home_med_reconciliation"] = {
+            "home_meds_list": home_meds_list.copy(),
+            "continued_home_meds": continued_home_meds.copy(),
+            "withheld_home_meds": withheld_home_meds.copy(),
+            "kiv_discharge_meds": kiv_discharge_meds.copy(),
+            "outpatient_review_meds": outpatient_review_meds.copy(),
+            "discontinued_home_meds": discontinued_home_meds.copy()
+        }
+
+        st.markdown("---")
+
         
-        st.markdown("---")
-        st.markdown("---")
-
-
-        st.markdown("---")
-        st.markdown("---")
-
         inmed_list = []
         
         st.markdown("#### 💉 Inpatient IV & Injectable Medications")
