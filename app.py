@@ -4100,7 +4100,7 @@ with tab6:
 # ===== CHART 1 =====
     if sel_dxt_chart == "Chart 1":
 
-            st.markdown("#### Chart 1")
+        st.markdown("#### Chart 1")
 
     c1, c2 = st.columns(2)
 
