@@ -4539,7 +4539,6 @@ if sel_dialysis_needed == "Yes":
     # ===== TAB 5: WARD ROUND MANAGEMENT =====
 
     with tab_w5:
-
         st.subheader(
             "🧪 Planned Repeat Investigations & Structured Management Plan"
         )
