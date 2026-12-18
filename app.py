@@ -4255,33 +4255,119 @@ if sel_dialysis_needed == "Yes":
 
         st.markdown("---")
 
-        # --- Section 11: Inpatient Invasive & Bedside Procedures ---
-st.subheader("💉 Section 11: Inpatient Invasive & Bedside Procedures")
-col_pr1, col_pr2 = st.columns(2)
-with col_pr1:
-    chk_proc_pleural = st.checkbox("Pleural Tap / Intercostal Drain (ICD)", key="chk_proc_pleural")
-    if chk_proc_pleural:
-            sel_pleural_drain_type = st.selectbox("Pleural Drainage Type", ["Pigtail", "Modified pigtail (CVL)", "Chest tube (ICD)", "Diagnostic Pleural Tap Only"], key="sel_pleural_drain_type")
-            c_p_in, c_p_out = st.columns(2)
-            dt_pleural_in = c_p_in.date_input("Line In / Insertion Date", value=None, format="DD/MM/YYYY", key="dt_pleural_in")
-            dt_pleural_out = c_p_out.date_input("Line Out / Removal Date", value=None, format="DD/MM/YYYY", key="dt_pleural_out")
-            txt_pleural_remarks = st.text_input("Pleural Fluid Analysis & Drainage Remarks", value="", key="txt_pleural_remarks", placeholder="e.g. Exudative, Light's criteria met, 800 mL straw-colored fluid drained")
+        # ===== SECTION 11: INPATIENT PROCEDURES =====
 
-    chk_proc_pericardio = st.checkbox("Pericardlocentesis", key="chk_proc_pericardio")
-    if chk_proc_pericardio:
-            dt_pericardio = st.date_input("Procedure Date", value=None, format="DD/MM/YYYY", key="dt_pericardio")
-            txt_pericardio_remarks = st.text_input("Pericardial Fluid Result & Remarks", value="", key="txt_pericardio_remarks", placeholder="e.g. 350 mL serosanguinous fluid drained, PCR TB negative")
+        st.subheader("💉 Section 11: Inpatient Invasive & Bedside Procedures")
 
-    chk_proc_ascitic = st.checkbox("Peritoneal Drainage / Paracentesis", key="chk_proc_ascitic")
-    if chk_proc_ascitic:
-            c_ain, c_aout = st.columns(2)
-            dt_ascitic_in = c_ain.date_input("Line In Date", value=None, format="DD/MM/YYYY", key="dt_ascitic_in")
-            dt_ascitic_out = c_aout.date_input("Line Out Date", value=None, format="DD/MM/YYYY", key="dt_ascitic_out")
-            txt_ascitic_remarks = st.text_input("Ascitic Drain Remarks / SAAG Result", value="", key="txt_ascitic_remarks", placeholder="e.g. SAAG > 1.1 g/dL, PMN < 250/uL")
+        col_pr1, col_pr2 = st.columns(2)
 
-with col_pr2:
+        # ===== COLUMN 1 =====
 
-            # ===== LUMBAR PUNCTURE =====
+        with col_pr1:
+
+            # PLEURAL TAP / ICD
+
+            chk_proc_pleural = st.checkbox(
+                "Pleural Tap / Intercostal Drain (ICD)",
+                key="chk_proc_pleural"
+            )
+
+            if chk_proc_pleural:
+
+                sel_pleural_drain_type = st.selectbox(
+                    "Pleural Drainage Type",
+                    [
+                        "Pigtail",
+                        "Modified pigtail (CVL)",
+                        "Chest tube (ICD)",
+                        "Diagnostic Pleural Tap Only"
+                    ],
+                    key="sel_pleural_drain_type"
+                )
+
+                c_p_in, c_p_out = st.columns(2)
+
+                dt_pleural_in = c_p_in.date_input(
+                    "Line In / Insertion Date",
+                    value=None,
+                    format="DD/MM/YYYY",
+                    key="dt_pleural_in"
+                )
+
+                dt_pleural_out = c_p_out.date_input(
+                    "Line Out / Removal Date",
+                    value=None,
+                    format="DD/MM/YYYY",
+                    key="dt_pleural_out"
+                )
+
+                txt_pleural_remarks = st.text_input(
+                    "Pleural Fluid Analysis & Drainage Remarks",
+                    value="",
+                    key="txt_pleural_remarks",
+                    placeholder="e.g. Exudative, Light's criteria met, 800 mL straw-colored fluid drained"
+                )
+
+            # PERICARDIOCENTESIS
+
+            chk_proc_pericardio = st.checkbox(
+                "Pericardiocentesis",
+                key="chk_proc_pericardio"
+            )
+
+            if chk_proc_pericardio:
+
+                dt_pericardio = st.date_input(
+                    "Procedure Date",
+                    value=None,
+                    format="DD/MM/YYYY",
+                    key="dt_pericardio"
+                )
+
+                txt_pericardio_remarks = st.text_input(
+                    "Pericardial Fluid Result & Remarks",
+                    value="",
+                    key="txt_pericardio_remarks",
+                    placeholder="e.g. 350 mL serosanguinous fluid drained, PCR TB negative"
+                )
+
+            # PERITONEAL DRAINAGE
+
+            chk_proc_ascitic = st.checkbox(
+                "Peritoneal Drainage / Paracentesis",
+                key="chk_proc_ascitic"
+            )
+
+            if chk_proc_ascitic:
+
+                c_ain, c_aout = st.columns(2)
+
+                dt_ascitic_in = c_ain.date_input(
+                    "Line In Date",
+                    value=None,
+                    format="DD/MM/YYYY",
+                    key="dt_ascitic_in"
+                )
+
+                dt_ascitic_out = c_aout.date_input(
+                    "Line Out Date",
+                    value=None,
+                    format="DD/MM/YYYY",
+                    key="dt_ascitic_out"
+                )
+
+                txt_ascitic_remarks = st.text_input(
+                    "Ascitic Drain Remarks / SAAG Result",
+                    value="",
+                    key="txt_ascitic_remarks",
+                    placeholder="e.g. SAAG > 1.1 g/dL, PMN < 250/uL"
+                )
+
+        # ===== COLUMN 2 =====
+
+        with col_pr2:
+
+            # LUMBAR PUNCTURE
 
             chk_proc_lumbar = st.checkbox(
                 "Lumbar Puncture (LP)",
@@ -4289,6 +4375,7 @@ with col_pr2:
             )
 
             if chk_proc_lumbar:
+
                 dt_lp = st.date_input(
                     "LP Procedure Date",
                     value=None,
@@ -4303,7 +4390,7 @@ with col_pr2:
                     placeholder="e.g. CSF findings"
                 )
 
-            # ===== BONE MARROW PROCEDURE =====
+            # BONE MARROW PROCEDURE
 
             chk_proc_bmat = st.checkbox(
                 "Bone Marrow Aspiration & Trephine (BMAT)",
@@ -4311,6 +4398,7 @@ with col_pr2:
             )
 
             if chk_proc_bmat:
+
                 dt_bmat = st.date_input(
                     "BMAT Procedure Date",
                     value=None,
@@ -4325,7 +4413,7 @@ with col_pr2:
                     placeholder="e.g. Right posterior superior iliac spine BMAT done"
                 )
 
-# ===== CENTRAL VENOUS LINE =====
+            # CENTRAL VENOUS LINE
 
             chk_proc_cvl = st.checkbox(
                 "Central Venous Line (CVL)",
@@ -4349,7 +4437,7 @@ with col_pr2:
                     format="DD/MM/YYYY",
                     key="dt_cvl_out"
                 )
-                
+
                 txt_cvl_remarks = st.text_input(
                     "CVL Line Site & Remarks",
                     value="",
@@ -4368,9 +4456,6 @@ with col_pr2:
 
         st.markdown("---")
 
-      
-                
-                
 
      # ===== SECTION 12: RESUSCITATION STATUS =====
 
