@@ -375,7 +375,8 @@ def _get_active_inpatient_meds_summary(ss):
     if ss.get('chk_in_o_plavix'): meds.append("Oral Plavix (Clopidogrel) 75mg OD")
     if ss.get('chk_in_o_brilinta'): meds.append(f"Oral Brilinta {ss.get('sel_in_o_bril_d', '90mg BD')}")
     
-    custom = ss.get('txt_inmed_custom', '').strip()
+    custom = str(ss.get('txt_inmed_custom') or '').strip()
+
     if custom:
         meds.append(f"Others/Infusions: {custom}")
         
@@ -1192,12 +1193,12 @@ def _get_export_context(ss):
     ceiling_str = resus_code_selected if isinstance(resus_code_selected, str) else ', '.join(resus_code_selected)
     
     med_dict = _get_reconciled_meds_data(ss)
-    home_meds_list = med_dict['home_meds_list']
-    continued_home_meds = med_dict['continued_home_meds']
-    withheld_home_meds = med_dict['withheld_home_meds']
-    pred_regimen_summary = med_dict['pred_regimen_summary'] or ss.get('txt_pred_summary', '')
-    dexa_regimen_summary = med_dict['dexa_regimen_summary'] or ss.get('txt_dexa_summary', '')
-    ste_custom_summary = med_dict.get('ste_custom_summary', '')
+        home_meds_list = med_dict['home_meds_list']
+        continued_home_meds = med_dict['continued_home_meds']
+        withheld_home_meds = med_dict['withheld_home_meds']
+        pred_regimen_summary = med_dict['pred_regimen_summary'] or ss.get('txt_pred_summary', '')
+        dexa_regimen_summary = med_dict['dexa_regimen_summary'] or ss.get('txt_dexa_summary', '')
+        ste_custom_summary = med_dict.get('ste_custom_summary', '')
     
     chk_p_reg = bool(pred_regimen_summary)
     chk_d_reg = bool(dexa_regimen_summary)
