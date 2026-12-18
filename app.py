@@ -4122,7 +4122,7 @@ with tab6:
             )
 
     with c2:
-            dxt_c1_c = st.number_input(
+        dxt_c1_c = st.number_input(
                 "16.1 - 20 mmol/L",
                 min_value=0,
                 max_value=50,
@@ -4130,7 +4130,7 @@ with tab6:
                 key="dxt_c1_c"
             )
 
-            dxt_c1_d = st.number_input(
+        dxt_c1_d = st.number_input(
                 "20.1 - 24 mmol/L",
                 min_value=0,
                 max_value=50,
@@ -4138,9 +4138,9 @@ with tab6:
                 key="dxt_c1_d"
             )
 
-    st.warning(">24 mmol/L : Inform MO")
+        st.warning(">24 mmol/L : Inform MO")
 
-    dxt_summary = (
+        dxt_summary = (
             f"{sel_rapid_insulin} - Chart 1\n"
             f"8 - 12 mmol/L: {dxt_c1_a} units\n"
             f"12.1 - 16 mmol/L: {dxt_c1_b} units\n"
@@ -4188,7 +4188,7 @@ with tab6:
         )
 
     # ===== CUSTOM CHART =====
-        elif sel_dxt_chart == "Custom":
+    elif sel_dxt_chart == "Custom":
 
             st.markdown("#### Custom DXT Top-Up Chart")
 
