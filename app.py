@@ -5478,6 +5478,20 @@ with tab6:
         live_ino_act_list = st.session_state.get("mult_inotropes_ward", [])
         ino_act_str = ", ".join(live_ino_act_list) if live_ino_act_list else "None"
         inmed_act_str = _get_active_inpatient_meds_summary(st.session_state)
+        st.write(
+            "DEBUG INPATIENT CHECKBOXES:",
+            {
+                k: v
+                for k, v in st.session_state.items()
+                if k.startswith("chk_in_") and v is True
+            }
+        )
+
+        st.write(
+            "DEBUG INPATIENT SUMMARY:",
+            inmed_act_str
+        )
+
         rec_act_data = _get_reconciled_meds_data(st.session_state)
         home_cont_list = [f"{n} [{s}]" for n, s, r in rec_act_data['continued_home_meds']]
         home_cont_str = ", ".join(home_cont_list) if home_cont_list else "None"
