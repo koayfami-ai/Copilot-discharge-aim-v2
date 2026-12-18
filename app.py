@@ -4055,7 +4055,7 @@ with tab6:
 
     st.markdown("---")
 
-        st.subheader("🩸 Glucose monitoring and glycemic mx")
+    st.subheader("🩸 Glucose monitoring and glycemic mx")
     c_dm1, c_dm2 = st.columns(2)
     with c_dm1:
             txt_so_dxt_target = st.text_input("Target DXT Range (mmol/L)", value="4.0 - 10.0 mmol/L", key="txt_so_dxt_target")
