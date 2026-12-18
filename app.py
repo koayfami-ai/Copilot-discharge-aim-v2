@@ -4891,7 +4891,6 @@ with tab6:
                 "(Use the copy button at top-right of box below):"
             )
             st.code(txt_val, language="text")
-            
             return date_str, txt_val
 
     # Ward First Review
