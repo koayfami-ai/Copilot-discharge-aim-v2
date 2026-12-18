@@ -3934,10 +3934,10 @@ with tab6:
                     st.metric(f"Required {agent_name} Pump Rate", f"{calc_rate} mL/hr", delta=f"{inp_dose:.3f} units/min")
                     if inp_dose > 0.03:
                             st.warning(f"⚠️ **High Dose Alert!** {inp_dose:.3f} units/min exceeds standard vasoplegic shock rate (0.01 - 0.03 u/min).")
-                else:
-                    inp_dose = st.number_input("Target Dose (mcg/kg/min)", min_value=0.001, max_value=10.0, value=0.100, step=0.05, format="%.2f", key="num_inp_wt_dose")
-                    calc_rate = round((inp_dose * pt_wt_ino * 60.0) / conc_mcg_ml, 1)
-                    st.metric(f"Required {agent_name} Pump Rate", f"{calc_rate} mL/hr", delta=f"{inp_dose:.2f} mcg/kg/min")
+                    else:
+                        inp_dose = st.number_input("Target Dose (mcg/kg/min)", min_value=0.001, max_value=10.0, value=0.100, step=0.05, format="%.2f", key="num_inp_wt_dose")
+                        calc_rate = round((inp_dose * pt_wt_ino * 60.0) / conc_mcg_ml, 1)
+                        st.metric(f"Required {agent_name} Pump Rate", f"{calc_rate} mL/hr", delta=f"{inp_dose:.2f} mcg/kg/min")
 
                     if agent_name == "Noradrenaline" and inp_dose > 0.25:
                         st.error(f"🚨 **HIGH DOSE ALERT!** Noradrenaline {inp_dose:.2f} mcg/kg/min. Monitor MAP & peripheral perfusion closely!")
@@ -3947,8 +3947,8 @@ with tab6:
                         st.warning(f"⚠️ **High Dose Alert!** Dobutamine {inp_dose:.2f} mcg/kg/min.")
                     elif agent_name == "Dopamine" and inp_dose > 10.0:
                             st.warning(f"⚠️ **High Dose Alert!** Dopamine {inp_dose:.2f} mcg/kg/min.")
-                else:
-                    inp_rate = st.number_input("Pump Infusion Rate (mL/hr)", min_value=0.1, max_value=200.0, value=5.0, step=0.5, key="num_inp_rate_val")
+                    else:
+                        inp_rate = st.number_input("Pump Infusion Rate (mL/hr)", min_value=0.1, max_value=200.0, value=5.0, step=0.5, key="num_inp_rate_val")
                     if is_fixed:
                         calc_dose = round((inp_rate * conc_units_ml) / 60.0, 3)
                         st.metric(f"Delivered {agent_name} Dose", f"{calc_dose:.3f} units/min", delta=f"Pump: {inp_rate} mL/hr")
