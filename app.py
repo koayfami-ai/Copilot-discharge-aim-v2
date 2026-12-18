@@ -4298,12 +4298,16 @@ if chk_proc_cvl:
             txt_cvl_remarks = st.text_input("CVL Line Site & Remarks", value="", key="txt_cvl_remarks", placeholder="e.g. Right Internal Jugular CVL, line intact, no infection")
             txt_sec11_others = st.text_input("Section 11 Procedures Remarks / Additional Procedure Notes", value="", key="txt_sec11_others", placeholder="e.g. Post-procedure chest X-ray result, lab/cytology results pending...")
 
-        st.markdown("---")
+st.markdown("---")
 
-# --- Section 12: Resuscitation Status Recommended by Medical Team ---
-st.subheader("📜 Section 12: Resuscitation Status Recommended by Medical Team")
-col_res1, col_res2 = st.columns(2)
-    with col_res1:
+# --- Section 12: Resuscitation Status 
+Recommended by Medical Team ---
+        st.subheader("📜 Section 12: Resuscitation Status Recommended by Medical Team")
+
+        col_res1, col_res2 = st.columns(2)
+
+        with col_res1:
+
         sel_resus_main = st.selectbox("Resuscitation Code Directive Recommended", [
             "Full Code",
             "DNAR and Comfort Care",
