@@ -4280,32 +4280,51 @@ with col_pr1:
             txt_ascitic_remarks = st.text_input("Ascitic Drain Remarks / SAAG Result", value="", key="txt_ascitic_remarks", placeholder="e.g. SAAG > 1.1 g/dL, PMN < 250/uL")
 
 with col_pr2:
-    chk_proc_lumbar = st.checkbox("Lumbar Puncture (LP)", key="chk_proc_lumbar")
-    if chk_proc_lumbar:
-            dt_lp = st.date_input("LP Procedure Date", value=None, format="DD/MM/YYYY", key="dt_lp")
-            txt_lp_remarks = st.text_input("CSF Analysis Results", value="", key="txt_lp_remarks", placeholder="e.g. Clear CSF, opening pressure 14 cmH2O, protein 0.4 g/L")
 
-# ===== BONE MARROW PROCEDURE =====
+            # ===== LUMBAR PUNCTURE =====
 
-        chk_proc_bmat = st.checkbox(
-            "Bone Marrow Aspiration & Trephine (BMAT)",
-            key="chk_proc_bmat"
-        )
-
-        if chk_proc_bmat:
-            dt_bmat = st.date_input(
-                "BMAT Procedure Date",
-                value=None,
-                format="DD/MM/YYYY",
-                key="dt_bmat"
+            chk_proc_lumbar = st.checkbox(
+                "Lumbar Puncture (LP)",
+                key="chk_proc_lumbar"
             )
 
-            txt_bmat_remarks = st.text_input(
-                "BMAT Site & Result Remarks",
-                value="",
-                key="txt_bmat_remarks",
-                placeholder="e.g. Right posterior superior iliac spine BMAT done"
+            if chk_proc_lumbar:
+                dt_lp = st.date_input(
+                    "LP Procedure Date",
+                    value=None,
+                    format="DD/MM/YYYY",
+                    key="dt_lp"
+                )
+
+                txt_lp_remarks = st.text_input(
+                    "CSF Analysis Results",
+                    value="",
+                    key="txt_lp_remarks",
+                    placeholder="e.g. CSF findings"
+                )
+
+            # ===== BONE MARROW PROCEDURE =====
+
+            chk_proc_bmat = st.checkbox(
+                "Bone Marrow Aspiration & Trephine (BMAT)",
+                key="chk_proc_bmat"
             )
+
+            if chk_proc_bmat:
+                dt_bmat = st.date_input(
+                    "BMAT Procedure Date",
+                    value=None,
+                    format="DD/MM/YYYY",
+                    key="dt_bmat"
+                )
+
+                txt_bmat_remarks = st.text_input(
+                    "BMAT Site & Result Remarks",
+                    value="",
+                    key="txt_bmat_remarks",
+                    placeholder="e.g. Right posterior superior iliac spine BMAT done"
+                )
+
 
         # ===== CENTRAL VENOUS LINE =====
 
