@@ -4280,7 +4280,7 @@ with col_pr1:
             txt_ascitic_remarks = st.text_input("Ascitic Drain Remarks / SAAG Result", value="", key="txt_ascitic_remarks", placeholder="e.g. SAAG > 1.1 g/dL, PMN < 250/uL")
 
 with col_pr2:
-chk_proc_lumbar = st.checkbox("Lumbar Puncture (LP)", key="chk_proc_lumbar")
+    chk_proc_lumbar = st.checkbox("Lumbar Puncture (LP)", key="chk_proc_lumbar")
     if chk_proc_lumbar:
             dt_lp = st.date_input("LP Procedure Date", value=None, format="DD/MM/YYYY", key="dt_lp")
             txt_lp_remarks = st.text_input("CSF Analysis Results", value="", key="txt_lp_remarks", placeholder="e.g. Clear CSF, opening pressure 14 cmH2O, protein 0.4 g/L")
