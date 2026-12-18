@@ -4258,8 +4258,8 @@ if sel_dialysis_needed == "Yes":
         # --- Section 11: Inpatient Invasive & Bedside Procedures ---
 st.subheader("💉 Section 11: Inpatient Invasive & Bedside Procedures")
 col_pr1, col_pr2 = st.columns(2)
-        with col_pr1:
-            chk_proc_pleural = st.checkbox("Pleural Tap / Intercostal Drain (ICD)", key="chk_proc_pleural")
+    with col_pr1:
+        chk_proc_pleural = st.checkbox("Pleural Tap / Intercostal Drain (ICD)", key="chk_proc_pleural")
         if chk_proc_pleural:
             sel_pleural_drain_type = st.selectbox("Pleural Drainage Type", ["Pigtail", "Modified pigtail (CVL)", "Chest tube (ICD)", "Diagnostic Pleural Tap Only"], key="sel_pleural_drain_type")
             c_p_in, c_p_out = st.columns(2)
@@ -4279,9 +4279,9 @@ col_pr1, col_pr2 = st.columns(2)
             dt_ascitic_out = c_aout.date_input("Line Out Date", value=None, format="DD/MM/YYYY", key="dt_ascitic_out")
             txt_ascitic_remarks = st.text_input("Ascitic Drain Remarks / SAAG Result", value="", key="txt_ascitic_remarks", placeholder="e.g. SAAG > 1.1 g/dL, PMN < 250/uL")
 
-        with col_pr2:
-            chk_proc_lumbar = st.checkbox("Lumbar Puncture (LP)", key="chk_proc_lumbar")
-            if chk_proc_lumbar:
+    with col_pr2:
+        chk_proc_lumbar = st.checkbox("Lumbar Puncture (LP)", key="chk_proc_lumbar")
+        if chk_proc_lumbar:
                 dt_lp = st.date_input("LP Procedure Date", value=None, format="DD/MM/YYYY", key="dt_lp")
                 txt_lp_remarks = st.text_input("CSF Analysis Results", value="", key="txt_lp_remarks", placeholder="e.g. Clear CSF, opening pressure 14 cmH2O, protein 0.4 g/L")
 
@@ -4301,10 +4301,10 @@ col_pr1, col_pr2 = st.columns(2)
         st.markdown("---")
 
 # --- Section 12: Resuscitation Status Recommended by Medical Team ---
-        st.subheader("📜 Section 12: Resuscitation Status Recommended by Medical Team")
-        col_res1, col_res2 = st.columns(2)
-        with col_res1:
-            sel_resus_main = st.selectbox("Resuscitation Code Directive Recommended", [
+st.subheader("📜 Section 12: Resuscitation Status Recommended by Medical Team")
+col_res1, col_res2 = st.columns(2)
+    with col_res1:
+        sel_resus_main = st.selectbox("Resuscitation Code Directive Recommended", [
             "Full Code",
             "DNAR and Comfort Care",
             "Intubate but no CPR",
