@@ -5524,7 +5524,223 @@ with tab6:
         chk_prep_summary = st.checkbox("Prepare Discharge Summary", value=True, key="chk_prep_summary")
         chk_pharma_counsel = st.checkbox("Pharmacist Counselling Required", value=True, key="chk_pharma_counsel")
         txt_pharma_counsel_notes = st.text_input("Pharmacist Counselling On", value="", key="txt_pharma_counsel_notes", placeholder="e.g. Inhaler technique, insulin injection site rotation, Warfarin compliance")
+# ==========================================
+        # PREDISCHARGE MEDICATION RECONCILIATION
+        # ==========================================
 
+        st.markdown("### 💊 Predischarge Medication Confirmation")
+
+        st.caption(
+            "Review home and ward medications. "
+            "Confirm the final discharge regimen separately."
+        )
+
+        rec_dis = st.session_state.get(
+            "home_med_reconciliation"
+        ) or {}
+
+        ward_home_meds = rec_dis.get(
+            "continued_home_meds", []
+        )
+
+        kiv_home_meds = rec_dis.get(
+            "kiv_discharge_meds", []
+        )
+
+        confirmed_discharge_meds = []
+        pending_discharge_meds = []
+
+        # ==========================================
+        # A. CURRENT WARD HOME MEDICATIONS
+        # ==========================================
+
+        st.markdown(
+            "#### A. Currently Continued Ward Medications"
+        )
+
+        for i, (med_name, med_status, med_reason) in enumerate(
+            ward_home_meds
+        ):
+
+            st.markdown(f"**{med_name}**")
+
+            decision = st.selectbox(
+                "Discharge Decision",
+                [
+                    "Pending decision",
+                    "Continue at current ward dose",
+                    "Continue at different discharge dose",
+                    "Withhold on discharge",
+                    "Discontinue on discharge"
+                ],
+                key=f"predis_ward_decision_{i}"
+            )
+
+            discharge_regimen = ""
+
+            if decision == "Continue at current ward dose":
+
+                st.caption(
+                    f"Current ward regimen: {med_name}"
+                )
+
+                # Explicitly confirm the full medication regimen
+                discharge_regimen = st.text_input(
+                    "Confirm Full Discharge Medication & Regimen",
+                    key=f"predis_ward_regimen_{i}",
+                    placeholder="Enter medication, dose, route and frequency"
+                ).strip()
+
+            elif decision == "Continue at different discharge dose":
+
+                discharge_regimen = st.text_input(
+                    "New Discharge Medication & Regimen",
+                    key=f"predis_ward_regimen_{i}",
+                    placeholder="Enter complete discharge regimen"
+                ).strip()
+
+            if decision.startswith("Continue"):
+
+                approved = st.checkbox(
+                    "Final discharge prescription confirmed",
+                    key=f"predis_ward_approved_{i}"
+                )
+
+                if approved and discharge_regimen:
+
+                    confirmed_discharge_meds.append({
+                        "original": med_name,
+                        "regimen": discharge_regimen,
+                        "decision": decision,
+                        "reason": med_reason
+                    })
+
+                    st.success(
+                        f"Confirmed: {discharge_regimen}"
+                    )
+
+                else:
+
+                    pending_discharge_meds.append(med_name)
+
+                    if approved and not discharge_regimen:
+                        st.error(
+                            "Enter the full discharge regimen."
+                        )
+
+            elif decision == "Pending decision":
+
+                pending_discharge_meds.append(med_name)
+
+            st.markdown("---")
+
+        # ==========================================
+        # B. KIV RESTART HOME MEDICATIONS
+        # ==========================================
+
+        st.markdown(
+            "#### B. KIV Restart on Discharge"
+        )
+
+        for i, (original, proposed, old_approved, reason) in enumerate(
+            kiv_home_meds
+        ):
+
+            st.markdown(f"**Original: {original}**")
+
+            st.caption(
+                f"Previously proposed: {proposed or 'Not recorded'}"
+            )
+
+            restart_decision = st.selectbox(
+                "Discharge Restart Decision",
+                [
+                    "Pending decision",
+                    "Restart on discharge",
+                    "Remain withheld",
+                    "Discontinued"
+                ],
+                key=f"predis_kiv_decision_{i}"
+            )
+
+            if restart_decision == "Restart on discharge":
+
+                final_regimen = st.text_input(
+                    "Final Discharge Medication & Regimen",
+                    key=f"predis_kiv_regimen_{i}",
+                    placeholder="Enter medication, dose, route and frequency"
+                ).strip()
+
+                restart_approved = st.checkbox(
+                    "Restart and final prescription confirmed",
+                    key=f"predis_kiv_approved_{i}"
+                )
+
+                if restart_approved and final_regimen:
+
+                    confirmed_discharge_meds.append({
+                        "original": original,
+                        "regimen": final_regimen,
+                        "decision": "Restart on discharge",
+                        "reason": reason
+                    })
+
+                    st.success(
+                        f"Confirmed restart: {final_regimen}"
+                    )
+
+                else:
+
+                    pending_discharge_meds.append(original)
+
+                    if restart_approved and not final_regimen:
+                        st.error(
+                            "Enter the full discharge regimen."
+                        )
+
+            elif restart_decision == "Pending decision":
+
+                pending_discharge_meds.append(original)
+
+            st.markdown("---")
+
+        # ==========================================
+        # SAVE CONFIRMED DISCHARGE DATA
+        # ==========================================
+
+        st.session_state["confirmed_discharge_meds"] = (
+            confirmed_discharge_meds.copy()
+        )
+
+        st.session_state["pending_discharge_meds"] = (
+            pending_discharge_meds.copy()
+        )
+
+        st.markdown("#### Confirmed Discharge Medication Preview")
+
+        if confirmed_discharge_meds:
+
+            for med in confirmed_discharge_meds:
+
+                st.markdown(
+                    f"• **{med['regimen']}** "
+                    f"[{med['decision']}]"
+                )
+
+        else:
+
+            st.info(
+                "No discharge medications confirmed yet."
+            )
+
+        if pending_discharge_meds:
+
+            st.warning(
+                "Some medications require a discharge decision "
+                "or completed prescription details."
+            )
+
+       
         st.markdown("---")
 
         st.subheader("📅 Section 13: Daily Ward Round Progression & Management Plan")
