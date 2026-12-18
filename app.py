@@ -3045,6 +3045,9 @@ with tab5:
                     key="sel_hm_perin_dose"
                 )
 
+                hm_perin_action = None
+                actual_ward_dose = ""
+
                 hm_perin_stat = c_s.selectbox(
                     "Action / Status",
                     hm_statuses,
