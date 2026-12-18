@@ -4138,9 +4138,9 @@ with tab6:
                 key="dxt_c1_d"
             )
 
-        st.warning(">24 mmol/L : Inform MO")
+    st.warning(">24 mmol/L : Inform MO")
 
-        dxt_summary = (
+    dxt_summary = (
             f"{sel_rapid_insulin} - Chart 1\n"
             f"8 - 12 mmol/L: {dxt_c1_a} units\n"
             f"12.1 - 16 mmol/L: {dxt_c1_b} units\n"
