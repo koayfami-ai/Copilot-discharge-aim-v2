@@ -5082,14 +5082,6 @@ with tab6:
         inmed_act_str = _get_active_inpatient_meds_summary(st.session_state) or "As prescribed on chart"
         
         rec_act_data = _get_reconciled_meds_data(st.session_state)
-        st.write("DEBUG WARD - Perindopril selected:",
-        st.session_state.get("chk_hm_perin"))
-        st.write("DEBUG WARD - Medication status:",
-        st.session_state.get("sel_hm_perin_stat"))
-        st.write("DEBUG WARD - Adjusted dose:",
-        st.session_state.get("txt_hm_perin_ward_dose"))
-        st.write("DEBUG WARD - Reconciled continued meds:",
-         rec_act_data.get("continued_home_meds", []))
 
         home_cont_list = [f"{n} [{s}]" for n, s, r in rec_act_data['continued_home_meds']]
         home_cont_str = ", ".join(home_cont_list) if home_cont_list else "None"
