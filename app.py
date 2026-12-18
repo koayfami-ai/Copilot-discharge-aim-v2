@@ -159,14 +159,7 @@ def _is_system_or_widget_key(k):
     return False
 
 def _is_continued_home_med(stat):
-    s = str(stat).lower()
-    if 'off' in s or 'discontinued' in s or 'kiv' in s or 'ward only' in s:
-        return False
-    if 'restart' in s or 'continue' in s or 'cont (' in s or 'on (' in s or 'upon discharge' in s or 'reduce' in s or 'increase' in s:
-        return True
-    if 'withheld' in s or 'wh' in s:
-        return False
-    return True
+    return stat == "Currently continued in ward"
 
 def _get_reconciled_meds_data(ss):
     home_meds_list = []
@@ -174,17 +167,65 @@ def _get_reconciled_meds_data(ss):
     withheld_home_meds = []
 
     def _add_hm(chk_key, name_prefix, dose_key, stat_key, reason_key, default_dose=""):
+
         if ss.get(chk_key):
-            dose = ss.get(dose_key, default_dose)
-            stat = ss.get(stat_key, "Continue in ward and discharge")
-            reason = ss.get(reason_key, "")
+
+            dose = ss.get(dose_key) or default_dose
+            stat = ss.get(stat_key) or ""
+            reason = ss.get(reason_key, "") or ""
+
+            # Original home medication
             m_name = f"{name_prefix} {dose}".strip()
-            e_str = f"• {m_name} — [{stat}]" + (f" (Reason: {reason})" if reason else "")
+
+            e_str = f"• {m_name} — [{stat or 'Status not selected'}]"
+
+            if reason:
+                e_str += f" (Reason: {reason})"
+
             home_meds_list.append(e_str)
+
+            # Current ward medications
             if _is_continued_home_med(stat):
-                continued_home_meds.append((m_name, stat, reason))
-            else:
-                withheld_home_meds.append((m_name, stat, reason))
+
+                ward_med_name = m_name
+
+                # Special handling for Perindopril
+                if chk_key == "chk_hm_perin":
+
+                    action = ss.get(
+                        "sel_hm_perin_action",
+                        "Maintain same dose"
+                    )
+
+                    if action in [
+                        "Increase dose in ward",
+                        "Reduce dose in ward"
+                    ]:
+
+                        ward_dose = str(
+                            ss.get("txt_hm_perin_ward_dose") or ""
+                        ).strip()
+
+                        if ward_dose:
+                            ward_med_name = f"Perindopril {ward_dose}"
+                        else:
+                            ward_med_name = None
+
+                if ward_med_name:
+                    continued_home_meds.append(
+                        (ward_med_name, stat, reason)
+                    )
+
+            elif stat in [
+                "Withheld, KIV restart on discharge",
+                "Withheld, review later outpt",
+                "Discontinued"
+            ]:
+
+                withheld_home_meds.append(
+                    (m_name, stat, reason)
+                )
+
 
     _add_hm('chk_hm_perin', 'Perindopril', 'sel_hm_perin_dose', 'sel_hm_perin_stat', 'txt_hm_perin_reason', '4 mg OD')
     _add_hm('chk_hm_entresto', 'Entresto (Sacubitril/Valsartan)', 'sel_hm_entresto_dose', 'sel_hm_entresto_stat', 'txt_hm_entresto_reason', '50 mg BD')
