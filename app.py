@@ -4384,11 +4384,11 @@ with col_pr2:
                 ],
                 key="sel_resus_main"
             )
-
-        mult_continue_tx = []
-        if sel_resus_main in ["DNAR and Comfort Care", "Intubate but no CPR"]:
-            st.markdown("**Medical Treatments to Continue (Select all that apply):**")
-            mult_continue_tx = st.multiselect("Continue Active Therapy", [
+                
+                mult_continue_tx = []
+            if sel_resus_main in ["DNAR and Comfort Care", "Intubate but no CPR"]:
+                st.markdown("**Medical Treatments to Continue (Select all that apply):**")
+                mult_continue_tx = st.multiselect("Continue Active Therapy", [
                 "Antibiotics Therapy",
                 "IV Fluids & Hydration",
                 "Enteral / Oral Feeding",
@@ -4398,11 +4398,12 @@ with col_pr2:
                 "Opioids / Palliative Pain Management",
                 "Palliative Care Referral"
                 ], default=["Antibiotics Therapy", "IV Fluids & Hydration", "Enteral / Oral Feeding"], key="mult_continue_tx")
-        with col_res2:
-            txt_resus_discussion = st.text_area("Family Discussion Notes & Ceiling of Care Remarks", value="", key="txt_resus_discussion", placeholder="e.g. Discussed with patient's spouse regarding prognosis. Agreed for DNAR order, continue full active medical treatment on ward.")
+            with col_res2:
+                txt_resus_discussion = st.text_area("Family Discussion Notes & Ceiling of Care Remarks", value="", key="txt_resus_discussion", placeholder="e.g. Discussed with patient's spouse regarding prognosis. Agreed for DNAR order, continue full active medical treatment on ward.")
+            
             txt_sec12_others = st.text_input("Section 12 Resuscitation Remarks / Additional Directives", value="", key="txt_sec12_others", placeholder="e.g. Next-of-kin contact details, surrogate decision maker notes...")
-
-    st.markdown("---")
+    
+            st.markdown("---")
 
     with tab_w5:
         st.subheader("🧪 Planned Repeat Investigations & Structured Management Plan")
