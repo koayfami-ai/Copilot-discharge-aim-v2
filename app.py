@@ -4221,7 +4221,7 @@ st.markdown("---")
 st.subheader("🩸 Section 10: Renal Replacement Therapy (RRT) & Dialysis")
 sel_dialysis_needed = st.selectbox("Inpatient Dialysis / RRT Required?", ["No", "Yes"], key="sel_dialysis_needed")
 
-        if sel_dialysis_needed == "Yes":
+    if sel_dialysis_needed == "Yes":
             col_d1, col_d2 = st.columns(2)
         with col_d1:
             sel_dialysis_mode = st.selectbox("Dialysis Mode", [
@@ -4334,19 +4334,19 @@ sel_dialysis_needed = st.selectbox("Inpatient Dialysis / RRT Required?", ["No", 
         st.caption("⚡ Specify planned repeat laboratory tests, imagings, and management goals before ward rounds:")
         
     col_plan_a, col_plan_b = st.columns(2)
-    with col_plan_a:
-        st.markdown("**🧪 Planned Repeat Laboratory Investigations**")
-        dt_plan_ix_date_1 = st.date_input("Target Date for Repeat Labs #1", value=None, format="DD/MM/YYYY", key="dt_plan_ix_date_1")
-        mult_plan_ix_1 = st.multiselect("Select Labs to Repeat #1", ["FBC", "RP (Urea / Creat / Electrolytes)", "Calcium", "Magnesium", "Phosphate", "Coagulation Profile (PT/aPTT/INR)", "LFT", "ABG", "VBG", "Lactate", "CRP", "Blood C&S", "Urine C&S", "Sputum C&S"], key="mult_plan_ix_1")
+        with col_plan_a:
+            st.markdown("**🧪 Planned Repeat Laboratory Investigations**")
+            dt_plan_ix_date_1 = st.date_input("Target Date for Repeat Labs #1", value=None, format="DD/MM/YYYY", key="dt_plan_ix_date_1")
+            mult_plan_ix_1 = st.multiselect("Select Labs to Repeat #1", ["FBC", "RP (Urea / Creat / Electrolytes)", "Calcium", "Magnesium", "Phosphate", "Coagulation Profile (PT/aPTT/INR)", "LFT", "ABG", "VBG", "Lactate", "CRP", "Blood C&S", "Urine C&S", "Sputum C&S"], key="mult_plan_ix_1")
 
 
-        dt_plan_ix_date_2 = st.date_input("Target Date for Repeat Labs #2", value=None, format="DD/MM/YYYY", key="dt_plan_ix_date_2")
-        mult_plan_ix_2 = st.multiselect("Select Labs to Repeat #2", ["FBC", "RP (Urea / Creat / Electrolytes)", "Calcium", "Magnesium", "Phosphate", "Coagulation Profile (PT/aPTT/INR)", "LFT", "ABG", "VBG", "Lactate", "CRP", "Blood C&S", "Urine C&S", "Sputum C&S"], key="mult_plan_ix_2")
-        txt_plan_ix_special = st.text_input("Special Tests / Remarks", value="", key="txt_plan_ix_special", placeholder="e.g. Trop I, ProBNP, TFT, Serum Cortisol, ANA, C3/C4, RF")
-        st.text_input("Repeat Labs", key="txt_rpt_labs")
-        st.date_input("Repeat Labs Date", key="dt_rpt_labs")
+            dt_plan_ix_date_2 = st.date_input("Target Date for Repeat Labs #2", value=None, format="DD/MM/YYYY", key="dt_plan_ix_date_2")
+            mult_plan_ix_2 = st.multiselect("Select Labs to Repeat #2", ["FBC", "RP (Urea / Creat / Electrolytes)", "Calcium", "Magnesium", "Phosphate", "Coagulation Profile (PT/aPTT/INR)", "LFT", "ABG", "VBG", "Lactate", "CRP", "Blood C&S", "Urine C&S", "Sputum C&S"], key="mult_plan_ix_2")
+            txt_plan_ix_special = st.text_input("Special Tests / Remarks", value="", key="txt_plan_ix_special", placeholder="e.g. Trop I, ProBNP, TFT, Serum Cortisol, ANA, C3/C4, RF")
+            st.text_input("Repeat Labs", key="txt_rpt_labs")
+            st.date_input("Repeat Labs Date", key="dt_rpt_labs")
 
-        st.markdown("**🖼️ Planned Repeat Imaging**")
+           st.markdown("**🖼️ Planned Repeat Imaging**")
         dt_plan_img_date_1 = st.date_input("Target Date for Imaging #1", value=None, format="DD/MM/YYYY", key="dt_plan_img_date_1")
         mult_plan_img_1 = st.multiselect("Select Imaging to Obtain #1", ["CXR", "CT Brain", "CECT Thorax", "CECT TAP", "CTPA", "CECT Brain", "USG KUB", "USG Abdomen"], key="mult_plan_img_1")
 
@@ -4362,8 +4362,8 @@ sel_dialysis_needed = st.selectbox("Inpatient Dialysis / RRT Required?", ["No", 
             key="dt_rpt_imaging"
         )
 
-    with col_plan_b:
-            st.markdown("### 📋 Ward Round Management Plan")
+            with col_plan_b:
+                st.markdown("### 📋 Ward Round Management Plan")
             
         st.markdown("#### A. Acute Management Plan")
         st.caption("1) Respiratory & Oxygenation:")
