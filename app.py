@@ -4823,8 +4823,7 @@ with tab6:
         st.caption("⚡ Record daily ward round notes with individual dates. Download individual daily notes below OR compile them collectively into the final summary!")
         
         def _render_day_block(day_label, date_key, text_key, prefix_key):
-
-        dt_val = st.date_input(
+            dt_val = st.date_input(
             f"{day_label} Date",
             value=None,
             format="DD/MM/YYYY",
