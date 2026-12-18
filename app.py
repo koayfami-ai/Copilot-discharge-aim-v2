@@ -683,23 +683,41 @@ def _on_click_copy_live(text_key):
             f"{ss.get('txt_dxt_custom', '')}"
         )
 
-    drainage_summary = ""
-    
-    if ss.get("chk_drainage", False):
-        drain_type = ss.get("sel_drain_type", "")
-    
-    drain_output = ss.get("num_drain_output", 0)
-    drain_appearance = ss.get("sel_drain_appearance", "")
-    drain_remarks = ss.get("txt_drain_remarks", "").strip()
+    # ========================================
+    # DRAINAGE / ASPIRATE SUMMARY
+    # ========================================
 
-    drainage_summary = (
-        f"\nDrainage / Aspirate: {drain_type}"
-        f" | Output: {drain_output} mL/24h"
-        f" | Appearance: {drain_appearance}"
-    )
-    
-    if drain_remarks:
-        drainage_summary += f"\nRemarks: {drain_remarks}"
+    drainage_summary = ""
+
+    if ss.get("chk_drainage", False):
+
+        drain_type = ss.get("sel_drain_type") or ""
+        drain_output = ss.get("num_drain_output")
+        drain_appearance = ss.get("sel_drain_appearance") or ""
+        drain_remarks = str(
+            ss.get("txt_drain_remarks") or ""
+        ).strip()
+
+        if drain_type:
+
+            drainage_summary = (
+                f"\nDrainage / Aspirate: {drain_type}"
+            )
+
+            if drain_output is not None:
+                drainage_summary += (
+                    f" | Output: {drain_output} mL/24h"
+                )
+
+            if drain_appearance:
+                drainage_summary += (
+                    f" | Appearance: {drain_appearance}"
+                )
+
+            if drain_remarks:
+                drainage_summary += (
+                    f"\nRemarks: {drain_remarks}"
+                )
 
 
     plan_acute_block = f"""A. Acute Management Plan
