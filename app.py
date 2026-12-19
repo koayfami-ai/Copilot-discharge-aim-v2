@@ -7803,6 +7803,30 @@ with tab8:
 
         # Section 5
         story.append(Paragraph("[ 5. MANAGEMENT PLAN & DISCHARGE REGIMEN ]", h_style))
+        # ==========================================
+        # FINAL CONFIRMED DISCHARGE MEDICATIONS
+        # ==========================================
+
+        from xml.sax.saxutils import escape
+
+        confirmed_text = _get_confirmed_discharge_meds_summary(
+            st.session_state
+        )
+
+        confirmed_pdf_text = "<br/>".join(
+            escape(line)
+            for line in confirmed_text.splitlines()
+        )
+
+        story.append(
+            Paragraph(
+                confirmed_pdf_text,
+                body_style
+            )
+        )
+
+        story.append(Spacer(1, 6))
+
         m_pdf_text = f"• <b>Inpatient / Active Meds:</b> {inpatient_regimen_text if inpatient_regimen_text else 'NIL'}<br/><br/>"
 
         m_pdf_text += "<b>Group A: Active / Continued / Restarted Pre-Admission (Home) Medications:</b><br/>"
