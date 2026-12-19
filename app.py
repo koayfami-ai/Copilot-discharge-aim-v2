@@ -5816,9 +5816,17 @@ with tab6:
 
         if new_discharge_meds:
 
-            for i, (med_name, proposed_dose) in enumerate(
-                new_discharge_meds
-            ):
+            for med_name, proposed_dose in new_discharge_meds:
+                
+                import re
+
+            med_key = re.sub(
+                r"[^a-zA-Z0-9_]",
+                "_",
+                med_name.lower()
+            )
+
+
 
                 st.markdown(f"**{med_name}**")
 
