@@ -5829,8 +5829,8 @@ with tab6:
 
 
             st.markdown(f"**{med_name}**")
-
-                st.caption(
+            
+            st.caption(
                     f"Proposed discharge regimen: {proposed_dose}"
                 )
 
