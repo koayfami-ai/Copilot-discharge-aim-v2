@@ -4586,7 +4586,7 @@ with tab6:
         with col_calc1:
             sel_vp_agent = st.selectbox("Select Agent & Dilution", [
                     "Noradrenaline Double Strength (8 mg in 50 mL NS = 160 mcg/mL)",
-                    "Noradrenaline Single Strength (4 mg in 50 mL NS = 80 mcg/mL)",
+                    "Noradrenaline Single oStrength (4 mg in 50 mL NS = 80 mcg/mL)",
                     "Adrenaline High Conc (6 mg in 50 mL NS = 120 mcg/mL)",
                     "Adrenaline Standard (1 mg in 50 mL NS = 20 mcg/mL)",
                     "Dobutamine Standard (250 mg in 50 mL NS = 5000 mcg/mL)",
@@ -5685,7 +5685,7 @@ with tab6:
                 # Explicitly confirm the full medication regimen
                 discharge_regimen = st.text_input(
                     "Confirm Full Discharge Medication & Regimen",
-                    key=f"predis_ward_regimen_{i}",
+                    key=f"predis_ward_regimen_{medkey}",
                     placeholder="Enter medication, dose, route and frequency"
                 ).strip()
 
@@ -5693,7 +5693,7 @@ with tab6:
 
                 discharge_regimen = st.text_input(
                     "New Discharge Medication & Regimen",
-                    key=f"predis_ward_regimen_{i}",
+                    key=f"predis_ward_regimen_{medkey}",
                     placeholder="Enter complete discharge regimen"
                 ).strip()
 
@@ -5701,7 +5701,7 @@ with tab6:
 
                 approved = st.checkbox(
                     "Final discharge prescription confirmed",
-                    key=f"predis_ward_approved_{i}"
+                    key=f"predis_ward_approved_{medkey}"
                 )
 
                 if approved and discharge_regimen:
@@ -5758,20 +5758,20 @@ with tab6:
                     "Remain withheld",
                     "Discontinued"
                 ],
-                key=f"predis_kiv_decision_{i}"
+                key=f"predis_kiv_decision_{medkey}"
             )
 
             if restart_decision == "Restart on discharge":
 
                 final_regimen = st.text_input(
                     "Final Discharge Medication & Regimen",
-                    key=f"predis_kiv_regimen_{i}",
+                    key=f"predis_kiv_regimen_{medkey}",
                     placeholder="Enter medication, dose, route and frequency"
                 ).strip()
 
                 restart_approved = st.checkbox(
                     "Restart and final prescription confirmed",
-                    key=f"predis_kiv_approved_{i}"
+                    key=f"predis_kiv_approved_{medkey}"
                 )
 
                 if restart_approved and final_regimen:
@@ -5842,7 +5842,7 @@ with tab6:
 
                 approved = st.checkbox(
                     "Confirm final discharge prescription",
-                    key=f"predis_new_approved_{i}"
+                    key=f"predis_new_approved_{medkey}"
                 )
 
                 if approved and final_regimen:
