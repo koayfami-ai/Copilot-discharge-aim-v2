@@ -449,9 +449,6 @@ def _get_active_inpatient_meds_summary(ss):
         
     return ", ".join(meds) if meds else "As prescribed on chart"
 
-return ", ".join(meds) if meds else "As prescribed on chart"
-
-
 # ==========================================
 # CONFIRMED DISCHARGE MEDICATIONS FORMATTER
 # ==========================================
