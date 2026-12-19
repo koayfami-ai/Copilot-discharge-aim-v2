@@ -7381,7 +7381,7 @@ with tab8:
                 t_cs.rows[r_idx].cells[0].text = spec
                 t_cs.rows[r_idx].cells[1].text = dt
                 t_cs.rows[r_idx].cells[2].text = org
-                t_cs.rows[r_idx].cells[3].text = 
+                t_cs.rows[r_idx].cells[3].text = abx
         
 
         # Section 5: Meds
