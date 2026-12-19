@@ -5833,44 +5833,37 @@ with tab6:
             st.caption(
                     f"Proposed discharge regimen: {proposed_dose}"
                 )
-
-                final_regimen = st.text_input(
-                    "Final Discharge Medication & Regimen",
+            
+            final_regimen = st.text_input("Final Discharge Medication & Regimen",
                     value=f"{med_name} {proposed_dose}",
                     key=f"predis_new_regimen_{i}"
                 ).strip()
-
-                approved = st.checkbox(
+            
+            approved = st.checkbox(
                     "Confirm final discharge prescription",
                     key=f"predis_new_approved_{medkey}"
                 )
-
-                if approved and final_regimen:
-
-                    confirmed_discharge_meds.append({
+            
+            if approved and final_regimen:
+                confirmed_discharge_meds.append({
                         "original": med_name,
                         "regimen": final_regimen,
                         "decision": "Newly initiated on discharge",
-                        "reason": ""
-                    })
-
-                    st.success(
+                        "reason": ""})
+                
+            st.success(
                         f"Confirmed: {final_regimen}"
                     )
-
-                else:
-
-                    pending_discharge_meds.append(med_name)
-
-                    if approved and not final_regimen:
-                        st.error(
-                            "Enter the full discharge regimen."
-                        )
+            
+            else:
+                pending_discharge_meds.append(med_name)
+                
+                if approved and not final_regimen:
+                    st.error("Enter the full discharge regimen.")
 
                 st.markdown("---")
-
+            
         else:
-
             st.info(
                 "No newly initiated discharge medications selected."
             )
