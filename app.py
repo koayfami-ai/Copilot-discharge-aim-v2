@@ -5743,6 +5743,12 @@ with tab6:
         for i, (original, proposed, old_approved, reason) in enumerate(
             kiv_home_meds
         ):
+            import hashlib
+
+            medkey = hashlib.sha256(
+                str(original).encode("utf-8")
+            ).hexdigest()[:12]
+
 
             st.markdown(f"**Original: {original}**")
 
@@ -5802,9 +5808,6 @@ with tab6:
 
             st.markdown("---")
 
-        # ==========================================
-        # C. NEWLY INITIATED DISCHARGE MEDICATIONS
-        # ==========================================
 
         # ==========================================
         # C. NEWLY INITIATED DISCHARGE MEDICATIONS
