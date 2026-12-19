@@ -452,7 +452,6 @@ def _get_active_inpatient_meds_summary(ss):
 # ==========================================
 # CONFIRMED DISCHARGE MEDICATIONS FORMATTER
 # ==========================================
-
 def _get_confirmed_discharge_meds_summary(ss):
 
     meds = ss.get("confirmed_discharge_meds", []) or []
@@ -460,27 +459,40 @@ def _get_confirmed_discharge_meds_summary(ss):
 
     lines = ["FINAL CONFIRMED DISCHARGE MEDICATIONS:"]
 
-    if meds:
-        for i, med in enumerate(meds, 1):
+    count = 0
 
-            regimen = str(med.get("regimen") or "").strip()
+    for med in meds:
 
-            if not regimen:
-                continue
+        original = str(
+            med.get("original") or ""
+        ).strip()
 
-            lines.append(f"{i}. {regimen}")
+        regimen = str(
+            med.get("regimen") or ""
+        ).strip()
 
-            lines.append(
-                f"   Decision: {med.get('decision', 'Confirmed')}"
-            )
+        decision = str(
+            med.get("decision") or ""
+        ).strip()
 
-            reason = str(med.get("reason") or "").strip()
+        reason = str(
+            med.get("reason") or ""
+        ).strip()
 
-            if reason:
-                lines.append(f"   Reason/Notes: {reason}")
+        if not original or not regimen:
+            continue
 
-    else:
-        lines.append("No confirmed discharge medications recorded.")
+        count += 1
+
+        lines.append(f"\n{count}. Medication: {original}")
+        lines.append(f"   Confirmed Discharge Regimen: {regimen}")
+        lines.append(f"   Decision: {decision}")
+
+        if reason:
+            lines.append(f"   Reason/Notes: {reason}")
+
+    if count == 0:
+        lines.append("No complete confirmed discharge medications recorded.")
 
     if pending:
         lines.append("\nPENDING MEDICATION DECISIONS:")
@@ -489,6 +501,7 @@ def _get_confirmed_discharge_meds_summary(ss):
             lines.append(f"- {name}")
 
     return "\n".join(lines)
+
 
 def _on_click_copy_live(text_key):
     patient_name = st.session_state.get('patient_name', '')
