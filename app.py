@@ -7128,6 +7128,25 @@ with tab8:
             p6.add_run(f"2) Continued Follow-Up: {plan_dis_fup}\n")
             p6.add_run("3) Prepare Discharge Summary\n")
             p6.add_run("4) Pharmacist Counselling\n")
+# ==========================================
+            # PREDISCHARGE MEDICATION CONFIRMATION
+            # ==========================================
+
+            if is_fu:
+
+                add_sec_heading(
+                    "• 8. PREDISCHARGE MEDICATION CONFIRMATION"
+                )
+
+                p_dis_meds = doc.add_paragraph()
+
+                confirmed_text = (
+                    _get_confirmed_discharge_meds_summary(
+                        st.session_state
+                    )
+                )
+
+                p_dis_meds.add_run(confirmed_text)
 
             target = io.BytesIO()
             doc.save(target)
@@ -7362,14 +7381,32 @@ with tab8:
                 t_cs.rows[r_idx].cells[0].text = spec
                 t_cs.rows[r_idx].cells[1].text = dt
                 t_cs.rows[r_idx].cells[2].text = org
-                t_cs.rows[r_idx].cells[3].text = abx
+                t_cs.rows[r_idx].cells[3].text = 
+        
 
         # Section 5: Meds
         add_sec_heading("[ 5. MANAGEMENT PLAN & DISCHARGE REGIMEN ]")
+
+        # ==========================================
+        # FINAL CONFIRMED DISCHARGE MEDICATIONS
+        # ==========================================
+
+        p_confirmed = doc.add_paragraph()
+
+        confirmed_text = (
+            _get_confirmed_discharge_meds_summary(
+                st.session_state
+            )
+        )
+
+        p_confirmed.add_run(confirmed_text)
+
         p_meds = doc.add_paragraph()
 
-        p_meds.add_run(f"• Inpatient / Active Medications: {inpatient_regimen_text if inpatient_regimen_text else 'NIL'}\n\n")
-
+        p_meds.add_run(
+            f"• Inpatient / Active Medications: "
+            f"{inpatient_regimen_text if inpatient_regimen_text else 'NIL'}\n\n"
+        )
         p_meds.add_run("Group A: Active / Continued / Restarted Pre-Admission (Home) Medications:\n").bold = True
 
         if continued_home_meds:
