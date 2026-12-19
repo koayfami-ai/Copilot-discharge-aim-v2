@@ -7633,8 +7633,44 @@ with tab8:
             )
             story.append(Paragraph(p6_text, body_style))
 
+            # ==========================================
+            # PREDISCHARGE MEDICATION CONFIRMATION
+            # ==========================================
+
+            if is_fu:
+
+                from xml.sax.saxutils import escape
+
+                story.append(
+                    Paragraph(
+                        "• 8. PREDISCHARGE MEDICATION CONFIRMATION",
+                        h_style
+                    )
+                )
+
+                confirmed_text = (
+                    _get_confirmed_discharge_meds_summary(
+                        st.session_state
+                    )
+                )
+
+                confirmed_pdf_text = "<br/>".join(
+                    escape(line)
+                    for line in confirmed_text.splitlines()
+                )
+
+                story.append(
+                    Paragraph(
+                        confirmed_pdf_text,
+                        body_style
+                    )
+                )
+
+                story.append(Spacer(1, 6))
+
             doc.build(story)
             return buffer.getvalue()
+
         elif "4. Clinical Consultation" in fmt_sel:
             t_str = "CLINICAL CONSULTATION / REFERRAL LETTER"
         elif "5. Patient" in fmt_sel:
