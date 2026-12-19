@@ -449,6 +449,49 @@ def _get_active_inpatient_meds_summary(ss):
         
     return ", ".join(meds) if meds else "As prescribed on chart"
 
+return ", ".join(meds) if meds else "As prescribed on chart"
+
+
+# ==========================================
+# CONFIRMED DISCHARGE MEDICATIONS FORMATTER
+# ==========================================
+
+def _get_confirmed_discharge_meds_summary(ss):
+
+    meds = ss.get("confirmed_discharge_meds", []) or []
+    pending = ss.get("pending_discharge_meds", []) or []
+
+    lines = ["FINAL CONFIRMED DISCHARGE MEDICATIONS:"]
+
+    if meds:
+        for i, med in enumerate(meds, 1):
+
+            regimen = str(med.get("regimen") or "").strip()
+
+            if not regimen:
+                continue
+
+            lines.append(f"{i}. {regimen}")
+
+            lines.append(
+                f"   Decision: {med.get('decision', 'Confirmed')}"
+            )
+
+            reason = str(med.get("reason") or "").strip()
+
+            if reason:
+                lines.append(f"   Reason/Notes: {reason}")
+
+    else:
+        lines.append("No confirmed discharge medications recorded.")
+
+    if pending:
+        lines.append("\nPENDING MEDICATION DECISIONS:")
+
+        for name in pending:
+            lines.append(f"- {name}")
+
+    return "\n".join(lines)
 
 def _on_click_copy_live(text_key):
     patient_name = st.session_state.get('patient_name', '')
