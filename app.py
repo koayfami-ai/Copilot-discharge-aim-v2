@@ -6860,10 +6860,18 @@ with tab8:
         else:
             summary_text += "[ 4. KEY DIAGNOSTIC & LABORATORY TRENDS ]\n• NIL / Not Applicable (No laboratory trend data recorded)\n\n"
 
-        summary_text += "[ 5. MANAGEMENT PLAN & DISCHARGE REGIMEN ]\n"
-        summary_text += f"• Inpatient / Active Medications: {inpatient_regimen_text if inpatient_regimen_text else 'NIL'}\n\n"
+            summary_text += "[ 5. MANAGEMENT PLAN & DISCHARGE REGIMEN ]\n"
 
-        summary_text += "Group A: Active / Continued / Restarted Pre-Admission (Home) Medications:\n"
+            summary_text += (
+            _get_confirmed_discharge_meds_summary(ss)
+            + "\n\n"
+        )
+
+        summary_text += (
+            f"• Inpatient / Active Medications: "
+            f"{inpatient_regimen_text or 'NIL'}\n\n")
+
+            summary_text += "Group A: Active / Continued / Restarted Pre-Admission (Home) Medications:\n"
         if continued_home_meds:
             for name, stat, reason in continued_home_meds:
                 r_str = f" (Reason/Notes: {reason})" if reason else ""
