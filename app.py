@@ -6871,7 +6871,7 @@ with tab8:
             f"• Inpatient / Active Medications: "
             f"{inpatient_regimen_text or 'NIL'}\n\n")
 
-            summary_text += "Group A: Active / Continued / Restarted Pre-Admission (Home) Medications:\n"
+        summary_text += "Group A: Active / Continued / Restarted Pre-Admission (Home) Medications:\n"
         if continued_home_meds:
             for name, stat, reason in continued_home_meds:
                 r_str = f" (Reason/Notes: {reason})" if reason else ""
