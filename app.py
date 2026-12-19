@@ -5862,9 +5862,8 @@ with tab6:
                     st.error("Enter the full discharge regimen.")
 
                 st.markdown("---")
-            
-        else:
-            st.info(
+            else:
+                st.info(
                 "No newly initiated discharge medications selected."
             )
 
