@@ -501,6 +501,54 @@ def _get_confirmed_discharge_meds_summary(ss):
             lines.append(f"- {name}")
 
     return "\n".join(lines)
+def _get_new_discharge_meds(ss):
+
+    med_map = [
+        ("Pantoprazole", "chk_m_panto", "40mg OD"),
+        ("Calcium Carbonate", "chk_m_caco3",
+         f"{ss.get('sel_caco_dose', '1 g')} {ss.get('sel_caco_freq', 'BD')}"),
+        ("Rocaltrol", "chk_m_rocal",
+         f"{ss.get('sel_rocal_dose', '0.25 mcg')} {ss.get('sel_rocal_freq', 'OD')}"),
+        ("SGLT2i", "chk_m_sglt2",
+         ss.get("sel_sglt2_choice", "Dapagliflozin 10mg OD")),
+        ("Spironolactone", "chk_m_spiro",
+         f"{ss.get('sel_spiro_dose', '25 mg')} {ss.get('sel_spiro_freq', 'OD')}"),
+        ("Frusemide", "chk_m_fruse",
+         f"{ss.get('sel_fruse_dose', '40 mg')} {ss.get('sel_fruse_freq', 'OD')}"),
+        ("Amlodipine", "chk_m_amlo",
+         f"{ss.get('sel_amlo_dose', '5 mg')} {ss.get('sel_amlo_freq', 'OD')}"),
+        ("Glyprin / Aspirin", "chk_m_glyprin", "100mg OD"),
+        ("Atorvastatin", "chk_m_atorva",
+         f"{ss.get('sel_atorva_dose', '40 mg')} {ss.get('sel_atorva_freq', 'ON')}"),
+        ("Bisoprolol", "chk_m_biso",
+         f"{ss.get('sel_biso_dose', '2.5 mg')} {ss.get('sel_biso_freq', 'OD')}"),
+        ("Perindopril", "chk_m_perin",
+         f"{ss.get('sel_perin_dose', '4 mg')} {ss.get('sel_perin_freq', 'OD')}"),
+        ("ARNI", "chk_m_arni",
+         f"{ss.get('sel_arni_dose', '50 mg')} {ss.get('sel_arni_freq', 'BD')}"),
+        ("Metformin", "chk_m_metformin",
+         f"{ss.get('sel_met_form', 'IR')} {ss.get('sel_met_dose', '500 mg')} {ss.get('sel_met_freq', 'BD')}"),
+        ("Gliclazide", "chk_m_gliclazide",
+         f"{ss.get('sel_glic_form', 'MR')} {ss.get('sel_glic_dose', '60 mg')} {ss.get('sel_glic_freq', 'OD')}"),
+        ("Prazosin", "chk_m_prazosin",
+         f"{ss.get('sel_prazo_dose', '1 mg')} {ss.get('sel_prazo_freq', 'TDS')}"),
+        ("Zincofer", "chk_m_zincofer",
+         f"{ss.get('sel_zinc_dose', '1 tablet')} {ss.get('sel_zinc_freq', 'OD')}"),
+        ("Vitamins", "chk_m_vit",
+         f"{ss.get('sel_vit_dose', '1 tablet')} {ss.get('sel_vit_freq', 'OD')}"),
+        ("Syp Morphine", "chk_m_morphine",
+         f"{ss.get('txt_morph_dose', '5mg')} {ss.get('sel_morph_freq', 'PRN')}"),
+        ("Paracetamol", "chk_m_pcm",
+         f"{ss.get('sel_pcm_dose', '1 g')} {ss.get('sel_pcm_freq', 'QID PRN')}")
+    ]
+
+    selected = []
+
+    for name, key, dose in med_map:
+        if ss.get(key, False):
+            selected.append((name, dose))
+
+    return selected
 
 
 def _on_click_copy_live(text_key):
