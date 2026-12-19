@@ -5806,6 +5806,10 @@ with tab6:
         # C. NEWLY INITIATED DISCHARGE MEDICATIONS
         # ==========================================
 
+        # ==========================================
+        # C. NEWLY INITIATED DISCHARGE MEDICATIONS
+        # ==========================================
+
         st.markdown(
             "#### C. Newly Initiated Discharge Medications"
         )
@@ -5816,54 +5820,61 @@ with tab6:
 
         if new_discharge_meds:
 
+            import re
+
             for med_name, proposed_dose in new_discharge_meds:
-                
-                import re
 
-            med_key = re.sub(
-                r"[^a-zA-Z0-9_]",
-                "_",
-                med_name.lower()
-            )
+                med_key = re.sub(
+                    r"[^a-zA-Z0-9_]",
+                    "_",
+                    med_name.lower()
+                )
 
+                st.markdown(f"**{med_name}**")
 
-
-            st.markdown(f"**{med_name}**")
-            
-            st.caption(
+                st.caption(
                     f"Proposed discharge regimen: {proposed_dose}"
                 )
-            
-            final_regimen = st.text_input("Final Discharge Medication & Regimen",
+
+                final_regimen = st.text_input(
+                    "Final Discharge Medication & Regimen",
                     value=f"{med_name} {proposed_dose}",
-                    key=f"predis_new_regimen_{i}"
+                    key=f"predis_new_regimen_{med_key}"
                 ).strip()
-            
-            approved = st.checkbox(
+
+                approved = st.checkbox(
                     "Confirm final discharge prescription",
-                    key=f"predis_new_approved_{medkey}"
+                    key=f"predis_new_approved_{med_key}"
                 )
-            
-            if approved and final_regimen:
-                confirmed_discharge_meds.append({
+
+                if approved and final_regimen:
+
+                    confirmed_discharge_meds.append({
                         "original": med_name,
                         "regimen": final_regimen,
                         "decision": "Newly initiated on discharge",
-                        "reason": ""})
-                
-            st.success(
+                        "reason": ""
+                    })
+
+                    st.success(
                         f"Confirmed: {final_regimen}"
                     )
-            
-            else:
-                pending_discharge_meds.append(med_name)
-                
-                if approved and not final_regimen:
-                    st.error("Enter the full discharge regimen.")
+
+                else:
+
+                    pending_discharge_meds.append(med_name)
+
+                    if approved and not final_regimen:
+
+                        st.error(
+                            "Enter the full discharge regimen."
+                        )
 
                 st.markdown("---")
-            else:
-                st.info(
+
+        else:
+
+            st.info(
                 "No newly initiated discharge medications selected."
             )
 
