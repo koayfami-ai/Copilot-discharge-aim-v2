@@ -703,7 +703,7 @@ def _on_click_copy_live(text_key):
     interp_parts = []
     if interp_fluid_hemo: interp_parts.append(f"Fluid/Hemo Status: {interp_fluid_hemo}")
     if interp_overall: interp_parts.append(f"Master Impression: {interp_overall}")
-        pocus_interp_str = " | ".join(interp_parts) if interp_parts else "See POCUS notes"
+    pocus_interp_str = " | ".join(interp_parts) if interp_parts else "See POCUS notes"
 
     pocus_line_str = f"{cardiac_str} | {lung_str} | {vessels_str}"
 
