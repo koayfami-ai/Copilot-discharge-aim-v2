@@ -1342,7 +1342,7 @@ def _get_export_context(ss):
         
     inotropes_str = " | ".join(ino_exp_parts) if ino_exp_parts else 'Nil in ward'
     if inotropes_remarks and inotropes_str != 'Nil in ward':
-    inotropes_str += f' [{inotropes_remarks}]'
+        inotropes_str += f' [{inotropes_remarks}]'
         
     mult_diet_plan = ss.get('mult_diet_plan', ['Low Salt Diet'])
     txt_so_fluid_balance_aim = ss.get('txt_so_fluid_balance_aim', '')
