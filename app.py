@@ -2927,8 +2927,8 @@ with tab4:
                     "Col4": st.session_state.get(f"sel_{p_key}_d4", ""),
                     "Col5": st.session_state.get(f"sel_{p_key}_d5", "")
                 })
-
-            df_labs_init = pd.DataFrame(lab_rows)
+            
+        df_labs_init = pd.DataFrame(lab_rows)
 
             edited_labs_df = st.data_editor(
                 df_labs_init,
