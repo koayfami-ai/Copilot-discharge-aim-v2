@@ -572,7 +572,7 @@ def _on_click_copy_live(text_key):
     if frailty_sel_top: func_parts.append(f"Mobility / Frailty: {frailty_sel_top}")
     if nyha_top and nyha_top != "Not Specified": func_parts.append(f"NYHA / Capacity: {nyha_top}")
     if notes_top: func_parts.append(f"ADL Notes: {notes_top}")
-        func_summary_str = " | ".join(func_parts) if func_parts else "NIL recorded"
+    func_summary_str = " | ".join(func_parts) if func_parts else "NIL recorded"
 
     live_gcs_loc = st.session_state.get('sel_gcs_loc', 'Active / Alert')
     live_gcs_num = st.session_state.get('num_gcs_score', 0)
