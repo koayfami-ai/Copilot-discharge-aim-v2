@@ -4249,8 +4249,8 @@ with tab6:
             c_crt1, c_crt2 = st.columns(2)
             with c_crt1:
                 num_crt_sec = st.number_input("Capillary Refill Time - CRT (sec)", min_value=0.0, max_value=10.0, value=0.0, step=0.5, key="num_crt_sec")
-            with c_crt2:
-                num_serum_lactate = st.number_input("Serum Lactate (mmol/L)", min_value=0.0, max_value=30.0, value=0.0, step=0.1, key="num_serum_lactate")
+                with c_crt2:
+                    num_serum_lactate = st.number_input("Serum Lactate (mmol/L)", min_value=0.0, max_value=30.0, value=0.0, step=0.1, key="num_serum_lactate")
                 
             st.markdown("**Bedside Glucose, Ketone & Urine Output:**")
             txt_dxt = st.text_input("Bedside DXT (mmol/L)", value="", key="txt_dxt", placeholder="e.g. 7.8 mmol/L")
@@ -4284,12 +4284,13 @@ with tab6:
         with c_m1:
             st.metric("Calculated MAP", f"{calc_map} mmHg", delta="Target Met" if (calc_map >= num_target_map and num_target_map > 0) else ("Below Target" if num_target_map > 0 else "Normal"))
             st.metric("Shock Index (HR/SBP)", f"{calc_shock_index}", delta="Elevated (> 0.9)" if calc_shock_index > 0.9 else "Normal (< 0.9)")
-        with c_m2:
-            st.metric("P/F Ratio (PaO2/FiO2)", f"{calc_pf_ratio}", delta="PaO2/FiO2 Index")
-            st.metric("ROX Index (SpO2/FiO2/RR)", f"{calc_rox_index}", delta="Low Risk (> 4.88)" if calc_rox_index >= 4.88 else "High HFNC Failure (< 3.85)")
-        with c_m3:
-            st.metric("A-a Gradient", f"{calc_aa_gradient} mmHg")
-            st.caption("💡 *Patient CrCl & eGFR are calculated in the Antibiotic Renal Dosing section (Tab 5).*")
+            with c_m2:
+                st.metric("P/F Ratio (PaO2/FiO2)", f"{calc_pf_ratio}", delta="PaO2/FiO2 Index")
+                st.metric("ROX Index (SpO2/FiO2/RR)", f"{calc_rox_index}", delta="Low Risk (> 4.88)" if calc_rox_index >= 4.88 else "High HFNC Failure (< 3.85)")
+                with c_m3:
+                    st.metric("A-a Gradient", f"{calc_aa_gradient} mmHg")
+                
+        st.caption("💡 *Patient CrCl & eGFR are calculated in the Antibiotic Renal Dosing section (Tab 5).*")
 
         st.markdown("---")
 
@@ -4303,8 +4304,8 @@ with tab6:
                     with col_lp1:
                         rad_lung_mode = st.radio("Lung POCUS Assessment Mode", ["12-Zone Assessment (Score /36)", "Anterior 8-Zone Assessment (/24)"], key="rad_lung_mode")
                         num_lus_score = st.number_input("Lung Ultrasound Score (LUS)", min_value=0, max_value=36 if "12" in rad_lung_mode else 24, value=0, step=1, key="num_lus_score")
-                    with col_lp2:
-                        txt_pocus_lung = st.text_area("Lung POCUS Zone Findings & Details", value="", key="txt_pocus_lung", placeholder="e.g. R1-R4: A-lines; R5-R6 & L5-L6: Coalescent B-lines with small subpleural consolidation")
+                        with col_lp2:
+                            txt_pocus_lung = st.text_area("Lung POCUS Zone Findings & Details", value="", key="txt_pocus_lung", placeholder="e.g. R1-R4: A-lines; R5-R6 & L5-L6: Coalescent B-lines with small subpleural consolidation")
 
             st.markdown("#### 2. Vascular POCUS & VExUS Venous Congestion Grade")
             sel_pocus_vessels_status = st.selectbox("Vascular / IVC POCUS Status", ["Not Done", "Done"], key="sel_pocus_vessels_status")
@@ -4335,39 +4336,39 @@ with tab6:
                     sel_vti_status = st.selectbox("VTI / PLR Challenge Assessment Status", ["Not Done", "Done"], key="sel_vti_status")
                     if sel_vti_status == "Done":
                             col_plr1, col_plr2, col_plr3 = st.columns(3)
-                    with col_plr1:
-                        num_vti_pre = st.number_input("VTI Pre-PLR / Challenge (cm)", min_value=0.0, max_value=50.0, value=0.0, step=0.5, key="num_vti_pre")
-                        num_sv_pre = st.number_input("Stroke Volume Pre (mL)", min_value=0.0, max_value=200.0, value=0.0, step=1.0, key="num_sv_pre")
-                        num_co_pre = st.number_input("Cardiac Output Pre (L/min)", min_value=0.0, max_value=20.0, value=0.0, step=0.1, key="num_co_pre")
-                    with col_plr2:
-                        num_vti_post = st.number_input("VTI Post-PLR / Challenge (cm)", min_value=0.0, max_value=50.0, value=0.0, step=0.5, key="num_vti_post")
-                        num_sv_post = st.number_input("Stroke Volume Post (mL)", min_value=0.0, max_value=200.0, value=0.0, step=1.0, key="num_sv_post")
-                        num_co_post = st.number_input("Cardiac Output Post (L/min)", min_value=0.0, max_value=20.0, value=0.0, step=0.1, key="num_co_post")
+                        with col_plr1:
+                            num_vti_pre = st.number_input("VTI Pre-PLR / Challenge (cm)", min_value=0.0, max_value=50.0, value=0.0, step=0.5, key="num_vti_pre")
+                            num_sv_pre = st.number_input("Stroke Volume Pre (mL)", min_value=0.0, max_value=200.0, value=0.0, step=1.0, key="num_sv_pre")
+                            num_co_pre = st.number_input("Cardiac Output Pre (L/min)", min_value=0.0, max_value=20.0, value=0.0, step=0.1, key="num_co_pre")
+                            with col_plr2:
+                                num_vti_post = st.number_input("VTI Post-PLR / Challenge (cm)", min_value=0.0, max_value=50.0, value=0.0, step=0.5, key="num_vti_post")
+                                num_sv_post = st.number_input("Stroke Volume Post (mL)", min_value=0.0, max_value=200.0, value=0.0, step=1.0, key="num_sv_post")
+                                num_co_post = st.number_input("Cardiac Output Post (L/min)", min_value=0.0, max_value=20.0, value=0.0, step=0.1, key="num_co_post")
                         
-                    vti_chg_pct = round(((num_vti_post - num_vti_pre) / num_vti_pre) * 100.0, 1) if num_vti_pre > 0 else 0.0
-                    sv_chg_pct = round(((num_sv_post - num_sv_pre) / num_sv_pre) * 100.0, 1) if num_sv_pre > 0 else 0.0
-                    co_chg_pct = round(((num_co_post - num_co_pre) / num_co_pre) * 100.0, 1) if num_co_pre > 0 else 0.0
+                            vti_chg_pct = round(((num_vti_post - num_vti_pre) / num_vti_pre) * 100.0, 1) if num_vti_pre > 0 else 0.0
+                            sv_chg_pct = round(((num_sv_post - num_sv_pre) / num_sv_pre) * 100.0, 1) if num_sv_pre > 0 else 0.0
+                            co_chg_pct = round(((num_co_post - num_co_pre) / num_co_pre) * 100.0, 1) if num_co_pre > 0 else 0.0
 
-                    with col_plr3:
-                        st.metric("Δ VTI % Post-PLR", f"{vti_chg_pct}%", delta="Fluid Responsive (>10-15%)" if vti_chg_pct >= 10.0 else "Non-Responsive (<10%)")
+                        with col_plr3:
+                            st.metric("Δ VTI % Post-PLR", f"{vti_chg_pct}%", delta="Fluid Responsive (>10-15%)" if vti_chg_pct >= 10.0 else "Non-Responsive (<10%)")
                         st.caption(f"Δ SV: {sv_chg_pct}% | Δ CO: {co_chg_pct}% post-PLR")
                         txt_plr_comment = st.text_input("Fluid Responsiveness / Tolerance Comment", value="", key="txt_plr_comment", placeholder="e.g. Fluid Responsive (ΔVTI 16.7%), Fluid Tolerant")
 
-            st.markdown("### 🧠 Clinical & Ultrasound Interpretations")
-            txt_interp_fluid_hemo_status = st.text_area("Fluid & Hemodynamic Status", value="", key="txt_interp_fluid_hemo_status", placeholder="e.g. Hypervolemic with venous congestion (VExUS Grade 2), fluid responsive on PLR challenge")
-            txt_overall_interpretation = st.text_area("Overall Clinical Interpretation & Master Impression", value="", key="txt_overall_interpretation", placeholder="e.g. Acute Decompensated Heart Failure secondary to NSTEMI with AKI Stage 2")
-            txt_sec5_others = st.text_input("Section 5 POCUS Remarks / Additional Scan Notes", value="", key="txt_sec5_others", placeholder="e.g. Other organ POCUS, pleural effusion tap notes, serial VExUS comparison...")
+                st.markdown("### 🧠 Clinical & Ultrasound Interpretations")
+                txt_interp_fluid_hemo_status = st.text_area("Fluid & Hemodynamic Status", value="", key="txt_interp_fluid_hemo_status", placeholder="e.g. Hypervolemic with venous congestion (VExUS Grade 2), fluid responsive on PLR challenge")
+                txt_overall_interpretation = st.text_area("Overall Clinical Interpretation & Master Impression", value="", key="txt_overall_interpretation", placeholder="e.g. Acute Decompensated Heart Failure secondary to NSTEMI with AKI Stage 2")
+                txt_sec5_others = st.text_input("Section 5 POCUS Remarks / Additional Scan Notes", value="", key="txt_sec5_others", placeholder="e.g. Other organ POCUS, pleural effusion tap notes, serial VExUS comparison...")
 
-            st.markdown("---")
+                st.markdown("---")
     
     with tab_w3:
         st.subheader("🖼️ Section 6: Radiological Investigations")
         col_rad1, col_rad2 = st.columns(2)
         with col_rad1:
             txt_cxr = st.text_area("CXR Findings", value="", key="txt_cxr", placeholder="e.g. Cardiomegaly, bilateral cephalisation, batwing pulmonary edema")
-        with col_rad2:
-            txt_other_rad = st.text_area("Other Imagings (CT / Echo / MRI / Ultrasound)", value="", key="txt_other_rad", placeholder="e.g. Formal Echo: LVEF 30%, severe MR, TR Vmax 3.2 m/s")
-            txt_sec6_others = st.text_input("Section 6 Radiology Remarks / Additional Notes", value="", key="txt_sec6_others", placeholder="e.g. Previous imaging comparison, pending official radiologist report...")
+            with col_rad2:
+                txt_other_rad = st.text_area("Other Imagings (CT / Echo / MRI / Ultrasound)", value="", key="txt_other_rad", placeholder="e.g. Formal Echo: LVEF 30%, severe MR, TR Vmax 3.2 m/s")
+                txt_sec6_others = st.text_input("Section 6 Radiology Remarks / Additional Notes", value="", key="txt_sec6_others", placeholder="e.g. Previous imaging comparison, pending official radiologist report...")
 
         st.markdown("---")
 
