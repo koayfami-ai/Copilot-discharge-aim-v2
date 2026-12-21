@@ -2027,13 +2027,13 @@ def _get_active_problem_list_summary(ss):
         det = ss.get('txt_snake_detail', '').strip()
         env_str = f"Envenomation: {s_env}" if s_env != "None" else ""
         if det: env_str += f" ({det})" if env_str else det
-            probs.append(f"Snake Bite ({env_str})" if env_str else "Snake Bite")
+        probs.append(f"Snake Bite ({env_str})" if env_str else "Snake Bite")
     if ss.get('chk_p_alf'):
         cause = ss.get('txt_alf_cause', '').strip()
         underlying = ss.get('sel_alf_underlying', '')
         u_str = f"Underlying: {underlying}" if underlying else ""
         if cause: u_str += f" | Trigger: {cause}" if u_str else f"Trigger: {cause}"
-            probs.append(f"Decompensated Acute / Chronic Liver Failure ({u_str})" if u_str else "Decompensated Acute / Chronic Liver Failure")
+        probs.append(f"Decompensated Acute / Chronic Liver Failure ({u_str})" if u_str else "Decompensated Acute / Chronic Liver Failure")
     if ss.get('chk_p_acs'):
         acs_t = ss.get('sel_acs_type', '')
         probs.append(f"Acute Coronary Syndrome ({acs_t})" if acs_t else "Acute Coronary Syndrome (ACS)")
