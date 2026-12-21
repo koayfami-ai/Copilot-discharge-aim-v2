@@ -4358,7 +4358,7 @@ with tab6:
                             txt_overall_interpretation = st.text_area("Overall Clinical Interpretation & Master Impression", value="", key="txt_overall_interpretation", placeholder="e.g. Acute Decompensated Heart Failure secondary to NSTEMI with AKI Stage 2")
                             txt_sec5_others = st.text_input("Section 5 POCUS Remarks / Additional Scan Notes", value="", key="txt_sec5_others", placeholder="e.g. Other organ POCUS, pleural effusion tap notes, serial VExUS comparison...")
 
-                st.markdown("---")
+        st.markdown("---")
     
     with tab_w3:
         st.subheader("🖼️ Section 6: Radiological Investigations")
