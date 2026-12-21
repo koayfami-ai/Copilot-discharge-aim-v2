@@ -1585,7 +1585,7 @@ def _get_export_context(ss):
             val_a = str(ss.get(f"{key_prefix}_{col_i}", "") or "")
             vals.append(val_a)
             if val_a: has_abg = True
-                abg_inputs[label] = tuple(vals)
+            abg_inputs[label] = tuple(vals)
 
     abg_times = [
         str(ss.get("txt_abg_time_1", "ABG #1") or "ABG #1"),
