@@ -1839,9 +1839,9 @@ def _get_numbered_problem_list_text(ss):
         o_str = ", ".join(orgs) if isinstance(orgs, list) and orgs else ""
         det = ss.get('txt_pneu_org_det', '').strip()
         if det: o_str += f" ({det})" if o_str else det
-            p_str = f"Severe Pneumonia ({p_type})" if p_type else "Severe Pneumonia"
+        p_str = f"Severe Pneumonia ({p_type})" if p_type else "Severe Pneumonia"
         if o_str: p_str += f" [Organism: {o_str}]"
-            pri_list.append(p_str)
+        pri_list.append(p_str)
     if ss.get('chk_p_snake'):
         s_env = ss.get('sel_snake_enven', 'None')
         det = ss.get('txt_snake_detail', '').strip()
@@ -1894,7 +1894,7 @@ def _get_numbered_problem_list_text(ss):
         hf_str = f"Heart Failure ({hf_st})" if hf_st else "Heart Failure"
         if hf_sub: hf_str += f" [{hf_sub}]"
         if hf_d: hf_str += f": {hf_d}"
-            sec_list.append(hf_str)
+        sec_list.append(hf_str)
     if ss.get('chk_c_ckd_early'):
         ckd_st = ss.get('sel_ckd_stage_early', '')
         ckd_b = ss.get('txt_ckd_baseline', '').strip()
