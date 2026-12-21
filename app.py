@@ -641,7 +641,7 @@ def _on_click_copy_live(text_key):
                 r_v += " mL/hr"
                 sub.append(f"Rate: {r_v}")
         if sub: item_str += f" ({' | '.join(sub)})"
-            ino_item_strings.append(item_str)
+        ino_item_strings.append(item_str)
         
     if not ino_item_strings and ino_needed == 'Yes':
         sub = []
