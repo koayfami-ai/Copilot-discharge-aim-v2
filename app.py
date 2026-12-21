@@ -2009,7 +2009,7 @@ def _get_active_problem_list_summary(ss):
         o_str = ", ".join(organs) if isinstance(organs, list) and organs else ""
         detail_str = f"Source: {src}" if src else ""
         if o_str: detail_str += f" | Organs: {o_str}"
-            probs.append(f"Sepsis / Septic Shock ({detail_str})" if detail_str else "Sepsis / Septic Shock")
+        probs.append(f"Sepsis / Septic Shock ({detail_str})" if detail_str else "Sepsis / Septic Shock")
     if ss.get('chk_p_poisoning'):
         det = ss.get('txt_poisoning_detail', '').strip()
         probs.append(f"Poisoning / Overdose ({det})" if det else "Poisoning / Overdose")
