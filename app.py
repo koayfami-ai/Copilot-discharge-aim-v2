@@ -1128,7 +1128,7 @@ def _get_export_context(ss):
                 r_v += " mL/hr"
             sub.append(f"Rate: {r_v}")
         if sub: item_str += f" ({' | '.join(sub)})"
-            ino_exp_parts.append(item_str)
+        ino_exp_parts.append(item_str)
         
     if not ino_exp_parts and (g_d or g_r):
         sub = []
@@ -1138,7 +1138,7 @@ def _get_export_context(ss):
         
     inotropes_str = " | ".join(ino_exp_parts) if ino_exp_parts else 'Nil in ward'
     if inotropes_remarks and inotropes_str != 'Nil in ward':
-        inotropes_str += f' [{inotropes_remarks}]'
+    inotropes_str += f' [{inotropes_remarks}]'
         
     mult_diet_plan = ss.get('mult_diet_plan', ['Low Salt Diet'])
     txt_so_fluid_balance_aim = ss.get('txt_so_fluid_balance_aim', '')
@@ -1305,7 +1305,7 @@ def _get_export_context(ss):
     o2_wean_parts = []
     if txt_o2_w_det: o2_wean_parts.append(txt_o2_w_det)
     if str_o2_w_date: o2_wean_parts.append(f"on {str_o2_w_date}")
-        o2_wean_milestone_str = " | ".join(o2_wean_parts) if o2_wean_parts else f"Weaned to {max_o2_modality}"
+    o2_wean_milestone_str = " | ".join(o2_wean_parts) if o2_wean_parts else f"Weaned to {max_o2_modality}"
     
     inotropes_ward = ss.get('mult_inotropes_ward', [])
     inotropes_remarks = ss.get('txt_inotropes_remarks', '')
@@ -1314,7 +1314,7 @@ def _get_export_context(ss):
     ino_off_parts = []
     if str_ino_off_date: ino_off_parts.append(f"Inotropes OFF on {str_ino_off_date}")
     if inotropes_remarks: ino_off_parts.append(f"({inotropes_remarks})")
-        inotropes_off_milestone_str = " ".join(ino_off_parts) if ino_off_parts else "Inotropes OFF: Weaned / Off in ward"
+    inotropes_off_milestone_str = " ".join(ino_off_parts) if ino_off_parts else "Inotropes OFF: Weaned / Off in ward"
     active_ino_export = [x for x in inotropes_ward if x and x != 'Nil / None'] if isinstance(inotropes_ward, list) else []
     ino_exp_parts = []
     for item_name in active_ino_export:
@@ -1342,7 +1342,7 @@ def _get_export_context(ss):
         
     inotropes_str = " | ".join(ino_exp_parts) if ino_exp_parts else 'Nil in ward'
     if inotropes_remarks and inotropes_str != 'Nil in ward':
-        inotropes_str += f' [{inotropes_remarks}]'
+    inotropes_str += f' [{inotropes_remarks}]'
         
     mult_diet_plan = ss.get('mult_diet_plan', ['Low Salt Diet'])
     txt_so_fluid_balance_aim = ss.get('txt_so_fluid_balance_aim', '')
