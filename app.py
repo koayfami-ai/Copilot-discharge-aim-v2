@@ -1736,7 +1736,7 @@ def _get_planned_ix_and_img_summary(ss):
     if ix1:
         s = ", ".join(ix1)
         if dt_ix1_str: s += f" ({dt_ix1_str})"
-            labs_parts.append(s)
+        labs_parts.append(s)
         
     ix2 = ss.get('mult_plan_ix_2', [])
     dt_ix2 = ss.get('dt_plan_ix_date_2')
@@ -1744,7 +1744,7 @@ def _get_planned_ix_and_img_summary(ss):
     if ix2:
         s = ", ".join(ix2)
         if dt_ix2_str: s += f" ({dt_ix2_str})"
-            labs_parts.append(s)
+        labs_parts.append(s)
         
     special_ix = ss.get('txt_plan_ix_special', '').strip()
     if special_ix:
