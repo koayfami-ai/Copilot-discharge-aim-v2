@@ -1910,7 +1910,7 @@ def _get_numbered_problem_list_text(ss):
         dm_d = ss.get('txt_dm_detail', '').strip()
         sec_list.append(f"Diabetes Mellitus (DM): {dm_d if dm_d else 'Diagnosed'}")
     if ss.get('chk_c_htn'): sec_list.append("Hypertension (HTN)")
-        other_sec = ss.get('txt_other_secondary', '').strip() or ss.get('txt_other_comorb', '').strip()
+    other_sec = ss.get('txt_other_secondary', '').strip() or ss.get('txt_other_comorb', '').strip()
     if other_sec: sec_list.append(f"Others / Comorbidities: {other_sec}")
 
     out_lines = []
