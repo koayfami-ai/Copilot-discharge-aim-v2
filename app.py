@@ -572,7 +572,7 @@ def _on_click_copy_live(text_key):
     if frailty_sel_top: func_parts.append(f"Mobility / Frailty: {frailty_sel_top}")
     if nyha_top and nyha_top != "Not Specified": func_parts.append(f"NYHA / Capacity: {nyha_top}")
     if notes_top: func_parts.append(f"ADL Notes: {notes_top}")
-    func_summary_str = " | ".join(func_parts) if func_parts else "NIL recorded"
+        func_summary_str = " | ".join(func_parts) if func_parts else "NIL recorded"
 
     live_gcs_loc = st.session_state.get('sel_gcs_loc', 'Active / Alert')
     live_gcs_num = st.session_state.get('num_gcs_score', 0)
@@ -635,13 +635,13 @@ def _on_click_copy_live(text_key):
         if d_v:
             if not any(u in d_v.lower() for u in ['mcg', 'mg', 'u', 'unit']):
                 d_v += " u/min" if 'vasopressin' in item_name.lower() else " mcg/kg/min"
-            sub.append(f"Dose: {d_v}")
+                sub.append(f"Dose: {d_v}")
         if r_v:
             if not any(u in r_v.lower() for u in ['ml', 'hr']):
                 r_v += " mL/hr"
-            sub.append(f"Rate: {r_v}")
+                sub.append(f"Rate: {r_v}")
         if sub: item_str += f" ({' | '.join(sub)})"
-        ino_item_strings.append(item_str)
+            ino_item_strings.append(item_str)
         
     if not ino_item_strings and ino_needed == 'Yes':
         sub = []
@@ -703,7 +703,7 @@ def _on_click_copy_live(text_key):
     interp_parts = []
     if interp_fluid_hemo: interp_parts.append(f"Fluid/Hemo Status: {interp_fluid_hemo}")
     if interp_overall: interp_parts.append(f"Master Impression: {interp_overall}")
-    pocus_interp_str = " | ".join(interp_parts) if interp_parts else "See POCUS notes"
+        pocus_interp_str = " | ".join(interp_parts) if interp_parts else "See POCUS notes"
 
     pocus_line_str = f"{cardiac_str} | {lung_str} | {vessels_str}"
 
@@ -749,6 +749,7 @@ def _on_click_copy_live(text_key):
     fup_str = ", ".join(mult_fup_plan) if isinstance(mult_fup_plan, list) and mult_fup_plan else "AIM Rapid Review Clinic follow-up in 2 weeks"
     plan_dis_fup = st.session_state.get('txt_plan_dis_fup', '').strip() or fup_str
     ss = st.session_state
+
     # DXT TOP-UP CHART SUMMARY
 
     insulin = ss.get("sel_dxt_insulin", "")
@@ -890,7 +891,7 @@ def _get_p_u(item):
         p = item[0]
         u = item[1] if len(item) > 1 else ""
         return p, u
-    return str(item), ""
+        return str(item), ""
 
 
 def _get_export_context(ss):
@@ -1084,7 +1085,7 @@ def _get_export_context(ss):
     o2_wean_parts = []
     if txt_o2_w_det: o2_wean_parts.append(txt_o2_w_det)
     if str_o2_w_date: o2_wean_parts.append(f"on {str_o2_w_date}")
-    o2_wean_milestone_str = " | ".join(o2_wean_parts) if o2_wean_parts else f"Weaned to {max_o2_modality}"
+        o2_wean_milestone_str = " | ".join(o2_wean_parts) if o2_wean_parts else f"Weaned to {max_o2_modality}"
     
     inotropes_ward = ss.get('mult_inotropes_ward', [])
     inotropes_remarks = ss.get('txt_inotropes_remarks', '')
@@ -1093,7 +1094,7 @@ def _get_export_context(ss):
     ino_off_parts = []
     if str_ino_off_date: ino_off_parts.append(f"Inotropes OFF on {str_ino_off_date}")
     if inotropes_remarks: ino_off_parts.append(f"({inotropes_remarks})")
-    inotropes_off_milestone_str = " ".join(ino_off_parts) if ino_off_parts else "Inotropes OFF: Weaned / Off in ward"
+        inotropes_off_milestone_str = " ".join(ino_off_parts) if ino_off_parts else "Inotropes OFF: Weaned / Off in ward"
     active_ino_export = [x for x in inotropes_ward if x and x != 'Nil / None'] if isinstance(inotropes_ward, list) else []
     
     g_d = str(ss.get('txt_inotropes_max_dose', '') or '').strip()
@@ -1127,7 +1128,7 @@ def _get_export_context(ss):
                 r_v += " mL/hr"
             sub.append(f"Rate: {r_v}")
         if sub: item_str += f" ({' | '.join(sub)})"
-        ino_exp_parts.append(item_str)
+            ino_exp_parts.append(item_str)
         
     if not ino_exp_parts and (g_d or g_r):
         sub = []
@@ -1304,7 +1305,7 @@ def _get_export_context(ss):
     o2_wean_parts = []
     if txt_o2_w_det: o2_wean_parts.append(txt_o2_w_det)
     if str_o2_w_date: o2_wean_parts.append(f"on {str_o2_w_date}")
-    o2_wean_milestone_str = " | ".join(o2_wean_parts) if o2_wean_parts else f"Weaned to {max_o2_modality}"
+        o2_wean_milestone_str = " | ".join(o2_wean_parts) if o2_wean_parts else f"Weaned to {max_o2_modality}"
     
     inotropes_ward = ss.get('mult_inotropes_ward', [])
     inotropes_remarks = ss.get('txt_inotropes_remarks', '')
@@ -1313,7 +1314,7 @@ def _get_export_context(ss):
     ino_off_parts = []
     if str_ino_off_date: ino_off_parts.append(f"Inotropes OFF on {str_ino_off_date}")
     if inotropes_remarks: ino_off_parts.append(f"({inotropes_remarks})")
-    inotropes_off_milestone_str = " ".join(ino_off_parts) if ino_off_parts else "Inotropes OFF: Weaned / Off in ward"
+        inotropes_off_milestone_str = " ".join(ino_off_parts) if ino_off_parts else "Inotropes OFF: Weaned / Off in ward"
     active_ino_export = [x for x in inotropes_ward if x and x != 'Nil / None'] if isinstance(inotropes_ward, list) else []
     ino_exp_parts = []
     for item_name in active_ino_export:
@@ -1331,7 +1332,7 @@ def _get_export_context(ss):
                 r_v += " mL/hr"
             sub.append(f"Rate: {r_v}")
         if sub: item_str += f" ({', '.join(sub)})"
-        ino_exp_parts.append(item_str)
+            ino_exp_parts.append(item_str)
         
     if not ino_exp_parts and ss.get('txt_inotropes_max_dose'):
         g_d = ss.get('txt_inotropes_max_dose', '').strip()
@@ -1555,17 +1556,17 @@ def _get_export_context(ss):
         v4 = str(ss.get(f"sel_{p_key}_d4", "") or "")
         v5 = str(ss.get(f"sel_{p_key}_d5", "") or "")
         lab_inputs[p] = (p, u, v1, v2, v3, v4, v5)
-
-    for c_i in range(1, 6):
-        c_lbl = str(ss.get(f"txt_custom_ix_lbl_{c_i}", "") or "").strip()
-        cv1 = str(ss.get(f"txt_custom_ix_v1_{c_i}", "") or "")
-        cv2 = str(ss.get(f"txt_custom_ix_v2_{c_i}", "") or "")
-        cv3 = str(ss.get(f"txt_custom_ix_v3_{c_i}", "") or "")
-        cv4 = str(ss.get(f"txt_custom_ix_v4_{c_i}", "") or "")
-        cv5 = str(ss.get(f"txt_custom_ix_v5_{c_i}", "") or "")
-        if c_lbl or cv1 or cv2 or cv3 or cv4 or cv5:
-            p_title = c_lbl if c_lbl else f"Other Ix #{c_i}"
-            lab_inputs[p_title] = (p_title, "Custom", cv1, cv2, cv3, cv4, cv5)
+        
+        for c_i in range(1, 6):
+            c_lbl = str(ss.get(f"txt_custom_ix_lbl_{c_i}", "") or "").strip()
+            cv1 = str(ss.get(f"txt_custom_ix_v1_{c_i}", "") or "")
+            cv2 = str(ss.get(f"txt_custom_ix_v2_{c_i}", "") or "")
+            cv3 = str(ss.get(f"txt_custom_ix_v3_{c_i}", "") or "")
+            cv4 = str(ss.get(f"txt_custom_ix_v4_{c_i}", "") or "")
+            cv5 = str(ss.get(f"txt_custom_ix_v5_{c_i}", "") or "")
+            if c_lbl or cv1 or cv2 or cv3 or cv4 or cv5:
+                p_title = c_lbl if c_lbl else f"Other Ix #{c_i}"
+                lab_inputs[p_title] = (p_title, "Custom", cv1, cv2, cv3, cv4, cv5)
 
     abg_params = [
         ("FiO2 (%)", "txt_abg_fio2"),
@@ -1584,7 +1585,7 @@ def _get_export_context(ss):
             val_a = str(ss.get(f"{key_prefix}_{col_i}", "") or "")
             vals.append(val_a)
             if val_a: has_abg = True
-        abg_inputs[label] = tuple(vals)
+                abg_inputs[label] = tuple(vals)
 
     abg_times = [
         str(ss.get("txt_abg_time_1", "ABG #1") or "ABG #1"),
@@ -1625,7 +1626,7 @@ def _get_patient_renal_function(ss):
         pt_age_str = ss.get('age_sex', '65')
         age_match = re.search(r'\d+', str(pt_age_str))
         if age_match: pt_age_val = int(age_match.group(0))
-    except Exception: pt_age_val = 65
+            except Exception: pt_age_val = 65
 
     scr_val_umol = 0.0
     creat_keys = [
@@ -1735,7 +1736,7 @@ def _get_planned_ix_and_img_summary(ss):
     if ix1:
         s = ", ".join(ix1)
         if dt_ix1_str: s += f" ({dt_ix1_str})"
-        labs_parts.append(s)
+            labs_parts.append(s)
         
     ix2 = ss.get('mult_plan_ix_2', [])
     dt_ix2 = ss.get('dt_plan_ix_date_2')
@@ -1743,7 +1744,7 @@ def _get_planned_ix_and_img_summary(ss):
     if ix2:
         s = ", ".join(ix2)
         if dt_ix2_str: s += f" ({dt_ix2_str})"
-        labs_parts.append(s)
+            labs_parts.append(s)
         
     special_ix = ss.get('txt_plan_ix_special', '').strip()
     if special_ix:
@@ -1761,7 +1762,7 @@ def _get_planned_ix_and_img_summary(ss):
     if isinstance(legacy_ix, list) and legacy_ix and not labs_parts:
         s = ", ".join(legacy_ix)
         if dt_legacy_ix_str: s += f" ({dt_legacy_ix_str})"
-        labs_parts.append(s)
+            labs_parts.append(s)
     
     
     labs_summary = " | ".join(labs_parts)
@@ -1775,7 +1776,7 @@ def _get_planned_ix_and_img_summary(ss):
 
         s = ", ".join(img1)
         if dt_img1_str: s += f" ({dt_img1_str})"
-        img_parts.append(s)
+            img_parts.append(s)
         
     img2 = ss.get('mult_plan_img_2', [])
     dt_img2 = ss.get('dt_plan_img_date_2')
@@ -1785,7 +1786,7 @@ def _get_planned_ix_and_img_summary(ss):
 
         s = ", ".join(img2)
         if dt_img2_str: s += f" ({dt_img2_str})"
-        img_parts.append(s)
+            img_parts.append(s)
         
     img_rem = ss.get('txt_plan_img_remarks', '').strip()
     if img_rem:
@@ -1803,7 +1804,7 @@ def _get_planned_ix_and_img_summary(ss):
     if isinstance(legacy_img, list) and legacy_img and not img_parts:
         s = ", ".join(legacy_img)
         if dt_legacy_img_str: s += f" ({dt_legacy_img_str})"
-        img_parts.append(s)
+            img_parts.append(s)
         
     
 
@@ -1838,9 +1839,9 @@ def _get_numbered_problem_list_text(ss):
         o_str = ", ".join(orgs) if isinstance(orgs, list) and orgs else ""
         det = ss.get('txt_pneu_org_det', '').strip()
         if det: o_str += f" ({det})" if o_str else det
-        p_str = f"Severe Pneumonia ({p_type})" if p_type else "Severe Pneumonia"
+            p_str = f"Severe Pneumonia ({p_type})" if p_type else "Severe Pneumonia"
         if o_str: p_str += f" [Organism: {o_str}]"
-        pri_list.append(p_str)
+            pri_list.append(p_str)
     if ss.get('chk_p_snake'):
         s_env = ss.get('sel_snake_enven', 'None')
         det = ss.get('txt_snake_detail', '').strip()
@@ -1893,7 +1894,7 @@ def _get_numbered_problem_list_text(ss):
         hf_str = f"Heart Failure ({hf_st})" if hf_st else "Heart Failure"
         if hf_sub: hf_str += f" [{hf_sub}]"
         if hf_d: hf_str += f": {hf_d}"
-        sec_list.append(hf_str)
+            sec_list.append(hf_str)
     if ss.get('chk_c_ckd_early'):
         ckd_st = ss.get('sel_ckd_stage_early', '')
         ckd_b = ss.get('txt_ckd_baseline', '').strip()
@@ -1909,7 +1910,7 @@ def _get_numbered_problem_list_text(ss):
         dm_d = ss.get('txt_dm_detail', '').strip()
         sec_list.append(f"Diabetes Mellitus (DM): {dm_d if dm_d else 'Diagnosed'}")
     if ss.get('chk_c_htn'): sec_list.append("Hypertension (HTN)")
-    other_sec = ss.get('txt_other_secondary', '').strip() or ss.get('txt_other_comorb', '').strip()
+        other_sec = ss.get('txt_other_secondary', '').strip() or ss.get('txt_other_comorb', '').strip()
     if other_sec: sec_list.append(f"Others / Comorbidities: {other_sec}")
 
     out_lines = []
@@ -2008,7 +2009,7 @@ def _get_active_problem_list_summary(ss):
         o_str = ", ".join(organs) if isinstance(organs, list) and organs else ""
         detail_str = f"Source: {src}" if src else ""
         if o_str: detail_str += f" | Organs: {o_str}"
-        probs.append(f"Sepsis / Septic Shock ({detail_str})" if detail_str else "Sepsis / Septic Shock")
+            probs.append(f"Sepsis / Septic Shock ({detail_str})" if detail_str else "Sepsis / Septic Shock")
     if ss.get('chk_p_poisoning'):
         det = ss.get('txt_poisoning_detail', '').strip()
         probs.append(f"Poisoning / Overdose ({det})" if det else "Poisoning / Overdose")
@@ -2026,13 +2027,13 @@ def _get_active_problem_list_summary(ss):
         det = ss.get('txt_snake_detail', '').strip()
         env_str = f"Envenomation: {s_env}" if s_env != "None" else ""
         if det: env_str += f" ({det})" if env_str else det
-        probs.append(f"Snake Bite ({env_str})" if env_str else "Snake Bite")
+            probs.append(f"Snake Bite ({env_str})" if env_str else "Snake Bite")
     if ss.get('chk_p_alf'):
         cause = ss.get('txt_alf_cause', '').strip()
         underlying = ss.get('sel_alf_underlying', '')
         u_str = f"Underlying: {underlying}" if underlying else ""
         if cause: u_str += f" | Trigger: {cause}" if u_str else f"Trigger: {cause}"
-        probs.append(f"Decompensated Acute / Chronic Liver Failure ({u_str})" if u_str else "Decompensated Acute / Chronic Liver Failure")
+            probs.append(f"Decompensated Acute / Chronic Liver Failure ({u_str})" if u_str else "Decompensated Acute / Chronic Liver Failure")
     if ss.get('chk_p_acs'):
         acs_t = ss.get('sel_acs_type', '')
         probs.append(f"Acute Coronary Syndrome ({acs_t})" if acs_t else "Acute Coronary Syndrome (ACS)")
@@ -2282,16 +2283,16 @@ if not st.session_state.get("authenticated", False):
     col_l1, col_l2 = st.columns([2, 1])
     with col_l1:
         input_pass = st.text_input("Enter Ward Access Passcode", type="password", key="txt_ward_pass_entry")
-    with col_l2:
-        st.write("")
-        st.write("")
-        if st.button("🔓 Unlock Portal", **_w_kw(True)):
-            if input_pass == st.session_state.get("ward_passcode", "AIM2026"):
-                st.session_state["authenticated"] = True
-                st.session_state["timed_out"] = False
-                st.session_state["last_activity_time"] = time.time()
-                st.success("Access Granted! Loading portal...")
-                st.rerun()
+        with col_l2:
+            st.write("")
+            st.write("")
+            if st.button("🔓 Unlock Portal", **_w_kw(True)):
+                if input_pass == st.session_state.get("ward_passcode", "AIM2026"):
+                    st.session_state["authenticated"] = True
+                    st.session_state["timed_out"] = False
+                    st.session_state["last_activity_time"] = time.time()
+                    st.success("Access Granted! Loading portal...")
+                    st.rerun()
             else:
                 st.error("❌ Incorrect Passcode. (Default Passcode: AIM2026)")
     st.caption("💡 *Default Passcode: **AIM2026** (Can be customized in the Ward Security Controls sidebar).*")
@@ -2415,9 +2416,9 @@ col_title, col_reset = st.columns([3.5, 1])
 with col_title:
     st.title("🏥 Acute Internal Medicine — Discharge & Referral Portal")
     st.caption("Customized for AIM patients & Rapid Review Clinic | Fast, Structured & HIPAA/PDPA Offline Ready")
-with col_reset:
-    st.write("")
-    st.button("🧹 Clear All / Reset Form", on_click=_reset_all_session_state, **_w_kw(True))
+    with col_reset:
+        st.write("")
+        st.button("🧹 Clear All / Reset Form", on_click=_reset_all_session_state, **_w_kw(True))
 
 # Tabs for input
 tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
@@ -2441,20 +2442,19 @@ with tab1:
         age_sex = st.text_input("Age/Gender", value="", key="age_sex")
         contact_num = st.text_input("Patient/Caretaker Contact No.", value="", key="contact_num")
         caretaker = st.text_input("Caretaker Name & Relationship", value="", key="caretaker")
-    with col2:
-        adm_date = st.date_input("Admission Date", key="adm_date")
-        dis_date = st.date_input("Date of Discharge (Leave blank if Unknown / Inpatient)", value=None, format="DD/MM/YYYY", key="dis_date")
-        referral_place = st.selectbox(
+        with col2:
+            adm_date = st.date_input("Admission Date", key="adm_date")
+            dis_date = st.date_input("Date of Discharge (Leave blank if Unknown / Inpatient)", value=None, format="DD/MM/YYYY", key="dis_date")
+            referral_place = st.selectbox(
             "Referral Source", 
             ["ED", "Private Hospital/Private Clinic", "Klinik Kesihatan (KK)", "Ambulance", "Transfer from Other Wards HBM", "Transfer from Hospitals Cluster Perai", "Transfer from Hospitals of different Clusters", "Others"],
-            key="referral_place"
-        )
-        referral_other = st.text_input("Specify Source", value="", key="referral_other")
-        ward_bed = st.text_input("Ward / Bed No.", value="", key="ward_bed")
-        vmo_name = st.text_input("Medical Officer (MO) / Specialist", value="", key="txt_vmo_name", placeholder="e.g. Dr Carmen Koay Gaik Bee / Attending MO")
-        attending_dr = st.text_input("Attending Doctor / Team", value="", key="attending_dr")
-        subspec_team = st.text_input("Subspecialty Team(s) Involved", value="", key="subspec_team")
-        address = st.text_area("Patient Address", value="", key="address")
+            key="referral_place")
+            referral_other = st.text_input("Specify Source", value="", key="referral_other")
+            ward_bed = st.text_input("Ward / Bed No.", value="", key="ward_bed")
+            vmo_name = st.text_input("Medical Officer (MO) / Specialist", value="", key="txt_vmo_name", placeholder="e.g. Dr Carmen Koay Gaik Bee / Attending MO")
+            attending_dr = st.text_input("Attending Doctor / Team", value="", key="attending_dr")
+            subspec_team = st.text_input("Subspecialty Team(s) Involved", value="", key="subspec_team")
+            address = st.text_area("Patient Address", value="", key="address")
         st.markdown("---")
         st.markdown("### 🏥 Department / Hospital Logo")
         logo_file = st.file_uploader("Upload Hospital / Department Logo (Optional PNG/JPG for exports)", type=["png", "jpg", "jpeg"], key="upl_logo")
@@ -2814,7 +2814,7 @@ with tab4:
                 r = {"Parameter": label}
                 for col_i in range(1, 11):
                     r[f"Col{col_i}"] = st.session_state.get(f"{key_prefix}_{col_i}", "")
-                abg_rows.append(r)
+                    abg_rows.append(r)
 
             df_abg_init = pd.DataFrame(abg_rows)
 
@@ -2835,8 +2835,8 @@ with tab4:
                     vals.append(v)
                     if matching_prefix:
                         st.session_state[f"{matching_prefix}_{col_i}"] = v
-                if p_name:
-                    abg_inputs[p_name] = tuple(vals)
+                    if p_name:
+                        abg_inputs[p_name] = tuple(vals)
         else:
             st.warning("Pandas is required for spreadsheet view. Reverting to form field view below.")
 
@@ -2901,9 +2901,9 @@ with tab4:
                     "Parameter", disabled=True),
                 "Unit": st.column_config.TextColumn(
                     "Unit", disabled=True),"Col1": st.column_config.TextColumn(date_adm_str),
-            "Col2": st.column_config.TextColumn(date_mid1_str),
-            "Col3": st.column_config.TextColumn(date_mid2_str),
-            "Col4": st.column_config.TextColumn(date_mid3_str),
+                "Col2": st.column_config.TextColumn(date_mid1_str),
+                "Col3": st.column_config.TextColumn(date_mid2_str),
+                "Col4": st.column_config.TextColumn(date_mid3_str),
                 "Col5": st.column_config.TextColumn(date_dis_str)
             }
 
@@ -2995,16 +2995,16 @@ with tab4:
 
     for c_i in range(1, 6):
         c_label_col, c_vals_col = st.columns([1.5, 3.5])
-    with c_label_col:
-        k_lbl = f"txt_custom_ix_lbl_{c_i}"
-        c_ix_lbl = st.text_input(f"Other Ix #{c_i} Name & Unit", value=st.session_state.get(k_lbl, ""), key=k_lbl, placeholder=f"e.g. Serum Amylase (U/L)")
-    with c_vals_col:
-        c1, c2, c3, c4, c5 = st.columns(5)
-        cv1 = c1.text_input(f"Custom Ix #{c_i} Col 1", value=st.session_state.get(f"txt_custom_ix_v1_{c_i}", ""), key=f"txt_custom_ix_v1_{c_i}", label_visibility="collapsed", placeholder=date_adm_str)
-        cv2 = c2.text_input(f"Custom Ix #{c_i} Col 2", value=st.session_state.get(f"txt_custom_ix_v2_{c_i}", ""), key=f"txt_custom_ix_v2_{c_i}", label_visibility="collapsed", placeholder=date_mid1_str)
-        cv3 = c3.text_input(f"Custom Ix #{c_i} Col 3", value=st.session_state.get(f"txt_custom_ix_v3_{c_i}", ""), key=f"txt_custom_ix_v3_{c_i}", label_visibility="collapsed", placeholder=date_mid2_str)
-        cv4 = c4.text_input(f"Custom Ix #{c_i} Col 4", value=st.session_state.get(f"txt_custom_ix_v4_{c_i}", ""), key=f"txt_custom_ix_v4_{c_i}", label_visibility="collapsed", placeholder=date_mid3_str)
-        cv5 = c5.text_input(f"Custom Ix #{c_i} Col 5", value=st.session_state.get(f"txt_custom_ix_v5_{c_i}", ""), key=f"txt_custom_ix_v5_{c_i}", label_visibility="collapsed", placeholder=date_dis_str)
+        with c_label_col:
+            k_lbl = f"txt_custom_ix_lbl_{c_i}"
+            c_ix_lbl = st.text_input(f"Other Ix #{c_i} Name & Unit", value=st.session_state.get(k_lbl, ""), key=k_lbl, placeholder=f"e.g. Serum Amylase (U/L)")
+            with c_vals_col:
+                c1, c2, c3, c4, c5 = st.columns(5)
+                cv1 = c1.text_input(f"Custom Ix #{c_i} Col 1", value=st.session_state.get(f"txt_custom_ix_v1_{c_i}", ""), key=f"txt_custom_ix_v1_{c_i}", label_visibility="collapsed", placeholder=date_adm_str)
+                cv2 = c2.text_input(f"Custom Ix #{c_i} Col 2", value=st.session_state.get(f"txt_custom_ix_v2_{c_i}", ""), key=f"txt_custom_ix_v2_{c_i}", label_visibility="collapsed", placeholder=date_mid1_str)
+                cv3 = c3.text_input(f"Custom Ix #{c_i} Col 3", value=st.session_state.get(f"txt_custom_ix_v3_{c_i}", ""), key=f"txt_custom_ix_v3_{c_i}", label_visibility="collapsed", placeholder=date_mid2_str)
+                cv4 = c4.text_input(f"Custom Ix #{c_i} Col 4", value=st.session_state.get(f"txt_custom_ix_v4_{c_i}", ""), key=f"txt_custom_ix_v4_{c_i}", label_visibility="collapsed", placeholder=date_mid3_str)
+                cv5 = c5.text_input(f"Custom Ix #{c_i} Col 5", value=st.session_state.get(f"txt_custom_ix_v5_{c_i}", ""), key=f"txt_custom_ix_v5_{c_i}", label_visibility="collapsed", placeholder=date_dis_str)
 
         p_title = c_ix_lbl.strip() if c_ix_lbl.strip() else f"Other Ix #{c_i}"
         if cv1 or cv2 or cv3 or cv4 or cv5:
@@ -4338,8 +4338,8 @@ with tab6:
                             col_plr1, col_plr2, col_plr3 = st.columns(3)
                             with col_plr1:
                                 num_vti_pre = st.number_input("VTI Pre-PLR / Challenge (cm)", min_value=0.0, max_value=50.0, value=0.0, step=0.5, key="num_vti_pre")
-                            num_sv_pre = st.number_input("Stroke Volume Pre (mL)", min_value=0.0, max_value=200.0, value=0.0, step=1.0, key="num_sv_pre")
-                            num_co_pre = st.number_input("Cardiac Output Pre (L/min)", min_value=0.0, max_value=20.0, value=0.0, step=0.1, key="num_co_pre")
+                                num_sv_pre = st.number_input("Stroke Volume Pre (mL)", min_value=0.0, max_value=200.0, value=0.0, step=1.0, key="num_sv_pre")
+                                num_co_pre = st.number_input("Cardiac Output Pre (L/min)", min_value=0.0, max_value=20.0, value=0.0, step=0.1, key="num_co_pre")
                             with col_plr2:
                                 num_vti_post = st.number_input("VTI Post-PLR / Challenge (cm)", min_value=0.0, max_value=50.0, value=0.0, step=0.5, key="num_vti_post")
                                 num_sv_post = st.number_input("Stroke Volume Post (mL)", min_value=0.0, max_value=200.0, value=0.0, step=1.0, key="num_sv_post")
