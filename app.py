@@ -1626,7 +1626,7 @@ def _get_patient_renal_function(ss):
         pt_age_str = ss.get('age_sex', '65')
         age_match = re.search(r'\d+', str(pt_age_str))
         if age_match: pt_age_val = int(age_match.group(0))
-        except Exception: pt_age_val = 65
+    except Exception: pt_age_val = 65
 
     scr_val_umol = 0.0
     creat_keys = [
