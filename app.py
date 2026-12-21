@@ -2930,7 +2930,7 @@ with tab4:
             
         df_labs_init = pd.DataFrame(lab_rows)
 
-            edited_labs_df = st.data_editor(
+        edited_labs_df = st.data_editor(
                 df_labs_init,
                 column_config=cfg_labs,
                 num_rows="fixed",
@@ -2939,7 +2939,7 @@ with tab4:
                 key=f"mob_editor_labs_{st.session_state.get('draft_restore_version', 0)}"
             )
 
-            for idx, row in edited_labs_df.iterrows():
+        for idx, row in edited_labs_df.iterrows():
                 p_name = str(row.get("Parameter", "")).strip()
                 p_unit = str(row.get("Unit", "")).strip()
                 p_key = (
