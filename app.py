@@ -1332,7 +1332,7 @@ def _get_export_context(ss):
                 r_v += " mL/hr"
             sub.append(f"Rate: {r_v}")
         if sub: item_str += f" ({', '.join(sub)})"
-            ino_exp_parts.append(item_str)
+        ino_exp_parts.append(item_str)
         
     if not ino_exp_parts and ss.get('txt_inotropes_max_dose'):
         g_d = ss.get('txt_inotropes_max_dose', '').strip()
