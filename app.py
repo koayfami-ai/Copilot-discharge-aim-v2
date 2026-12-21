@@ -1762,7 +1762,7 @@ def _get_planned_ix_and_img_summary(ss):
     if isinstance(legacy_ix, list) and legacy_ix and not labs_parts:
         s = ", ".join(legacy_ix)
         if dt_legacy_ix_str: s += f" ({dt_legacy_ix_str})"
-            labs_parts.append(s)
+        labs_parts.append(s)
     
     
     labs_summary = " | ".join(labs_parts)
@@ -1776,7 +1776,7 @@ def _get_planned_ix_and_img_summary(ss):
 
         s = ", ".join(img1)
         if dt_img1_str: s += f" ({dt_img1_str})"
-            img_parts.append(s)
+        img_parts.append(s)
         
     img2 = ss.get('mult_plan_img_2', [])
     dt_img2 = ss.get('dt_plan_img_date_2')
@@ -1786,17 +1786,17 @@ def _get_planned_ix_and_img_summary(ss):
 
         s = ", ".join(img2)
         if dt_img2_str: s += f" ({dt_img2_str})"
-            img_parts.append(s)
+        img_parts.append(s)
         
     img_rem = ss.get('txt_plan_img_remarks', '').strip()
     if img_rem:
-        img_parts.append(f"Remarks: {img_rem}")
+    img_parts.append(f"Remarks: {img_rem}")
         
     rpt_img = ss.get('txt_rpt_imaging', '').strip()
     dt_rpt_img = ss.get('dt_rpt_imaging')
     dt_rpt_img_str = dt_rpt_img.strftime('%d/%m/%Y') if dt_rpt_img else ''
     if rpt_img and rpt_img not in img_parts:
-        img_parts.append(f"{rpt_img}" + (f" ({dt_rpt_img_str})" if dt_rpt_img_str else ""))
+    img_parts.append(f"{rpt_img}" + (f" ({dt_rpt_img_str})" if dt_rpt_img_str else ""))
         
     legacy_img = ss.get('mult_plan_img', [])
     dt_legacy_img = ss.get('dt_plan_img_date')
@@ -1804,7 +1804,7 @@ def _get_planned_ix_and_img_summary(ss):
     if isinstance(legacy_img, list) and legacy_img and not img_parts:
         s = ", ".join(legacy_img)
         if dt_legacy_img_str: s += f" ({dt_legacy_img_str})"
-            img_parts.append(s)
+        img_parts.append(s)
         
     
 
